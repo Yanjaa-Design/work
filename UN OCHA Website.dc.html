@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  body { margin:0; background:#F4F3EF; }
+  a { color:#111111; text-decoration:none; } a:hover { color:#0A6CC2; }
+  .oc-s { scrollbar-width:thin; } .oc-s::-webkit-scrollbar { height:6px; } .oc-s::-webkit-scrollbar-thumb { background:rgba(17,17,17,0.2); border-radius:3px; }
+</style>
+</helmet>
+<main style="font-family:'Instrument Sans',sans-serif; color:#111111; background:#F4F3EF;">
+
+<nav style="position:sticky; top:0; z-index:20; background:rgba(244,243,239,0.92); backdrop-filter:blur(10px); border-bottom:1px solid rgba(17,17,17,0.08);">
+  <div style="max-width:1320px; margin:0 auto; padding:14px clamp(20px,5vw,64px); display:flex; justify-content:space-between; align-items:center; gap:16px; font-family:'IBM Plex Mono',monospace; font-size:12px;">
+    <a href="Portfolio Home.dc.html">← All work</a>
+    <div style="display:flex; gap:18px; flex-wrap:wrap; justify-content:flex-end;">
+      <a href="#audit">Audit</a><a href="#people">People</a><a href="#direction">Direction</a><a href="#ia">IA</a><a href="#proposal">Design</a></div>
+  </div>
+</nav>
+
+<section data-screen-label="00 Hero" style="padding:clamp(56px,8vw,110px) clamp(20px,5vw,64px) 0;">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(40px,5vw,64px);">
+    <div style="display:flex; flex-wrap:wrap; gap:28px 56px; align-items:end;">
+      <div style="flex:3 1 min(100%,620px); min-width:0; display:flex; flex-direction:column; gap:22px;">
+        <span style="align-self:flex-start; font-family:'IBM Plex Mono',monospace; font-size:12px; padding:6px 12px; border-radius:999px; background:#E3F0FB; color:#0A6CC2; border:1px solid rgba(10,108,194,0.18);">UX/UI case study · United Nations</span>
+        <h1 style="margin:0; font-weight:600; font-size:clamp(44px,6.6vw,100px); line-height:0.95; letter-spacing:-0.045em;">When every second counts, <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#0A6CC2;">the website</span> can't be a <span style="background:linear-gradient(transparent 62%, #FFD166 62%, #FFD166 92%, transparent 92%);">maze.</span></h1>
+      </div>
+      <p style="flex:1 1 240px; margin:0; font-size:clamp(15px,1.15vw,17px); line-height:1.5; color:#4A4944; max-width:32ch; text-wrap:pretty;">Redesigning unocha.org for the UN office that coordinates the world's emergency response. I led the audit, the direction and the design system. Approved, now in production.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px,1fr)); border-top:1px solid rgba(17,17,17,0.12);">
+      <sc-for list="{{ meta }}" as="m" hint-placeholder-count="4">
+        <div style="display:flex; flex-direction:column; gap:6px; padding:18px 18px 18px 0;"><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8A8983; text-transform:uppercase; letter-spacing:0.06em;">{{ m.k }}</span><span style="font-weight:500; font-size:16px;">{{ m.v }}</span></div>
+      </sc-for>
+    </div>
+    <div data-screen-label="Hero stage" style="position:relative; border-radius:28px; background:#0A6CC2; padding:clamp(28px,5vw,64px) clamp(20px,5vw,64px) 0; overflow:hidden; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,380px),1fr)); gap:24px; align-items:end;">
+      <figure style="margin:0; display:flex; flex-direction:column; gap:10px;">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#BFE0FA; letter-spacing:0.08em;">BEFORE · 2022</span>
+        <div style="border-radius:12px 12px 0 0; overflow:hidden; background:#FFFFFF; box-shadow:0 30px 70px rgba(0,30,70,0.35);">
+          <div style="display:flex; align-items:center; gap:7px; padding:10px 14px; background:#F1F0EC; border-bottom:1px solid #E2E0DA;"><span style="width:9px; height:9px; border-radius:50%; background:#E5E3DD;"></span><span style="width:9px; height:9px; border-radius:50%; background:#E5E3DD;"></span><span style="width:9px; height:9px; border-radius:50%; background:#E5E3DD;"></span><span style="margin-left:10px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8A8983;"><a href="https://www.unocha.org/" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">unocha.org ↗</a></span></div>
+          <div class="oc-s" style="height:clamp(240px,30vw,400px); overflow-y:auto;"><img src="assets/ocha/before-home.png" alt="Old unocha.org homepage" style="display:block; width:100%; height:auto;"></div>
+        </div>
+      </figure>
+      <figure style="margin:0; display:flex; flex-direction:column; gap:10px;">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#FFFFFF; letter-spacing:0.08em;">PROPOSED · APPROVED</span>
+        <div style="border-radius:12px 12px 0 0; overflow:hidden; background:#FFFFFF; box-shadow:0 30px 70px rgba(0,30,70,0.35);">
+          <div style="display:flex; align-items:center; gap:7px; padding:10px 14px; background:#F1F0EC; border-bottom:1px solid #E2E0DA;"><span style="width:9px; height:9px; border-radius:50%; background:#E5E3DD;"></span><span style="width:9px; height:9px; border-radius:50%; background:#E5E3DD;"></span><span style="width:9px; height:9px; border-radius:50%; background:#E5E3DD;"></span><span style="margin-left:10px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8A8983;"><a href="https://www.unocha.org/" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">unocha.org ↗</a></span></div>
+          <div class="oc-s" style="height:clamp(240px,30vw,400px); overflow-y:auto; background:#FFFFFF;"><a href="https://www.unocha.org/" target="_blank" rel="noopener" title="Open unocha.org ↗" style="display:block;"><img src="assets/ocha/v3-home.jpg" alt="Proposed homepage" style="display:block; width:100%; height:auto;"></a></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="01 Mission" style="padding:clamp(80px,10vw,140px) clamp(20px,5vw,64px);">
+  <div style="max-width:1100px; margin:0 auto; display:flex; flex-direction:column; gap:24px;">
+    <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8A8983;">01 · Mission</span>
+    <p style="margin:0; font-weight:500; font-size:clamp(28px,3.6vw,48px); line-height:1.15; letter-spacing:-0.025em; text-wrap:balance;">A user-friendly, visually clear website that <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#0A6CC2;">serves the people</span> responding to crises, funding them, and telling their story.</p>
+    <p style="margin:0; font-size:17px; line-height:1.6; color:#4A4944; max-width:62ch;">Run as a human-centered design process in three phases: inspiration, ideation, implementation. Diverge to understand, converge to decide. Presented to OCHA's Strategic Communications Branch and Digital Media Unit in January 2023.</p>
+  </div>
+</section>
+
+<section id="audit" data-screen-label="02 Audit" style="background:#FFFFFF; padding:clamp(80px,10vw,140px) 0;">
+  <div style="max-width:1320px; margin:0 auto; padding:0 clamp(20px,5vw,64px); display:flex; flex-direction:column; gap:40px;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,400px),1fr)); gap:24px 64px; align-items:end;">
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8A8983;">02 · Heuristic audit</span>
+        <h2 style="margin:0; font-weight:600; font-size:clamp(34px,4.4vw,60px); line-height:1; letter-spacing:-0.035em;">Fourteen pages, <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;">five problems.</span></h2>
+      </div>
+    </div>
+  </div>
+  <div style="max-width:1320px; margin:clamp(48px,6vw,72px) auto 0; padding:0 clamp(20px,5vw,64px); display:flex; flex-direction:column; align-items:center; gap:clamp(28px,3.6vw,44px);">
+    <div style="display:flex; gap:4px; padding:5px; border-radius:999px; background:#F0EEE8; flex-wrap:wrap; justify-content:center;">
+      <sc-for list="{{ auTabs }}" as="t" hint-placeholder-count="6"><button onClick="{{ t.go }}" style="border:0; cursor:pointer; padding:11px 20px; border-radius:999px; font-family:'Instrument Sans',sans-serif; font-weight:600; font-size:15px; background:{{ t.bg }}; color:{{ t.fg }};">{{ t.label }}</button></sc-for>
+    </div>
+    <div style="width:100%; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:clamp(24px,3vw,48px);">
+      <div style="flex:1 1 220px; display:flex; flex-direction:column; align-items:flex-end; gap:clamp(28px,3vw,44px); order:1;">
+        <sc-for list="{{ auL }}" as="c" hint-placeholder-count="2">
+          <button onClick="{{ c.go }}" style="all:unset; cursor:pointer; display:flex; flex-direction:column; align-items:{{ c.align }}; text-align:{{ c.ta }}; gap:10px; opacity:{{ c.op }}; transform:{{ c.tf }}; transition:opacity .45s, transform .45s cubic-bezier(.3,1.6,.5,1);">
+            <span style="width:34px; height:34px; border-radius:50%; background:{{ c.dot }}; color:{{ c.dotInk }}; border:1.5px solid #B3261E; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:13px; display:flex; align-items:center; justify-content:center; transition:background .3s;">{{ c.n }}</span>
+            <span style="font-weight:700; font-size:clamp(18px,1.6vw,22px); letter-spacing:-0.015em; color:#111111;">{{ c.t }}</span>
+            <span style="font-size:15px; line-height:1.5; color:#2E2D29; max-width:30ch; text-wrap:pretty;">{{ c.d }}</span>
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.1em; color:#B3261E;">{{ c.tag }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="order:2; display:flex; align-items:center; gap:clamp(10px,1.4vw,20px); flex:0 1 auto; max-width:100%;">
+        <button onClick="{{ auPrev }}" aria-label="Previous screen" style="flex:none; width:52px; height:52px; border-radius:50%; border:1.5px solid #111111; background:transparent; color:#111111; font-size:22px; cursor:pointer;" style-hover="background:#111111; color:#FFFFFF;">←</button>
+        <figure style="margin:0; width:min(640px,68vw); border-radius:14px; overflow:hidden; background:#FFFFFF; box-shadow:0 40px 80px rgba(17,17,17,0.16);">
+          <div style="display:flex; align-items:center; gap:6px; padding:10px 14px; background:#ECEAE4;"><span style="width:10px; height:10px; border-radius:50%; background:#D6D3CB;"></span><span style="width:10px; height:10px; border-radius:50%; background:#D6D3CB;"></span><span style="width:10px; height:10px; border-radius:50%; background:#D6D3CB;"></span><span style="flex:1; margin-left:10px; height:22px; border-radius:6px; background:#FFFFFF; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#6B6A64; display:flex; align-items:center; padding:0 10px;">unocha.org · before · {{ au.page }}</span></div>
+          <div class="oc-s" ref="{{ auRef }}" onScroll="{{ auSpy }}" style="height:min(560px,62vh); overflow-y:auto; background:#F4F3EF;"><div style="position:relative;"><img loading="lazy" decoding="async" src="{{ au.src }}" alt="{{ au.page }}" style="display:block; width:100%; height:auto;"><sc-for list="{{ auBands }}" as="b" hint-placeholder-count="0"><span style="position:absolute; left:0; right:0; top:{{ b.top }}; height:{{ b.h }}; background:rgba(179,38,30,0.08); border-top:2px solid #B3261E; border-bottom:2px solid #B3261E; pointer-events:none; transition:top .4s, height .4s;"></span></sc-for><sc-for list="{{ auPins }}" as="p" hint-placeholder-count="0"><span style="position:absolute; left:{{ p.left }}; top:{{ p.top }}; margin-top:6px; width:30px; height:30px; border-radius:50%; background:{{ p.bg }}; color:{{ p.ink }}; border:2px solid #B3261E; box-shadow:0 0 0 4px rgba(255,255,255,0.85), 0 6px 16px rgba(0,0,0,0.25); font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:13px; display:flex; align-items:center; justify-content:center; transform:{{ p.tf }}; transition:background .3s, color .3s, transform .35s cubic-bezier(.3,1.6,.5,1);">{{ p.n }}</span></sc-for></div></div>
+        </figure>
+        <button onClick="{{ auNext }}" aria-label="Next screen" style="flex:none; width:52px; height:52px; border-radius:50%; border:1.5px solid #111111; background:transparent; color:#111111; font-size:22px; cursor:pointer;" style-hover="background:#111111; color:#FFFFFF;">→</button>
+      </div>
+      <div style="flex:1 1 220px; display:flex; flex-direction:column; align-items:flex-start; gap:clamp(28px,3vw,44px); order:3;">
+        <sc-for list="{{ auR }}" as="c" hint-placeholder-count="2">
+          <button onClick="{{ c.go }}" style="all:unset; cursor:pointer; display:flex; flex-direction:column; align-items:{{ c.align }}; text-align:{{ c.ta }}; gap:10px; opacity:{{ c.op }}; transform:{{ c.tf }}; transition:opacity .45s, transform .45s cubic-bezier(.3,1.6,.5,1);">
+            <span style="width:34px; height:34px; border-radius:50%; background:{{ c.dot }}; color:{{ c.dotInk }}; border:1.5px solid #B3261E; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:13px; display:flex; align-items:center; justify-content:center; transition:background .3s;">{{ c.n }}</span>
+            <span style="font-weight:700; font-size:clamp(18px,1.6vw,22px); letter-spacing:-0.015em; color:#111111;">{{ c.t }}</span>
+            <span style="font-size:15px; line-height:1.5; color:#2E2D29; max-width:30ch; text-wrap:pretty;">{{ c.d }}</span>
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.1em; color:#B3261E;">{{ c.tag }}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+    <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8A8983; text-align:center;">{{ auCounter }} · scroll the screen · each number lights up as you reach its spot</span>
+  </div>
+  <div style="max-width:1320px; margin:clamp(80px,10vw,140px) auto 0; padding:0 clamp(20px,5vw,64px); display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,300px),1fr)); gap:clamp(24px,4vw,48px); align-items:start;">
+    <sc-for list="{{ mobile }}" as="m" hint-placeholder-count="3">
+      <figure style="margin:0; display:flex; flex-direction:column; gap:12px; align-items:center;">
+        <div class="oc-s" style="width:min(100%,260px); height:520px; border-radius:36px; border:9px solid #111111; overflow-y:auto; background:#FFFFFF;"><img loading="lazy" decoding="async" src="{{ m.src }}" alt="{{ m.page }}" style="display:block; width:100%; height:auto;"></div>
+        <figcaption style="text-align:center; display:flex; flex-direction:column; gap:4px;"><span style="font-weight:600;">{{ m.page }}</span><span style="font-size:14px; color:#4A4944; max-width:30ch;">{{ m.note }}</span></figcaption>
+      </figure>
+    </sc-for>
+  </div>
+</section>
+
+<section id="people" data-screen-label="03 People" style="padding:clamp(80px,10vw,140px) clamp(20px,5vw,64px);">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:40px;">
+    <div style="display:flex; flex-direction:column; gap:16px; max-width:760px;">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8A8983;">03 · Who we're designing for</span>
+      <h2 style="margin:0; font-weight:600; font-size:clamp(34px,4.4vw,60px); line-height:1; letter-spacing:-0.035em;">Four audiences. <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;">One front door.</span></h2>
+      <p style="margin:0; font-size:17px; line-height:1.55; color:#4A4944; max-width:58ch; text-wrap:pretty;">Mapped who comes, how often, and why. Then turned three of them into personas and traced each pain to a design decision.</p>
+    </div>
+    <div style="border-radius:24px; background-color:#EFEDE7; background-image:radial-gradient(rgba(17,17,17,0.14) 1px, transparent 1.2px); background-size:18px 18px; padding:clamp(20px,3vw,40px); display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,420px),1fr)); gap:clamp(28px,3vw,48px); align-items:start;">
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.1em; color:#0A6CC2;">AUDIENCE MAP</span>
+        <div style="position:relative; aspect-ratio:1/0.82; border-left:1.5px solid #111111; border-bottom:1.5px solid #111111; margin:0 0 26px 26px;">
+          <div style="position:absolute; left:50%; top:0; bottom:0; border-left:1px dashed rgba(17,17,17,0.25);"></div>
+          <div style="position:absolute; top:50%; left:0; right:0; border-top:1px dashed rgba(17,17,17,0.25);"></div>
+          <span style="position:absolute; left:50%; bottom:-24px; transform:translateX(-50%); font-family:'IBM Plex Mono',monospace; font-size:11px; color:#4A4944; white-space:nowrap;">HOW OFTEN THEY VISIT →</span>
+          <span style="position:absolute; left:-24px; top:50%; transform:translate(-50%,-50%) rotate(-90deg); font-family:'IBM Plex Mono',monospace; font-size:11px; color:#4A4944; white-space:nowrap;">TASK-DRIVEN →</span>
+          <span style="position:absolute; right:8px; top:8px; font-family:'Instrument Serif',serif; font-style:italic; font-size:17px; color:#0A6CC2;">primary</span>
+          <sc-for list="{{ audMap }}" as="a" hint-placeholder-count="4">
+            <div style="position:absolute; left:{{ a.x }}; top:{{ a.y }}; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:6px; width:150px; text-align:center;">
+              <span style="width:{{ a.d }}; height:{{ a.d }}; border-radius:50%; background:{{ a.c }}; opacity:0.9;"></span>
+              <span style="font-weight:600; font-size:13px; line-height:1.15;">{{ a.name }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <span style="font-size:13px; line-height:1.45; color:#4A4944;">Circle size = share of traffic. Aid workers come daily with a task; the public drops in occasionally.</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.1em; color:#0A6CC2;">PERSONA → PAIN → DECISION</span>
+        <div style="display:flex; flex-direction:column; gap:22px;">
+          <sc-for list="{{ personas }}" as="p" hint-placeholder-count="3">
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div style="display:flex; align-items:baseline; gap:10px;"><span style="font-family:'Instrument Serif',serif; font-style:italic; font-size:28px; line-height:1;">{{ p.name }}</span><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.08em; color:#4A4944;">{{ p.role }}</span></div>
+              <div style="display:grid; grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr); align-items:center;">
+                <span style="background:#FFFFFF; padding:12px; font-size:13px; line-height:1.35; transform:rotate(-1deg); box-shadow:0 1px 0 rgba(17,17,17,0.08);">“{{ p.q }}”</span>
+                <span style="text-align:center; color:#8A8983;">→</span>
+                <span style="background:#F7C9C2; padding:12px; font-size:13px; line-height:1.35; transform:rotate(0.8deg);">{{ p.painShort }}</span>
+                <span style="text-align:center; color:#8A8983;">→</span>
+                <span style="background:#BFDDF6; padding:12px; font-size:13px; line-height:1.35; font-weight:600; transform:rotate(-0.6deg);">{{ p.fix }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex; gap:16px; flex-wrap:wrap; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#4A4944;"><span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; background:#FFFFFF;"></span>SAYS</span><span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; background:#F7C9C2;"></span>PAIN</span><span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; background:#BFDDF6;"></span>DESIGN DECISION</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="direction" data-screen-label="04 How might we" style="color:#111111; padding:clamp(80px,10vw,140px) clamp(20px,5vw,64px);">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:48px;">
+    <div style="display:flex; flex-direction:column; gap:16px; max-width:760px;">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:#8A8983;">04 · Reframing</span>
+      <h2 style="margin:0; font-weight:600; font-size:clamp(34px,4.4vw,60px); line-height:1; letter-spacing:-0.035em;">How might we…</h2>
+    </div>
+    <div style="border-radius:24px; background-color:#EFEDE7; background-image:radial-gradient(rgba(17,17,17,0.14) 1px, transparent 1.2px); background-size:18px 18px; padding:clamp(20px,3vw,40px); display:flex; flex-direction:column; gap:14px;">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.1em; color:#0A6CC2;">QUESTION → ANSWER</span>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,260px),1fr)); gap:clamp(20px,2.4vw,32px);">
+        <sc-for list="{{ hmw }}" as="h" hint-placeholder-count="4">
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px; letter-spacing:0.1em; color:{{ h.dc }};">{{ h.k }}</span>
+            <span style="background:#FFFFFF; padding:16px; font-family:'Instrument Serif',serif; font-size:22px; line-height:1.2; color:#111111; transform:rotate({{ h.r }}); box-shadow:0 1px 0 rgba(17,17,17,0.08); text-wrap:pretty;">How might we {{ h.ql }}</span>
+            <span style="text-align:center; color:#8A8983; line-height:1;">↓</span>
+            <span style="background:{{ h.c }}; padding:12px 14px; font-size:14px; line-height:1.35; font-weight:600; color:#111111; transform:rotate({{ h.r2 }});">{{ h.a }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600; color:#0A6CC2; margin-right:6px;">BENCHMARKED</span>
+      <sc-for list="{{ refs }}" as="r" hint-placeholder-count="6"><span style="font-size:15px; font-weight:500; color:#111111; padding:7px 14px; border-radius:999px; border:1px solid rgba(17,17,17,0.25);">{{ r }}</span></sc-for>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="05 Prioritization" style="padding:clamp(80px,10vw,140px) clamp(20px,5vw,64px);">
+  <div style="max-width:1320px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,380px),1fr)); gap:48px 72px; align-items:center;">
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8A8983;">05 · Prioritization</span>
+      <h2 style="margin:0; font-weight:600; font-size:clamp(34px,4.4vw,60px); line-height:1; letter-spacing:-0.035em;">Impact first, <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;">effort second.</span></h2>
+      <p style="margin:0; font-size:17px; line-height:1.6; color:#4A4944; max-width:44ch;">Eight ideas plotted on an impact/effort matrix. Navigation, hierarchy and components ship first. Stories and maps grow on top.</p>
+    </div>
+    <div style="border-radius:24px; background-color:#EFEDE7; background-image:radial-gradient(rgba(17,17,17,0.14) 1px, transparent 1.2px); background-size:18px 18px; padding:clamp(20px,3vw,36px); display:flex; flex-direction:column; gap:14px;">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.1em; color:#0A6CC2;">IMPACT / EFFORT</span>
+      <div style="position:relative; aspect-ratio:1/0.9; border-left:1.5px solid #111111; border-bottom:1.5px solid #111111; margin:0 0 26px 26px; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr;">
+        <div style="position:absolute; left:50%; top:0; bottom:0; border-left:1px dashed rgba(17,17,17,0.25);"></div>
+        <div style="position:absolute; top:50%; left:0; right:0; border-top:1px dashed rgba(17,17,17,0.25);"></div>
+        <span style="position:absolute; left:50%; bottom:-24px; transform:translateX(-50%); font-family:'IBM Plex Mono',monospace; font-size:11px; color:#4A4944; white-space:nowrap;">EFFORT →</span>
+        <span style="position:absolute; left:-24px; top:50%; transform:translate(-50%,-50%) rotate(-90deg); font-family:'IBM Plex Mono',monospace; font-size:11px; color:#4A4944; white-space:nowrap;">IMPACT →</span>
+        <sc-for list="{{ matrix }}" as="q" hint-placeholder-count="4">
+          <div style="position:relative; padding:14px; display:flex; flex-direction:column; gap:8px; align-items:flex-start;">
+            <span style="font-family:'Instrument Serif',serif; font-style:italic; font-size:17px; color:{{ q.tc }};">{{ q.tag }}</span>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;"><sc-for list="{{ q.notes }}" as="n" hint-placeholder-count="2"><span style="background:{{ q.note }}; padding:9px 11px; font-size:13px; line-height:1.25; font-weight:500; color:#111111; transform:rotate({{ n.r }}); box-shadow:0 1px 0 rgba(17,17,17,0.08);">{{ n.t }}</span></sc-for></div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex; gap:16px; flex-wrap:wrap; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#4A4944;"><span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; background:#BFDDF6;"></span>SHIP FIRST</span><span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; background:#FFFFFF;"></span>PLAN FOR</span><span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; background:#F5E3B5;"></span>LATER</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="06 Objectives" style="padding:clamp(80px,10vw,140px) clamp(20px,5vw,64px);">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:48px;">
+    <div style="display:flex; flex-direction:column; gap:16px; max-width:760px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8A8983;">06 · Objectives</span><h2 style="margin:0; font-weight:600; font-size:clamp(34px,4.4vw,60px); line-height:1; letter-spacing:-0.035em;">Three goals, <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;">signed off by the ASG.</span></h2></div>
+    <div style="position:relative; border-radius:24px; background-color:#EFEDE7; background-image:radial-gradient(rgba(17,17,17,0.14) 1px, transparent 1.2px); background-size:18px 18px; padding:clamp(20px,3vw,40px); display:flex; flex-direction:column; gap:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;"><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.1em; color:#0A6CC2;">GOAL → HOW WE'LL KNOW</span><span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px; letter-spacing:0.12em; color:#1F7A4D; border:1.5px solid #1F7A4D; padding:5px 10px; transform:rotate(-4deg);">✓ APPROVED · ASG</span></div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,260px),1fr)); gap:clamp(20px,2.4vw,32px); align-items:start;">
+        <sc-for list="{{ goals }}" as="g" hint-placeholder-count="3">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="background:#BFDDF6; padding:18px; display:flex; flex-direction:column; gap:8px; transform:rotate({{ g.r }});"><span style="font-family:'Instrument Serif',serif; font-style:italic; font-size:44px; line-height:0.8; color:#0A6CC2;">{{ g.n }}</span><span style="font-weight:600; font-size:20px; line-height:1.15; letter-spacing:-0.02em; color:#111111;">{{ g.t }}</span></div>
+            <span style="text-align:center; color:#8A8983; line-height:1;">↓</span>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;"><sc-for list="{{ g.kpis }}" as="k" hint-placeholder-count="3"><span style="background:#FFFFFF; padding:8px 11px; font-size:13px; line-height:1.25; color:#111111; transform:rotate({{ k.r }}); box-shadow:0 1px 0 rgba(17,17,17,0.08);">{{ k.t }}</span></sc-for></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ia" data-screen-label="07 New IA" style="background-color:#FFFFFF; background-image:radial-gradient(rgba(17,17,17,0.06) 1px, transparent 1.2px); background-size:18px 18px; padding:clamp(80px,10vw,140px) clamp(20px,5vw,64px);">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:40px;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,400px),1fr)); gap:24px 64px; align-items:end;">
+      <div style="display:flex; flex-direction:column; gap:16px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8A8983;">07 · Information architecture</span><h2 style="margin:0; font-weight:600; font-size:clamp(34px,4.4vw,60px); line-height:1; letter-spacing:-0.035em;">Five doors. <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;">Every page within reach.</span></h2></div>
+      <p style="margin:0; font-size:17px; line-height:1.6; color:#4A4944; max-width:52ch;">The old site sprawled into hundreds of pages and off-site links. The new tree has five top sections: Where we work, What we do, Who we are, Our priorities, Latest. One mega menu opens all of it.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:clamp(48px,6vw,80px);">
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; align-items:center; gap:12px;"><span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:13px; letter-spacing:0.12em; color:#B3261E;">BEFORE</span><span style="flex:1; height:1px; background:rgba(179,38,30,0.3);"></span></div>
+        <div style="display:flex; flex-direction:column; gap:12px;"><span style="font-weight:600; font-size:22px; letter-spacing:-0.02em;">Eight sections, sprawling sideways.</span>
+        <span style="font-size:16px; line-height:1.5; color:#2A2925; max-width:40ch;">The audited tree. Deep branches, duplicated labels, and many leaves pointing off-site.</span></div>
+        <div style="padding-top:8px;" aria-label="Old information architecture">
+          <div style="display:flex; flex-direction:column;">
+            <span style="align-self:flex-start; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:12px; letter-spacing:0.1em; color:#B3261E; border:1.5px solid #B3261E; padding:5px 12px; border-radius:999px;">MAIN PAGE · 7 BLOCKS</span>
+            <div style="margin-left:22px; height:18px; border-left:1.5px solid #D89A94;"></div>
+            <div style="position:relative; display:grid; grid-template-columns:repeat(8, minmax(0,1fr)); margin-left:22px;"><span style="position:absolute; top:0; left:0; width:calc(700% / 8 + 1px); height:1.5px; background:#D89A94;"></span>
+              <sc-for list="{{ oldTree }}" as="col" hint-placeholder-count="8">
+                <div style="display:flex; flex-direction:column; padding-right:12px;">
+                  <div style="height:14px; border-left:1.5px solid #D89A94;"></div>
+                  <span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px; letter-spacing:0.06em; color:#B3261E; padding-bottom:8px;">{{ col.h }}</span>
+                  <div style="display:flex; flex-direction:column; gap:10px; border-left:1.5px solid #E9C6C2; padding-left:10px;">
+                    <sc-for list="{{ col.g }}" as="g" hint-placeholder-count="2">
+                      <div style="display:flex; flex-direction:column; gap:3px;">
+                        <span style="font-size:12.5px; font-weight:600; line-height:1.25; color:#2A2925;">{{ g.t }}</span>
+                        <sc-for list="{{ g.i }}" as="it" hint-placeholder-count="3"><span style="font-size:11.5px; line-height:1.3; color:#6B6A64;">{{ it }}</span></sc-for>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="min-width:0; display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; align-items:center; gap:12px;"><span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:13px; letter-spacing:0.12em; color:#0A6CC2;">AFTER</span><span style="flex:1; height:1px; background:rgba(10,108,194,0.3);"></span></div>
+        <div class="oc-s" style="overflow-x:auto; padding-bottom:8px;">
+          <div style="min-width:860px; display:flex; flex-direction:column;">
+            <span style="align-self:flex-start; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:12px; letter-spacing:0.1em; color:#FFFFFF; background:#0A6CC2; padding:6px 12px; border-radius:999px;">HOME</span>
+            <div style="margin-left:22px; height:18px; border-left:2px solid #0A6CC2;"></div>
+            <div style="position:relative; display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); margin-left:22px;"><span style="position:absolute; top:0; left:0; width:calc(500% / 6 + 1px); height:2px; background:#0A6CC2;"></span>
+              <sc-for list="{{ iaTree }}" as="col" hint-placeholder-count="6">
+                <div style="display:flex; flex-direction:column; padding-right:14px;">
+                  <div style="height:16px; border-left:2px solid {{ col.c }};"></div>
+                  <span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:12px; letter-spacing:0.08em; color:{{ col.c }}; padding-bottom:10px;">{{ col.h }}</span>
+                  <div style="display:flex; flex-direction:column; border-left:2px solid {{ col.line }};">
+                    <sc-for list="{{ col.items }}" as="it" hint-placeholder-count="4">
+                      <div style="display:flex; flex-direction:column; padding:5px 0;">
+                        <div style="display:flex; align-items:baseline; gap:8px;"><span style="flex:none; width:12px; height:2px; background:{{ col.line }}; transform:translateY(-4px);"></span><span style="font-size:14px; font-weight:500; line-height:1.3; color:#111111;">{{ it.t }}</span></div>
+                        <sc-if value="{{ it.sub }}" hint-placeholder-val="{{ false }}"><div style="display:flex; align-items:baseline; gap:8px; padding:4px 0 0 20px;"><span style="flex:none; width:10px; height:1px; background:#A9A79F; transform:translateY(-4px);"></span><span style="font-size:12px; color:#6B6A64;">Country pages</span></div></sc-if>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-ia-diff="1" style="display:flex; flex-direction:column; gap:6px; margin-top:clamp(56px,7vw,96px);"><div style="display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-bottom:8px;"><span style="font-weight:600; font-size:clamp(22px,2.4vw,30px); letter-spacing:-0.02em;">What changed<span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#0A6CC2;">, at a glance.</span></span><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8A8983;">BEFORE → AFTER</span></div><div style="display:grid; grid-template-columns:minmax(0,0.8fr) minmax(0,1fr) 28px minmax(0,1fr); gap:clamp(8px,2vw,24px); align-items:baseline; padding:14px 0; border-top:1px solid rgba(17,17,17,0.12);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.06em; color:#6B6A65;">TOP SECTIONS</span><span style="font-size:16px; line-height:1.35; color:#8A8983; text-decoration:line-through; text-decoration-color:rgba(179,38,30,0.6);">8, sprawling sideways</span><span style="color:#0A6CC2; font-weight:600;">→</span><span style="font-weight:600; font-size:17px; line-height:1.35; color:#111111;">5 clear doors</span></div><div style="display:grid; grid-template-columns:minmax(0,0.8fr) minmax(0,1fr) 28px minmax(0,1fr); gap:clamp(8px,2vw,24px); align-items:baseline; padding:14px 0; border-top:1px solid rgba(17,17,17,0.12);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.06em; color:#6B6A65;">DEPTH</span><span style="font-size:16px; line-height:1.35; color:#8A8983; text-decoration:line-through; text-decoration-color:rgba(179,38,30,0.6);">Deep branches, 4+ levels</span><span style="color:#0A6CC2; font-weight:600;">→</span><span style="font-weight:600; font-size:17px; line-height:1.35; color:#111111;">2 levels max</span></div><div style="display:grid; grid-template-columns:minmax(0,0.8fr) minmax(0,1fr) 28px minmax(0,1fr); gap:clamp(8px,2vw,24px); align-items:baseline; padding:14px 0; border-top:1px solid rgba(17,17,17,0.12);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.06em; color:#6B6A65;">LABELS</span><span style="font-size:16px; line-height:1.35; color:#8A8983; text-decoration:line-through; text-decoration-color:rgba(179,38,30,0.6);">Same names in several places</span><span style="color:#0A6CC2; font-weight:600;">→</span><span style="font-weight:600; font-size:17px; line-height:1.35; color:#111111;">One name per page</span></div><div style="display:grid; grid-template-columns:minmax(0,0.8fr) minmax(0,1fr) 28px minmax(0,1fr); gap:clamp(8px,2vw,24px); align-items:baseline; padding:14px 0; border-top:1px solid rgba(17,17,17,0.12);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.06em; color:#6B6A65;">OFF-SITE LINKS</span><span style="font-size:16px; line-height:1.35; color:#8A8983; text-decoration:line-through; text-decoration-color:rgba(179,38,30,0.6);">Leaves jump to other sites</span><span style="color:#0A6CC2; font-weight:600;">→</span><span style="font-weight:600; font-size:17px; line-height:1.35; color:#111111;">Kept on unocha.org</span></div><div style="display:grid; grid-template-columns:minmax(0,0.8fr) minmax(0,1fr) 28px minmax(0,1fr); gap:clamp(8px,2vw,24px); align-items:baseline; padding:14px 0; border-top:1px solid rgba(17,17,17,0.12);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.06em; color:#6B6A65;">FINDING A COUNTRY</span><span style="font-size:16px; line-height:1.35; color:#8A8983; text-decoration:line-through; text-decoration-color:rgba(179,38,30,0.6);">Hunt through menus</span><span style="color:#0A6CC2; font-weight:600;">→</span><span style="font-weight:600; font-size:17px; line-height:1.35; color:#111111;">One click from the mega menu</span></div><div style="border-top:1px solid rgba(17,17,17,0.12);"></div></div>
+  <figure style="margin:clamp(40px,5vw,72px) 0 0; display:flex; flex-direction:column; gap:10px;"><div style="border-radius:16px; overflow:hidden; box-shadow:0 20px 50px rgba(17,17,17,0.12);"><a href="https://www.unocha.org/" target="_blank" rel="noopener" title="Open unocha.org ↗" style="display:block;"><img loading="lazy" decoding="async" src="assets/ocha/v2-megamenu.jpg" alt="Where we work mega menu" style="display:block; width:100%; height:auto;"></a></div><figcaption style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8A8983;">IN PRACTICE · WHERE WE WORK, ONE CLICK TO ANY REGION OR COUNTRY</figcaption></figure>
+  </div>
+</section>
+
+<section id="proposal" data-screen-label="08 Proposal" style="background:#111111; color:#F4F3EF; padding:clamp(80px,10vw,140px) 0;">
+  <div style="max-width:1320px; margin:0 auto; padding:0 clamp(20px,5vw,64px); display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,400px),1fr)); gap:24px 64px; align-items:end;">
+    <div style="display:flex; flex-direction:column; gap:16px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8A8983;">08 · The design</span><h2 style="margin:0; font-weight:600; font-size:clamp(34px,4.4vw,60px); line-height:1; letter-spacing:-0.035em;">Clear paths, <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#7DBDF0;">one system.</span></h2></div>
+    <p style="margin:0; font-size:17px; line-height:1.6; color:#CFCDC6; max-width:52ch;">One set of components carries every page: navigation, footer, region and country pages, stories, documents. Pick a page, tap a number, and the screen jumps to that part.</p>
+  </div>
+  <div style="max-width:1320px; margin:clamp(48px,6vw,72px) auto 0; padding:0 clamp(20px,5vw,64px); display:flex; flex-direction:column; align-items:center; gap:clamp(28px,3.6vw,44px);">
+    <div style="display:flex; gap:4px; padding:5px; border-radius:999px; background:#232220; flex-wrap:wrap; justify-content:center;">
+      <sc-for list="{{ dsTabs }}" as="t" hint-placeholder-count="4"><button onClick="{{ t.go }}" style="border:0; cursor:pointer; padding:11px 20px; border-radius:999px; font-family:'Instrument Sans',sans-serif; font-weight:600; font-size:15px; background:{{ t.bg }}; color:{{ t.fg }};">{{ t.label }}</button></sc-for>
+    </div>
+    <div style="width:100%; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:clamp(24px,3vw,48px);">
+      <div style="flex:1 1 220px; display:flex; flex-direction:column; align-items:flex-end; gap:clamp(28px,3vw,44px); order:1;">
+        <sc-for list="{{ dsL }}" as="c" hint-placeholder-count="2">
+          <button onClick="{{ c.go }}" style="all:unset; cursor:pointer; display:flex; flex-direction:column; align-items:{{ c.align }}; text-align:{{ c.ta }}; gap:10px; opacity:{{ c.op }}; transition:opacity .3s;">
+            <span style="width:34px; height:34px; border-radius:50%; background:{{ c.dot }}; color:{{ c.dotInk }}; border:1.5px solid #7DBDF0; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:13px; display:flex; align-items:center; justify-content:center; transition:background .3s;">{{ c.n }}</span>
+            <span style="font-weight:700; font-size:clamp(18px,1.6vw,22px); letter-spacing:-0.015em; color:#FFFFFF;">{{ c.t }}</span>
+            <span style="font-size:15px; line-height:1.5; color:#CFCDC6; max-width:30ch; text-wrap:pretty;">{{ c.d }}</span>
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.1em; color:#7DBDF0;">JUMP TO IT ↓</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="order:2; display:flex; align-items:center; gap:clamp(10px,1.4vw,20px); flex:0 1 auto; max-width:100%;">
+        <button onClick="{{ dsPrev }}" aria-label="Previous screen" style="flex:none; width:52px; height:52px; border-radius:50%; border:1px solid rgba(255,255,255,0.25); background:transparent; color:#FFFFFF; font-size:22px; cursor:pointer;">←</button>
+        <sc-if value="{{ dsPhone }}" hint-placeholder-val="{{ false }}">
+          <div style="width:min(300px,62vw); padding:10px; border-radius:40px; background:#000000; box-shadow:0 40px 80px rgba(0,0,0,0.5);">
+            <div class="oc-s" ref="{{ dsRef }}" onScroll="{{ dsSpy }}" style="height:min(600px,70vh); border-radius:30px; overflow-y:auto; background:#FFFFFF;"><img loading="lazy" decoding="async" src="{{ ds.src }}" alt="{{ ds.label }}" style="display:block; width:100%; height:auto;"></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ dsDesk }}" hint-placeholder-val="{{ true }}">
+          <figure style="margin:0; width:min(640px,68vw); border-radius:14px; overflow:hidden; background:#FFFFFF; box-shadow:0 40px 80px rgba(0,0,0,0.5);">
+            <div style="display:flex; align-items:center; gap:6px; padding:10px 14px; background:#E9E7E1;"><span style="width:10px; height:10px; border-radius:50%; background:#C9C6BE;"></span><span style="width:10px; height:10px; border-radius:50%; background:#C9C6BE;"></span><span style="width:10px; height:10px; border-radius:50%; background:#C9C6BE;"></span><a href="https://www.unocha.org/" target="_blank" rel="noopener" style="flex:1; margin-left:10px; height:22px; border-radius:6px; background:#FFFFFF; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#6B6A64; display:flex; align-items:center; padding:0 10px; text-decoration:none;">{{ ds.url }}</a></div>
+            <div class="oc-s" ref="{{ dsRef }}" onScroll="{{ dsSpy }}" style="height:min(560px,62vh); overflow-y:auto;"><img loading="lazy" decoding="async" src="{{ ds.src }}" alt="{{ ds.label }}" style="display:block; width:100%; height:auto;"></div>
+          </figure>
+        </sc-if>
+        <button onClick="{{ dsNext }}" aria-label="Next screen" style="flex:none; width:52px; height:52px; border-radius:50%; border:1px solid rgba(255,255,255,0.25); background:transparent; color:#FFFFFF; font-size:22px; cursor:pointer;">→</button>
+      </div>
+      <div style="flex:1 1 220px; display:flex; flex-direction:column; align-items:flex-start; gap:clamp(28px,3vw,44px); order:3;">
+        <sc-for list="{{ dsR }}" as="c" hint-placeholder-count="2">
+          <button onClick="{{ c.go }}" style="all:unset; cursor:pointer; display:flex; flex-direction:column; align-items:{{ c.align }}; text-align:{{ c.ta }}; gap:10px; opacity:{{ c.op }}; transition:opacity .3s;">
+            <span style="width:34px; height:34px; border-radius:50%; background:{{ c.dot }}; color:{{ c.dotInk }}; border:1.5px solid #7DBDF0; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:13px; display:flex; align-items:center; justify-content:center; transition:background .3s;">{{ c.n }}</span>
+            <span style="font-weight:700; font-size:clamp(18px,1.6vw,22px); letter-spacing:-0.015em; color:#FFFFFF;">{{ c.t }}</span>
+            <span style="font-size:15px; line-height:1.5; color:#CFCDC6; max-width:30ch; text-wrap:pretty;">{{ c.d }}</span>
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.1em; color:#7DBDF0;">JUMP TO IT ↓</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+    <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#A9A79F; text-align:center;">{{ dsCounter }} · tap a number to jump, or scroll inside the screen</span>
+  </div>
+  
+</section>
+
+<section data-screen-label="09 Content" style="padding:clamp(80px,10vw,140px) clamp(20px,5vw,64px);">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:48px;">
+    <div style="display:flex; flex-direction:column; gap:16px; max-width:760px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8A8983;">09 · Beyond the pixels</span><h2 style="margin:0; font-weight:600; font-size:clamp(34px,4.4vw,60px); line-height:1; letter-spacing:-0.035em;">Design the content, <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;">not just the page.</span></h2></div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,260px),1fr)); gap:clamp(24px,3vw,44px);">
+      <sc-for list="{{ rules }}" as="r" hint-placeholder-count="4">
+        <div style="padding:22px 4px 0; border-top:3px solid #0A6CC2; display:flex; flex-direction:column; gap:12px;">
+          <span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:13px; letter-spacing:0.12em; color:#0A6CC2;">{{ r.k }}</span>
+          <span style="font-weight:600; font-size:23px; letter-spacing:-0.02em;">{{ r.t }}</span>
+          <span style="font-size:17px; line-height:1.5; color:#2A2925; text-wrap:pretty;">{{ r.d }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+
+<section id="results" data-screen-label="Results" style="padding:clamp(80px,10vw,140px) clamp(20px,5vw,64px);">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:40px;">
+    <div style="display:flex; flex-direction:column; gap:16px; max-width:760px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8A8983;">Results · after launch</span><h2 style="margin:0; font-weight:600; font-size:clamp(34px,4.4vw,60px); line-height:1; letter-spacing:-0.035em;">Shipped it. <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;">Then measured it.</span></h2></div>
+    <div style="border-radius:24px; background-color:#EFEDE7; background-image:radial-gradient(rgba(17,17,17,0.14) 1px, transparent 1.2px); background-size:18px 18px; padding:clamp(20px,3vw,40px); display:flex; flex-direction:column; gap:22px;">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.1em; color:#0A6CC2;">BEFORE → AFTER · 2022 VS 2023</span>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,260px),1fr)); gap:clamp(20px,2.4vw,32px);">
+        <div style="display:flex; flex-direction:column; gap:10px;">
+            <span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px; letter-spacing:0.1em; color:#0A6CC2;">HOMEPAGE WEIGHT</span>
+            <span style="background:#FFFFFF; padding:16px; font-family:'Instrument Serif',serif; font-size:22px; line-height:1.2; color:#8A8983; transform:rotate(-1deg); box-shadow:0 1px 0 rgba(17,17,17,0.08);">Before: <span style="color:#111111; text-decoration:line-through; text-decoration-color:#C2412D;">5.7 MB</span></span>
+            <span style="text-align:center; color:#8A8983; line-height:1;">↓</span>
+            <span style="background:#7DBDF0; padding:12px 14px; color:#111111; transform:rotate(0.8deg); display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span style="font-weight:700; font-size:clamp(30px,3vw,40px); line-height:1; letter-spacing:-0.03em;">1.5 MB</span><span style="font-size:14px; font-weight:600;">74% lighter</span></span>
+          </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+            <span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px; letter-spacing:0.1em; color:#1F7A4D;">FULLY LOADED</span>
+            <span style="background:#FFFFFF; padding:16px; font-family:'Instrument Serif',serif; font-size:22px; line-height:1.2; color:#8A8983; transform:rotate(0.8deg); box-shadow:0 1px 0 rgba(17,17,17,0.08);">Before: <span style="color:#111111; text-decoration:line-through; text-decoration-color:#C2412D;">48 s</span></span>
+            <span style="text-align:center; color:#8A8983; line-height:1;">↓</span>
+            <span style="background:#6FD1A0; padding:12px 14px; color:#111111; transform:rotate(-0.6deg); display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span style="font-weight:700; font-size:clamp(30px,3vw,40px); line-height:1; letter-spacing:-0.03em;">5 s</span><span style="font-size:14px; font-weight:600;">about 10× faster</span></span>
+          </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+            <span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px; letter-spacing:0.1em; color:#C2412D;">ACCESSIBILITY ISSUES</span>
+            <span style="background:#FFFFFF; padding:16px; font-family:'Instrument Serif',serif; font-size:22px; line-height:1.2; color:#8A8983; transform:rotate(-0.6deg); box-shadow:0 1px 0 rgba(17,17,17,0.08);">Before: <span style="color:#111111; text-decoration:line-through; text-decoration-color:#C2412D;">3,000</span></span>
+            <span style="text-align:center; color:#8A8983; line-height:1;">↓</span>
+            <span style="background:#F2A49B; padding:12px 14px; color:#111111; transform:rotate(1deg); display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span style="font-weight:700; font-size:clamp(30px,3vw,40px); line-height:1; letter-spacing:-0.03em;">856</span><span style="font-size:14px; font-weight:600;">71% fewer</span></span>
+          </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+            <span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px; letter-spacing:0.1em; color:#9A6A00;">DOCUMENT ERRORS</span>
+            <span style="background:#FFFFFF; padding:16px; font-family:'Instrument Serif',serif; font-size:22px; line-height:1.2; color:#8A8983; transform:rotate(1deg); box-shadow:0 1px 0 rgba(17,17,17,0.08);">Before: <span style="color:#111111; text-decoration:line-through; text-decoration-color:#C2412D;">51</span></span>
+            <span style="text-align:center; color:#8A8983; line-height:1;">↓</span>
+            <span style="background:#F5C76B; padding:12px 14px; color:#111111; transform:rotate(-0.8deg); display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span style="font-weight:700; font-size:clamp(30px,3vw,40px); line-height:1; letter-spacing:-0.03em;">0</span><span style="font-size:14px; font-weight:600;">zero left</span></span>
+          </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+            <span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px; letter-spacing:0.1em; color:#0A6CC2;">ACCESSIBILITY GRADE</span>
+            <span style="background:#FFFFFF; padding:16px; font-family:'Instrument Serif',serif; font-size:22px; line-height:1.2; color:#8A8983; transform:rotate(-0.8deg); box-shadow:0 1px 0 rgba(17,17,17,0.08);">Before: <span style="color:#111111; text-decoration:line-through; text-decoration-color:#C2412D;">B</span></span>
+            <span style="text-align:center; color:#8A8983; line-height:1;">↓</span>
+            <span style="background:#7DBDF0; padding:12px 14px; color:#111111; transform:rotate(0.6deg); display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span style="font-weight:700; font-size:clamp(30px,3vw,40px); line-height:1; letter-spacing:-0.03em;">A</span><span style="font-size:14px; font-weight:600;">top grade</span></span>
+          </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+            <span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px; letter-spacing:0.1em; color:#1F7A4D;">LARGEST CONTENT PAINT</span>
+            <span style="background:#FFFFFF; padding:16px; font-family:'Instrument Serif',serif; font-size:22px; line-height:1.2; color:#8A8983; transform:rotate(0.6deg); box-shadow:0 1px 0 rgba(17,17,17,0.08);">Before: <span style="color:#111111; text-decoration:line-through; text-decoration-color:#C2412D;">3.25 s</span></span>
+            <span style="text-align:center; color:#8A8983; line-height:1;">↓</span>
+            <span style="background:#6FD1A0; padding:12px 14px; color:#111111; transform:rotate(-1deg); display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span style="font-weight:700; font-size:clamp(30px,3vw,40px); line-height:1; letter-spacing:-0.03em;">2.43 s</span><span style="font-size:14px; font-weight:600;">Fair → Good</span></span>
+          </div>
+      </div>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8A8983;"><span>SOURCE · OCHA PERFORMANCE REVIEW, OCT 2023</span><span>NEXT · FASTER MOBILE, LIGHTER EMBEDS</span></div>
+  </div>
+</section>
+
+<section data-screen-label="99 Close" style="background:#0A6CC2; color:#FFFFFF; padding:clamp(72px,9vw,120px) clamp(20px,5vw,64px);">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:32px;">
+    <div style="display:flex; flex-direction:column; gap:14px; max-width:720px;">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#BFE0FA;">Presented to the ASG · July 2023 · now in production</span>
+      <p style="margin:0; font-weight:600; font-size:clamp(30px,3.8vw,52px); line-height:1.05; letter-spacing:-0.03em;">Design for the person <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;">on the worst day of their year.</span></p>
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:flex-start; gap:20px;"><a href="mailto:yanjaa.design@gmail.com?subject=Project%20inquiry" style="display:inline-flex; padding:16px 26px; background:#FFFFFF; color:#0A6CC2; font-weight:600; font-size:16px; text-decoration:none; border-radius:999px;">Start a project →</a><div style="display:flex; gap:24px; flex-wrap:wrap; font-family:'IBM Plex Mono',monospace; font-size:13px;">
+      <a href="assets/ocha/ocha-creative-overview-2023.pdf" target="_blank" rel="noopener" style="color:#FFFFFF;">Audit deck ↗</a>
+      <a href="https://www.unocha.org/" target="_blank" rel="noopener" style="color:#FFFFFF;">unocha.org ↗</a>
+      <a href="MNG Website 2026.dc.html" style="color:#FFFFFF;">← MNG Summit website</a>
+      <a href="Inside Yemen Case Study.dc.html" style="color:#FFFFFF;">Inside Yemen →</a>
+      <a href="Portfolio Home.dc.html" style="color:#FFFFFF;">All work</a>
+    </div></div>
+  </div>
+</section>
+
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { ac: 0, af: 0,  ai: 0, di: 0, dc: 0 };
+  dsData = [
+    { label: 'Homepage', src: 'assets/ocha/v3-home.jpg', url: 'unocha.org ↗', phone: false, pts: [
+      { t: 'Five doors, one mega menu', d: 'Where we work, what we do, who we are, priorities, latest. Every page sits under one.', y: 0 },
+      { t: 'Plain words first', d: 'One line on the crisis, then four doors in plain language.', y: 0.2 },
+      { t: 'Live response map', d: 'Every active response on one map. Click a pin, land on the country.', y: 0.5 },
+      { t: 'Footer as a site map', d: 'The whole site, one glance, at the bottom of every page.', y: 0.86 } ] },
+    { label: 'Mobile', src: 'assets/ocha/v3-mobile.jpg', url: '', phone: true, pts: [
+      { t: 'Search + menu in reach', d: 'Two buttons top right, on every page.', y: 0 },
+      { t: 'Lead story first', d: 'The most urgent story opens the page, full width.', y: 0.03 },
+      { t: 'Doors become a list', d: 'Who we are, what we do, where we work. Stacked, tappable.', y: 0.3 },
+      { t: 'One-column news', d: 'Stories stack with a clear date and Read more.', y: 0.58 } ] },
+    { label: 'Region', src: 'assets/ocha/v2-asia.jpg', url: 'unocha.org/asia-and-pacific ↗', phone: false, pts: [
+      { t: 'Where am I?', d: 'Region title, breadcrumbs and tabs. No more dead ends.', y: 0 },
+      { t: 'Coverage map + countries', d: 'Every country office in the region, one click away.', y: 0.2 },
+      { t: 'Plan figures by API', d: 'Response plan numbers update themselves.', y: 0.47 },
+      { t: 'Funding, in context', d: 'What is needed and what has arrived, on the same page.', y: 0.72 } ] },
+    { label: 'Country', src: 'assets/ocha/v2-myanmar.jpg', url: 'unocha.org/myanmar ↗', phone: false, pts: [
+      { t: 'Country, region, path', d: 'Name, region and breadcrumbs up top.', y: 0.03 },
+      { t: 'Response first', d: 'What is happening now and how OCHA is responding, before anything else.', y: 0.2 },
+      { t: 'Plan + pooled fund', d: 'Response plan figures and the country pooled fund, fed by API.', y: 0.45 },
+      { t: 'Resources from ReliefWeb', d: 'Reports and updates pulled in, so readers stay on unocha.org.', y: 0.7 } ] },
+    { label: 'News', src: 'assets/ocha/v2-news.jpg', url: 'unocha.org/latest ↗', phone: false, pts: [
+      { t: 'Every story on-site', d: 'News and stories live on unocha.org, not scattered across platforms.', y: 0 },
+      { t: 'Filter and sort', d: 'Search by type, region and date. Find the story in one step.', y: 0.25 },
+      { t: 'Consistent cards', d: 'Same image, date and title pattern on every story.', y: 0.55 } ] },
+    { label: 'Document', src: 'assets/ocha/ui-docpage.jpg', url: 'unocha.org/publications ↗', phone: false, pts: [
+      { t: 'White-labeled ReliefWeb', d: 'Reports open inside unocha.org, so readers stay on the site.', y: 0 },
+      { t: 'Clear metadata', d: 'Date, source, country and format up top. No hunting.', y: 0.3 },
+      { t: 'One download button', d: 'The file is one obvious click away.', y: 0.6 } ] }
+  ];
+  dsJump(k) { this.setState({ dc: k }); const el = this.dsEl; if (!el) return; const p = this.dsData[this.state.di].pts[k]; el.scrollTo({ top: Math.max(0, p.y * el.scrollHeight - el.clientHeight * 0.2), behavior: 'smooth' }); this.dsLock = Date.now(); }
+  dsGo(i) { const n = this.dsData.length; this.setState({ di: ((i % n) + n) % n, dc: 0 }, () => { if (this.dsEl) this.dsEl.scrollTop = 0; }); }
+  dsVals() {
+    const D = this.dsData, i = this.state.di, cur = D[i], c = this.state.dc;
+    const pts = cur.pts.map((p, k) => ({ n: String(k + 1), t: p.t, d: p.d, go: () => this.dsJump(k), op: k === c ? 1 : 0.55, dot: k === c ? '#7DBDF0' : 'transparent', dotInk: k === c ? '#111111' : '#7DBDF0' }));
+    return {
+      ds: cur, dsPhone: cur.phone, dsDesk: !cur.phone,
+      dsL: pts.slice(0, 2).map(p => Object.assign(p, { align: 'flex-end', ta: 'right' })),
+      dsR: pts.slice(2).map(p => Object.assign(p, { align: 'flex-start', ta: 'left' })),
+      dsTabs: D.map((d, k) => ({ label: d.label, go: () => this.dsGo(k), bg: k === i ? '#FFFFFF' : 'transparent', fg: k === i ? '#111111' : '#FFFFFF' })),
+      dsPrev: () => this.dsGo(i - 1), dsNext: () => this.dsGo(i + 1),
+      dsCounter: (i + 1) + ' / ' + D.length,
+      dsRef: el => { this.dsEl = el; },
+      dsSpy: e => { if (this.dsLock && Date.now() - this.dsLock < 700) return; const el = e.currentTarget; const r = el.scrollTop / Math.max(1, el.scrollHeight); let k = 0; cur.pts.forEach((p, j) => { if (r + 0.02 >= p.y) k = j; }); if (k !== this.state.dc) this.setState({ dc: k }); }
+    };
+  }
+  auJump(k) { this.setState({ ac: Math.max(this.state.ac || 0, k), af: k }); const el = this.auEl; if (!el) return; const p = this._base().audit[this.state.ai].pts[k]; el.scrollTo({ top: Math.max(0, p.y * el.scrollHeight - el.clientHeight * 0.2), behavior: 'smooth' }); this.auLock = Date.now(); }
+  auGo(i) { const n = this._base().audit.length; this.setState({ ai: ((i % n) + n) % n, ac: 0, af: 0 }, () => { if (this.auEl) this.auEl.scrollTop = 0; }); }
+  renderVals() {
+    const v = this._base(); const L = v.audit; const n = L.length;
+    const i = ((this.state.ai % n) + n) % n, cur = L[i], c = this.state.ac || 0, f = this.state.af || 0;
+    const pts = cur.pts.map((p, k) => ({ n: String(k + 1), t: p.t, d: p.d, tag: p.tag, go: () => this.auJump(k), op: k === f ? 1 : 0.72, tf: k === f ? 'scale(1.04)' : 'none', dot: k <= c ? '#B3261E' : '#FFFFFF', dotInk: k <= c ? '#FFFFFF' : '#B3261E' }));
+    const auPins = cur.pts.map((p, k) => ({ n: String(k + 1), top: (p.y * 100) + '%', left: p.x + '%', bg: k <= c ? '#B3261E' : '#FFFFFF', ink: k <= c ? '#FFFFFF' : '#B3261E', tf: k === f ? 'scale(1.25)' : 'scale(1)' }));
+    const fp = cur.pts[f] || cur.pts[0]; const auBands = [{ top: (fp.y * 100) + '%', h: (fp.h * 100) + '%' }];
+    return Object.assign(v, this.dsVals(), {
+      au: cur, auPins, auBands, auCounter: (i + 1) + ' / ' + n, auPrev: () => this.auGo(i - 1), auNext: () => this.auGo(i + 1),
+      auL: pts.slice(0, 2).map(p => Object.assign(p, { align: 'flex-end', ta: 'right' })),
+      auR: pts.slice(2).map(p => Object.assign(p, { align: 'flex-start', ta: 'left' })),
+      auTabs: L.map((a, k) => ({ label: a.page, go: () => this.auGo(k), bg: k === i ? '#111111' : 'transparent', fg: k === i ? '#FFFFFF' : '#111111' })),
+      auRef: el => { this.auEl = el; },
+      auSpy: e => { if (this.auLock && Date.now() - this.auLock < 700) return; const el = e.currentTarget; const r = (el.scrollTop + el.clientHeight * 0.45) / el.scrollHeight; const end = el.scrollTop + el.clientHeight >= el.scrollHeight - 4; let k = 0; cur.pts.forEach((p, j) => { if (r >= p.y || end) k = j; }); if (k !== f || k > c) this.setState({ af: k, ac: Math.max(c, k) }); }
+    });
+  }
+  _base() {
+    const A = 'assets/ocha/';
+    return {
+      meta: [{ k: 'Role', v: 'Lead designer, with Murray Garrard' }, { k: 'Client', v: 'UN OCHA · SCB + DMU' }, { k: 'Timeline', v: 'Jan – Jul 2023' }, { k: 'Status', v: 'Approved · in production' }],
+      problems: ['Hard to navigate', 'Inconsistent design', 'No visual hierarchy', 'Sent to third-party sites', 'Complex IA'],
+      audit: [
+        { src: A + 'before-home.png', page: 'Homepage', pts: [{ t: "Nothing leads", d: "News and Featured: equal rows, no priority.", tag: 'NO VISUAL HIERARCHY', y: 0.12, h: 0.11, x: 4 }, { t: "Same card, every job", d: "Featured mixes topics, people and campaigns in one tile style.", tag: 'INCONSISTENT DESIGN', y: 0.24, h: 0.1, x: 4 }, { t: "Crisis buried", d: "Current emergencies sit a third of the way down.", tag: 'NO VISUAL HIERARCHY', y: 0.35, h: 0.07, x: 4 }, { t: "Footer as a dump", d: "Dozens of ungrouped links and icons.", tag: 'COMPLEX IA', y: 0.88, h: 0.11, x: 4 }] },
+        { src: A + 'before-about.png', page: 'About OCHA', pts: [{ t: "No entry path", d: "A big title, then nothing to start from.", tag: 'HARD TO NAVIGATE', y: 0.08, h: 0.06, x: 4 }, { t: "Copy wall", d: "The intro is one dense paragraph.", tag: 'NO VISUAL HIERARCHY', y: 0.15, h: 0.07, x: 4 }, { t: "Tiles all look alike", d: "Nine tinted photos, no hint of where each goes.", tag: 'HARD TO NAVIGATE', y: 0.24, h: 0.43, x: 4 }, { t: "Dead end", d: "Straight into the footer. No next step.", tag: 'HARD TO NAVIGATE', y: 0.69, h: 0.05, x: 4 }] },
+        { src: A + 'before-anticipatory.png', page: 'Anticipatory Action', pts: [{ t: "No summary", d: "Three paragraphs before the point.", tag: 'NO VISUAL HIERARCHY', y: 0.05, h: 0.06, x: 4 }, { t: "Tiny static map", d: "The key visual is a small image.", tag: 'INCONSISTENT DESIGN', y: 0.21, h: 0.08, x: 4 }, { t: "Link-wall sidebar", d: "80+ links run the full page height.", tag: 'COMPLEX IA', y: 0.33, h: 0.25, x: 62 }, { t: "PDFs, not pages", d: "Most resources download files or leave the site.", tag: 'SENT OFF-SITE', y: 0.6, h: 0.25, x: 62 }] },
+        { src: A + 'before-research.png', page: 'Research and reports', pts: [{ t: "Text-wall intro", d: "Readers get a paragraph before any report.", tag: 'NO VISUAL HIERARCHY', y: 0.08, h: 0.07, x: 4 }, { t: "Three grids", d: "Core, Thematic and Policy all use different cards.", tag: 'INCONSISTENT DESIGN', y: 0.18, h: 0.15, x: 4 }, { t: "One tiny filter", d: "A single dropdown for hundreds of reports.", tag: 'HARD TO NAVIGATE', y: 0.36, h: 0.03, x: 4 }, { t: "Pagination everywhere", d: "Each list pages on its own.", tag: 'INCONSISTENT DESIGN', y: 0.53, h: 0.02, x: 4 }] },
+        { src: A + 'before-media.png', page: 'Media Centre', pts: [{ t: "No hook", d: "Two lines of copy, no latest news.", tag: 'NO VISUAL HIERARCHY', y: 0.08, h: 0.06, x: 4 }, { t: "Ten blue tiles", d: "Identical boxes, no priority.", tag: 'NO VISUAL HIERARCHY', y: 0.16, h: 0.45, x: 4 }, { t: "Labels you can't read", d: "White text over busy tinted photos.", tag: 'INCONSISTENT DESIGN', y: 0.32, h: 0.12, x: 4 }, { t: "Orphan tile", d: "Contacts sits alone, easy to miss.", tag: 'HARD TO NAVIGATE', y: 0.62, h: 0.14, x: 4 }] },
+        { src: A + 'before-article.png', page: 'News article', pts: [{ t: "Twitter takes the sidebar", d: "A third-party feed sits beside the story.", tag: 'SENT OFF-SITE', y: 0.13, h: 0.15, x: 58 }, { t: "Small, dense type", d: "Long lines, tight leading, hard on any screen.", tag: 'INCONSISTENT DESIGN', y: 0.3, h: 0.36, x: 4 }, { t: "Related below the fold", d: "Next reads hide under the article.", tag: 'HARD TO NAVIGATE', y: 0.69, h: 0.13, x: 4 }, { t: "No next step", d: "No share, no subscribe, just the footer.", tag: 'HARD TO NAVIGATE', y: 0.83, h: 0.08, x: 4 }] }
+      ],
+      mobile: [
+        { src: A + 'before-m-menu.png', page: 'Mobile menu', note: 'Desktop nav stacked as-is. No hierarchy, no shortcuts.' },
+        { src: A + 'before-m-home.png', page: 'Mobile home', note: 'Every desktop section, shrunk and stacked. A very long scroll.' },
+        { src: A + 'before-m-about.png', page: 'Mobile About', note: 'Six full-screen tiles before you reach any content.' }
+      ],
+      audiences: [
+        { n: '01', name: 'Humanitarian community', who: 'UN agencies, NGOs, cluster coordinators and affected people.', needs: 'current emergency info, resources, advocacy, trends.' },
+        { n: '02', name: 'Institutional donors', who: 'Government staff in foreign policy, development and embassies.', needs: 'funding needs, visibility for their contribution.' },
+        { n: '03', name: 'General public', who: 'People who care about and give to humanitarian causes.', needs: 'news, whether their government gives, a way to donate.' },
+        { n: '04', name: 'The media', who: 'Traditional and social media covering emergencies.', needs: 'press releases, footage, maps, facts and figures.' }
+      ],
+      oldTree: [
+        { h: 'ABOUT OCHA', g: [{ t: 'Our work', i: ['Coordination','Humanitarian financing','Policy','Advocacy','Information management'] }, { t: 'History of OCHA', i: ['History','Strategic plan','Core publication','OCHA in 2021','This is OCHA'] }, { t: 'OCHA leadership', i: ['Leadership','Senior leadership team','Senior management team'] }, { t: 'Themes', i: ['Accountability to affected people','Private sector','Environment in emergencies','Evaluations and reviews'] }, { t: 'Contact us', i: [] }] },
+        { h: 'WHERE WE WORK', g: [{ t: 'Emergencies', i: ['Current','Past','Corporate'] }, { t: 'OCHA presence', i: ['Map','Regional + country offices','Advisory team','Global overview'] }] },
+        { h: 'FUNDING', g: [{ t: 'Funding', i: ['Donors of the year','Budget','Donor support group','Disengaged contributions','Flexible funding','Resources'] }] },
+        { h: 'RESEARCH', g: [{ t: 'Core publications', i: [] }, { t: 'Thematic publications', i: [] }, { t: 'Policy briefs and studies', i: [] }] },
+        { h: 'MEDIA CENTRE', g: [{ t: 'ERC/USG speeches', i: [] }, { t: 'DERC/ASG speeches', i: [] }, { t: 'Press releases', i: [] }, { t: 'News and updates', i: [] }, { t: 'Events', i: [] }, { t: 'Maps and infographics', i: [] }, { t: 'Humanitarian reports', i: [] }, { t: 'Videos', i: [] }, { t: 'Photos', i: [] }, { t: 'Contact us', i: [] }] },
+        { h: 'JOBS', g: [{ t: 'Job applications', i: [] }, { t: 'Internships', i: [] }, { t: 'Professional categories', i: [] }] },
+        { h: 'DONATE', g: [{ t: 'Off-site ↗', i: ['Crisis relief page'] }] },
+        { h: 'SEARCH', g: [] }
+      ],
+      audMap: [
+        { name: 'Humanitarian community', x: '80%', y: '20%', d: '64px', c: '#0A6CC2' },
+        { name: 'The media', x: '58%', y: '40%', d: '40px', c: '#E0654F' },
+        { name: 'Institutional donors', x: '30%', y: '30%', d: '36px', c: '#1F7A4D' },
+        { name: 'General public', x: '22%', y: '76%', d: '48px', c: '#8A8983' }
+      ],
+      personas: [
+        { name: 'Nyagoy', roleLc: 'aid worker', painShort: 'Bounced to third-party sites, can\'t get back.', fix: 'Emergencies up front. No off-site dead ends.', q: 'I need what is happening now, not a link to another site.', role: 'AID WORKER', c: '#0A6CC2', goal: 'Get current emergency information and stay on top of updates.', pain: 'Sent to third-party sites she can\'t get back from. Can\'t find things fast.' },
+        { name: 'Amy', roleLc: 'donor', painShort: 'Funding needs buried in the architecture.', fix: 'Funding status on every crisis page.', q: 'Show me where the money is needed, and what we already gave.', role: 'DONOR', c: '#1F7A4D', goal: 'See funding needs and the visibility of her government\'s commitments.', pain: 'Complex architecture hides funding needs for specific emergencies.' },
+        { name: 'Robin', roleLc: 'journalist', painShort: 'Media assets scattered, contacts missing.', fix: 'One media hub with press contacts.', q: 'Give me the story, the photos, and someone to call.', role: 'JOURNALIST', c: '#E0654F', goal: 'Find news, multimedia and the OCHA media team\'s contacts.', pain: 'Resources are scattered and contacts are missing or off-site.' }
+      ],
+      hmw: [
+        { k: 'NAVIGATION', c: '#7DBDF0', dc: '#0A6CC2', r: '-1deg', r2: '0.8deg', ql: 'create navigation that lets people find what they need, easily?', q: 'Create navigation that lets people find what they need, easily?', a: 'Dropdown + secondary navigation' },
+        { k: 'INFORMATION ARCHITECTURE', c: '#6FD1A0', dc: '#1F7A4D', r: '0.8deg', r2: '-0.6deg', ql: 'simplify the architecture so it feels intuitive?', q: 'Simplify the architecture so it feels intuitive?', a: 'Fewer levels, overview footer' },
+        { k: 'DESIGN SYSTEM', c: '#F2A49B', dc: '#C2412D', r: '-0.6deg', r2: '1deg', ql: 'make the site consistent and visually coherent?', q: 'Make the site consistent and visually coherent?', a: 'Shared components, strong hierarchy' },
+        { k: 'DYNAMIC ELEMENTS', c: '#F5C76B', dc: '#9A6A00', r: '1deg', r2: '-0.8deg', ql: 'raise engagement and keep people on the site?', q: 'Raise engagement and keep people on the site?', a: 'Interactive stories and maps' }
+      ],
+      refs: ['UNEP', 'Doctors Without Borders', 'Patagonia', 'The Nature Conservancy', 'UNDP', 'UNICEF'],
+      matrix: [
+        { tag: 'quick wins', tc: '#0A6CC2', note: '#BFDDF6', notes: [{ t: 'Dropdown navigation', r: '-1.2deg' }, { t: 'Secondary navigation', r: '0.8deg' }, { t: 'Strong visual hierarchy', r: '-0.5deg' }, { t: 'Clear visual guidance', r: '1.1deg' }] },
+        { tag: 'big bets', tc: '#111111', note: '#FFFFFF', notes: [{ t: 'Information architecture', r: '-1.2deg' }, { t: 'Consistent components', r: '0.8deg' }] },
+        { tag: 'nice to have', tc: '#8A8983', note: '#FFFFFF', notes: [] },
+        { tag: 'later', tc: '#9A6A00', note: '#F5E3B5', notes: [{ t: 'Interactive stories', r: '-1.2deg' }, { t: 'Interactive map', r: '0.8deg' }] }
+      ],
+      screens: [
+        { src: 'assets/ocha/v2-intro.jpg', name: 'Homepage intro', k: 'LANGUAGE', note: 'Four plain doors: who we are, what we do, where we work, how you can help.', w: 'min(620px, 80vw)' },
+        { src: 'assets/ocha/v2-asia.jpg', name: 'Regional office · Asia Pacific', k: 'TEMPLATE', note: 'Overview, regional map, every country, response plan, resources and funding.', w: 'min(300px, 70vw)' },
+        { src: 'assets/ocha/v2-wca.jpg', name: 'Regional office · West and Central Africa', k: 'TEMPLATE', note: 'Same template, different region. Map, countries, funding update.', w: 'min(340px, 70vw)' },
+        { src: 'assets/ocha/v2-myanmar.jpg', name: 'Country office · Myanmar', k: 'TEMPLATE', note: 'Response first, then plan figures, pooled fund, resources pulled from ReliefWeb.', w: 'min(300px, 70vw)' },
+        { src: 'assets/ocha/v2-niger.jpg', name: 'Country office · Niger', k: 'TEMPLATE', note: 'Population, needs and reach up front. Figures fed by API, report one click away.', w: 'min(380px, 70vw)' },
+        { src: 'assets/ocha/v2-news.jpg', name: 'News and stories', k: 'ON-SITE', note: 'Every story hosted on unocha.org, searchable and sortable.', w: 'min(340px, 70vw)' },
+        { src: 'assets/ocha/ui-footer.jpg', name: 'Footer', k: 'NAV', note: 'On every page: a full site overview and more ways in.', w: 'min(620px, 80vw)' },
+        { src: 'assets/ocha/ui-docpage.jpg', name: 'Document page', k: 'ON-SITE', note: 'White-labeled ReliefWeb documents, so readers stay on the site.', w: 'min(520px, 80vw)' }
+      ],
+      iaTree: [
+        { h: 'WHERE WE WORK', c: '#0A6CC2', line: 'rgba(10,108,194,0.35)', items: [{ t: 'Headquarters' }, { t: 'Asia and the Pacific', sub: true }, { t: 'Europe', sub: true }, { t: 'Latin America and the Caribbean', sub: true }, { t: 'Middle East and North Africa', sub: true }, { t: 'Pacific Islands', sub: true }, { t: 'Southern and Eastern Africa', sub: true }, { t: 'West and Central Africa', sub: true }] },
+        { h: 'WHAT WE DO', c: '#0A6CC2', line: 'rgba(10,108,194,0.35)', items: [{ t: 'We coordinate' }, { t: 'We campaign' }, { t: 'We develop policy' }, { t: 'We fund' }, { t: 'We inform' }] },
+        { h: 'WHO WE ARE', c: '#0A6CC2', line: 'rgba(10,108,194,0.35)', items: [{ t: 'This is OCHA' }, { t: 'Our leadership' }, { t: 'Our funding' }, { t: 'Contact us' }] },
+        { h: 'OUR PRIORITIES', c: '#0A6CC2', line: 'rgba(10,108,194,0.35)', items: [{ t: 'Accountability to affected people' }, { t: 'Anticipatory action' }, { t: 'Civil-military coordination' }, { t: 'Climate change' }, { t: 'Flagship Initiative' }, { t: 'Localization' }, { t: 'Humanitarian access' }, { t: 'Internal displacement' }, { t: 'Protection of civilians' }] },
+        { h: 'LATEST', c: '#0A6CC2', line: 'rgba(10,108,194,0.35)', items: [{ t: 'News and stories' }, { t: 'Speeches and statements' }, { t: 'Publications' }, { t: 'Campaigns' }, { t: 'Events' }] },
+        { h: 'DONATE', c: '#E0654F', line: 'transparent', items: [] }
+      ],
+      goals: [
+        { n: '1', r: '-1deg', kpis: [{ t: 'One design system', r: '-1deg' }, { t: 'Shared components', r: '0.8deg' }, { t: 'Consistent hierarchy', r: '-0.5deg' }], t: 'Improve visual identity', d: 'A coherent look and a design system every page inherits.' },
+        { n: '2', r: '0.8deg', kpis: [{ t: 'Simpler architecture', r: '-1deg' }, { t: 'Plain language', r: '0.8deg' }, { t: 'No off-site dead ends', r: '-0.5deg' }], t: 'Enhance user experience', d: 'Simpler architecture, plain language, fewer dead ends.' },
+        { n: '3', r: '-0.6deg', kpis: [{ t: 'Single-source content', r: '-1deg' }, { t: 'Figures via API', r: '0.8deg' }, { t: 'Small core team', r: '-0.5deg' }], t: 'Streamline content management', d: 'Single-source content, automated figures, a small core team.' }
+      ],
+      rules: [
+        { k: 'LANGUAGE', t: 'Brief and clear', d: 'Non-technical and public facing. Few acronyms, all spelled out. "We" and "our", speaking straight to the reader.' },
+        { k: 'JOURNEYS', t: 'Stay on the site', d: 'Documents are white-labeled and stories hosted on unocha.org. No more broken journeys.' },
+        { k: 'SINGLE SOURCE', t: 'Pulled, not pasted', d: 'ReliefWeb is the document repository. Figures come in through APIs, so they stay current.' },
+        { k: 'GOVERNANCE', t: 'Fewer hands, better content', d: 'A mix of static, automated and dynamic content, run by a small core of trained managers.' }
+      ],
+      phases: [
+        { name: 'Phase 1', status: 'IN PRODUCTION', c: '#0A6CC2', items: ['Content and design developed together', 'Work with IMB on technical capacity', 'User testing and troubleshooting', 'Soft launch with all core pages'] },
+        { name: 'Phase 2', status: 'NEXT', c: '#7DBDF0', items: ['Fix technical, content and design issues', 'Visual storytelling pages', 'Media centre linked to image sharing'] },
+        { name: 'Phase 3', status: 'LATER', c: '#B5B3AC', items: ['Keep correcting what users surface', 'Refine the direction as the site evolves'] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Caveat:wght@700&amp;family=Bricolage+Grotesque:wght@800&amp;display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#F4F3EF; }
+  a { color:#111111; text-decoration:none; } a:hover { color:#E2552B; }
+</style>
+</helmet>
+<main style="font-family:'Instrument Sans',sans-serif; color:#111111; background:#F4F3EF; min-height:100vh;">
+
+  <header style="position:sticky; top:0; z-index:10; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px clamp(20px,5vw,64px); background:rgba(244,243,239,0.88); backdrop-filter:blur(10px);">
+    <a href="#top" style="font-weight:600; font-size:16px; letter-spacing:-0.01em;">Yanjaa</a>
+    <nav style="display:flex; gap:clamp(14px,2.5vw,28px); font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase;">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="mailto:yanjaa.design@gmail.com">Contact</a>
+    </nav>
+  </header>
+
+  <section id="top" data-screen-label="01 Intro" style="max-width:1280px; margin:0 auto; padding:clamp(56px,9vw,128px) clamp(20px,5vw,64px) clamp(40px,6vw,80px); display:flex; flex-direction:column; gap:28px;">
+    <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:#6B6A64;">BRAND · EVENT · DIGITAL DESIGNER · NEW YORK</span>
+    <h1 style="margin:0; font-weight:600; font-size:clamp(40px,6.4vw,92px); line-height:0.98; letter-spacing:-0.045em; max-width:15ch; text-wrap:balance;">I design the brands that bring <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#E2552B;">people</span> together.</h1>
+    <p style="margin:0; font-size:clamp(17px,1.5vw,20px); line-height:1.55; color:#4A4944; max-width:56ch; text-wrap:pretty;">Identities, event systems and websites for communities and mission-driven organizations. Human judgment first, AI as the assistant.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:12px;">
+      <a href="#work" style="padding:14px 22px; border-radius:999px; background:#111111; color:#F4F3EF; font-weight:600; font-size:15px;">See the work ↓</a>
+      <a href="mailto:yanjaa.design@gmail.com" style="padding:14px 22px; border-radius:999px; border:1px solid rgba(17,17,17,0.2); font-weight:600; font-size:15px;">Start a project</a>
+    </div>
+  </section>
+
+  <section id="work" data-screen-label="02 Work" style="max-width:1280px; margin:0 auto; padding:0 clamp(20px,5vw,64px) clamp(64px,9vw,120px); display:flex; flex-direction:column; gap:clamp(64px,8vw,112px);">
+    <sc-for list="{{ orgs }}" as="o" hint-placeholder-count="0">
+      <div style="display:flex; flex-direction:column; gap:28px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px 40px; padding-top:20px; border-top:1px solid rgba(17,17,17,0.14);">
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:#6B6A64;">{{ o.meta }}</span>
+            <h2 style="margin:0; font-weight:600; font-size:clamp(30px,3.6vw,48px); line-height:1; letter-spacing:-0.035em;">{{ o.name }}</h2>
+          </div>
+          <p style="margin:0; font-size:16px; line-height:1.55; color:#4A4944; max-width:44ch; text-wrap:pretty;">{{ o.blurb }}</p>
+        </div>
+        <sc-if value="{{ o.soon }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex; align-items:center; justify-content:center; min-height:220px; border-radius:20px; border:1.5px dashed rgba(17,17,17,0.22);">
+            <span style="font-family:'Instrument Serif',serif; font-style:italic; font-size:clamp(24px,2.6vw,34px); color:#6B6A64;">Case studies coming soon.</span>
+          </div>
+        </sc-if>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%,300px),1fr)); gap:clamp(16px,2vw,24px);">
+          <sc-for list="{{ o.projects }}" as="p" hint-placeholder-count="0">
+            <a href="{{ p.href }}" style="display:flex; flex-direction:column; gap:14px; color:#111111;">
+              <div style="position:relative; aspect-ratio:4 / 3; border-radius:18px; overflow:hidden; background:{{ p.bg }}; display:flex; align-items:center; justify-content:center;">
+                <sc-if value="{{ p.isLockup }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex; flex-direction:column; align-items:flex-start;"><span style="display:flex; align-items:center; gap:8px; line-height:1;"><span style="font-family:'Caveat',cursive; font-weight:700; font-size:clamp(64px,7vw,104px); color:#F0793F; transform:rotate(-3deg); display:inline-block;">Hi</span><span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(26px,2.8vw,42px); color:#DC3F1B;">×</span><span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(50px,5.4vw,80px); letter-spacing:-0.03em; color:#4DB1FF;">AI</span></span></span></sc-if>
+                <sc-if value="{{ p.isPhone }}" hint-placeholder-val="{{ false }}"><div style="position:absolute; right:14%; bottom:0; width:32%; border-radius:26px 26px 0 0; padding:7px 7px 0; background:#111111;"><div style="aspect-ratio:9 / 15; border-radius:20px 20px 0 0; overflow:hidden;"><div role="img" aria-label="{{ p.title }}" style="width:100%; height:100%; background-image:{{ p.bgImg }}; background-size:100% auto; background-position:50% 0; background-repeat:no-repeat;"></div></div></div></sc-if>
+                <sc-if value="{{ p.isMark }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="{{ p.title }}" style="width:{{ p.w }}; height:70%; background-image:{{ p.bgImg }}; background-size:contain; background-position:center; background-repeat:no-repeat;"></div></sc-if>
+                <span style="position:absolute; left:18px; bottom:16px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.14em; color:{{ p.ink }};">{{ p.kicker }}</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px;">
+                <div style="display:flex; flex-direction:column; gap:4px; min-width:0;">
+                  <span style="font-weight:600; font-size:clamp(18px,1.6vw,22px); letter-spacing:-0.02em;">{{ p.title }}</span>
+                  <span style="font-size:14px; color:#6B6A64;">{{ p.sub }}</span>
+                </div>
+                <span style="flex-shrink:0; font-family:'IBM Plex Mono',monospace; font-size:12px; color:#6B6A64;">{{ p.year }} ↗</span>
+              </div>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </section>
+
+  <section id="about" data-screen-label="03 About" style="background:#111111; color:#F4F3EF;">
+    <div style="max-width:1280px; margin:0 auto; padding:clamp(64px,9vw,120px) clamp(20px,5vw,64px); display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,320px),1fr)); gap:40px 64px; align-items:end;">
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:#A3A29B;">ABOUT</span>
+        <h2 style="margin:0; font-weight:600; font-size:clamp(32px,4vw,56px); line-height:1; letter-spacing:-0.04em; text-wrap:balance;">Have a brand, an event or a site to build? <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#F4B819;">Let's talk.</span></h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <p style="margin:0; font-size:17px; line-height:1.6; color:#CFCDC6; text-wrap:pretty;">Short bio goes here. Three lines on who you are, how you work and what you're best at.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px 24px; font-family:'IBM Plex Mono',monospace; font-size:13px;">
+          <a href="mailto:yanjaa.design@gmail.com" style="color:#F4F3EF;">yanjaa.design@gmail.com ↗</a>
+          </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;focus&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;All&quot;,&quot;Brand identity&quot;,&quot;Event branding&quot;,&quot;Web + UX&quot;,&quot;Social&quot;,&quot;Print&quot;],&quot;default&quot;:&quot;All&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Tailor for an application&quot;},&quot;showComingSoon&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Tailor for an application&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const focus = this.props.focus ?? 'All';
+    const showSoon = this.props.showComingSoon ?? true;
+    const MNG = [
+      { title: 'Hi × AI', sub: 'Brand + event system · 200K IG reach', year: '2026', href: 'MNG Summit 2026.dc.html', kind: 'lockup', bg: '#0B1A2E', ink: '#9DB6D4', kicker: 'EVENT BRAND · 2026', tags: ['Event branding', 'Social', 'Print'] },
+      { title: 'MNG website', sub: 'UX/UI · mobile-first IA', year: '2026', href: 'MNG Website 2026.dc.html', kind: 'phone', img: 'assets/web26/m-home.jpg', bg: '#F4B819', ink: '#111111', kicker: 'WEBSITE · 2026', tags: ['Web + UX'] },
+      { title: 'United for Impact', sub: '10-year brand · sold out, 97% attendance', year: '2024', href: 'MNG Summit 2024.dc.html', kind: 'mark', img: 'assets/2024/ten-mark.svg', w: '62%', bg: '#0D0D0D', ink: '#BFB6AE', kicker: 'EVENT BRAND · 2024', tags: ['Event branding', 'Social'] },
+      { title: 'Future of Work', sub: 'Brand + event system', year: '2022', href: 'MNG Summit 2022.dc.html', kind: 'mark', img: 'assets/2022/logo.png', w: '46%', bg: 'linear-gradient(135deg,#0A4C9C 0%,#7E2F72 55%,#E2183F 100%)', ink: '#FFFFFF', kicker: 'EVENT BRAND · 2022', tags: ['Event branding'] },
+      { title: 'MNG Summit identity', sub: 'Organization rebrand, still in use', year: '2019', href: 'MNG Identity 2019.dc.html', kind: 'mark', img: 'assets/2019/summit-g-white.png', w: '40%', bg: '#00509D', ink: '#CFE0F2', kicker: 'IDENTITY · 2019', tags: ['Brand identity'] }
+    ];
+    const pick = list => list.filter(p => focus === 'All' || p.tags.includes(focus))
+      .map(p => ({ ...p, isLockup: p.kind === 'lockup', isPhone: p.kind === 'phone', isMark: p.kind === 'mark', bgImg: p.img ? `url("${p.img}")` : 'none' }));
+    const orgs = [
+      { name: 'United Nations · OCHA', meta: '2021– · UN OFFICE FOR THE COORDINATION OF HUMANITARIAN AFFAIRS', blurb: 'A campaign championed by the Secretary-General, and the redesign of unocha.org.', projects: pick([
+        { title: 'unocha.org redesign', sub: 'UX/UI · 74% lighter, A-grade accessibility', year: '2023', href: 'UN OCHA Website.dc.html', kind: 'phone', img: 'assets/ocha/before-m-home.png', bg: '#0A6CC2', ink: '#FFFFFF', kicker: 'UX/UI · 2023', tags: ['Web + UX'] },
+        { title: 'Inside Yemen', sub: 'Campaign microsite · I led it end to end', year: '2021', href: 'Inside Yemen Case Study.dc.html', kind: 'phone', img: 'assets/yemen/iy-phone.jpg', bg: '#BE332F', ink: '#FFFFFF', kicker: 'CAMPAIGN · 2021', tags: ['Web + UX'] }
+      ]), soon: false },
+      { name: 'MNG Summit', meta: '2019–2026 · NONPROFIT · NEW YORK', blurb: 'One parent identity, three event brands and a new website for the Mongolian diaspora’s largest gathering.', projects: pick(MNG), soon: false },
+      { name: 'riACT', meta: '2018 · CLIMATE TECH STARTUP · THESIS', blurb: 'Name, identity, packaging and digital for a startup that turns captured CO2 into soil treatment.', projects: pick([
+        { title: 'riACT identity', sub: 'Name, wordmark, packaging, web + app', year: '2018', href: 'Riact Identity 2018.dc.html', kind: 'mark', img: 'assets/riact/riact-logo-white.svg', w: '58%', bg: '#111111', ink: '#F7E94A', kicker: 'IDENTITY · 2018', tags: ['Brand identity', 'Print', 'Web + UX'] }
+      ]), soon: false }
+    ].filter(o => o.soon ? showSoon : o.projects.length);
+    return { orgs };
+  }
+}
+</script>
+</body>
+</html>

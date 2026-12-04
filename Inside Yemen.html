@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside Yemen: Portraits of Resilience</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Condensed:wght@400;700&family=Anton&display=swap" rel="stylesheet">
+<script src="image-slot.js"></script>
+<script src="https://unpkg.com/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:#F2F0EC;font-family:'Roboto',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#F2F0EC}a:hover{color:#E0524D}
+.red{color:#E0524D}
+#bar{position:fixed;top:0;left:0;height:3px;background:#BE332F;z-index:50;width:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(18px,4vw,48px);background:linear-gradient(#000b,#0000)}
+nav img{height:30px;display:block}
+nav .links{display:flex;gap:clamp(14px,2.4vw,28px);align-items:center}
+nav .links a{text-decoration:none;font-size:15px;font-weight:500}
+.pf{position:fixed;right:clamp(14px,3vw,28px);bottom:clamp(14px,3vw,28px);z-index:40;background:#F2F0EC;color:#111!important;text-decoration:none;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:500;box-shadow:0 8px 30px #0008}
+
+/* hero */
+.hero{position:relative;height:100vh;min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 20px 5vh;overflow:hidden}
+.hero-img{position:absolute;inset:0}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block}
+.hero h1{position:relative;margin:0;font-family:'Anton',Impact,sans-serif;font-weight:400;color:#D8322C;font-size:clamp(56px,7vw,104px);line-height:.92;letter-spacing:.005em}
+.hero .sub{position:relative;font-family:'Roboto',sans-serif;font-weight:400;letter-spacing:.01em;font-size:clamp(20px,2.2vw,32px);line-height:1;margin-top:2px}
+
+/* intro lines */
+.open-wrap{position:relative}
+.open-wrap > .hero{position:sticky;top:0;z-index:0}
+.open-wrap > .hero h1,.open-wrap > .hero .sub{transition:opacity .2s linear}
+.intro{height:600vh;margin-top:-100vh;position:relative;z-index:1}
+.intro-dim{position:sticky;top:0;height:100vh;margin-bottom:-100vh;background:#000;opacity:0;pointer-events:none}
+.intro-in{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,4.5vh,48px);text-align:center;padding:0 2vw}
+.intro p{margin:0;white-space:nowrap;font-size:min(2.05vw,34px);font-weight:500;line-height:1.3;filter:blur(14px);opacity:.25;transition:filter 1.8s ease,opacity 1.8s ease}
+.intro p.on{filter:blur(0);opacity:1}
+.intro p:not(.on):not(.next){opacity:0}
+@media (max-width:700px){.intro p{white-space:normal;font-size:20px;max-width:90vw}}
+.intro p.red{font-weight:700;text-transform:uppercase;margin-top:6px}
+
+/* portrait: sticky image, beats scroll on the left */
+.pt{position:relative}
+.pt-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#000}
+.pt-img{position:absolute;right:0;top:0;height:100%;width:min(100%,74vw);display:block}
+.pt-img img{width:100%;height:100%;object-fit:cover;display:block}
+.pt-fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#000 22%,rgba(0,0,0,.55) 42%,rgba(0,0,0,0) 64%)}
+.pt-beats{position:relative;z-index:2;margin-top:-100vh}
+.pt-first .pt-stage{background:transparent}
+.pt-first .pt-fade{display:none}
+.pt-first .pt-img{width:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 18%,#000 62%);mask-image:linear-gradient(90deg,transparent 0,transparent 18%,#000 62%)}
+.pt-first .pt-img img{object-position:right center}
+.pt-first .beat > div{max-width:min(620px,calc(100vw - 2*clamp(20px,6vw,90px)));overflow-wrap:break-word}
+body{overflow-x:clip}
+@media (max-width:900px){
+ .pt-first .pt-img{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 30%,rgba(0,0,0,.35) 70%,rgba(0,0,0,.2) 100%);mask-image:linear-gradient(180deg,#000 0,#000 30%,rgba(0,0,0,.35) 70%,rgba(0,0,0,.2) 100%)}
+ .pt-first .pt-img img{object-position:72% center}
+ .pt-first .who,.pt-first .say{text-shadow:0 2px 18px rgba(0,0,0,.85)}
+}
+.pt-first .pt-beats,.pt-first .beat,.pt-first .beat > div{background:transparent!important}
+.pt-first{margin-top:-200vh;z-index:2}
+.road{position:relative;z-index:3;margin-top:-200vh}
+.road-stage{position:sticky;top:0;height:100vh;overflow:hidden;pointer-events:none}
+.road-fx{position:absolute;inset:0;opacity:0}
+.road-fx video{width:100%;height:100%;object-fit:cover;display:block}
+.road-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,.25) 60%)}
+.road-beats{position:relative;margin-top:-100vh;padding-top:235vh}
+.rb{min-height:60vh;display:flex;align-items:center;padding:0 clamp(20px,6vw,90px)}
+.rb-end{min-height:160vh}
+.pt-hala{z-index:5}
+.hunger{position:relative;height:340vh;z-index:6;margin-top:-120vh}
+.hunger .cap .g{transition:opacity 1.2s ease .9s}
+.hunger .cap:not(.h-on) .g{opacity:.12;transition-delay:0s}
+.hunger-in{position:fixed;top:0;left:0;right:0;height:100vh;z-index:6;pointer-events:none;will-change:opacity;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,34px);padding:0 clamp(20px,6vw,90px);max-width:1500px}
+.hunger .cap{margin:0;font-size:clamp(24px,3.3vw,54px);line-height:1.14;opacity:0;filter:blur(12px);transition:filter 1.2s ease,opacity 1.2s ease}
+.hunger .cap .g{color:#A9A59D}
+.hunger .cap.h-next{opacity:.35}
+.hunger .cap.h-on{opacity:1;filter:blur(0)}
+.hunger .cap.red{color:#C0322B}
+.journey{z-index:4;margin-top:-160vh}
+.road.parked{margin-top:0}
+.journey .mapwrap{opacity:0}
+.journey .steps{padding-top:110vh}
+.journey .steps::after{content:'';display:block;height:130vh}
+.pt-hala .pt-beats{padding-top:320vh}
+.pt-seham{margin-top:-100vh;z-index:7}
+.pt-seham .pt-beats{padding-top:200vh}
+.pt-seham .beat.beat-lead{height:0}
+.pt-hend{margin-top:-235vh;z-index:8}
+.pt-hend .pt-beats{padding-top:200vh}
+.pt-hend .beat.beat-lead{height:60vh}
+.pt .beat > div{max-width:min(27vw,520px)!important}
+.pt .beat{padding-left:10vw!important;padding-right:0!important}
+.pt .who{font-weight:700!important;font-size:clamp(16px,1.3vw,21px)!important;line-height:1.6}
+.pt .say{font-weight:400;font-size:clamp(16px,1.3vw,21px)!important;line-height:1.75!important;color:#A6A39D}
+.pt .say b{font-weight:700;color:#FFFFFF}
+.pt-first .beat{padding-top:6vh!important;padding-bottom:6vh!important}
+@media (max-width:900px){.pt .beat > div{max-width:calc(100vw - 2*clamp(20px,6vw,90px))!important}}
+.pt-hala .beat.beat-lead{height:130vh}
+.rcap{margin:0;max-width:1000px;font-family:'Roboto Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(22px,2.6vw,38px);line-height:1.18;text-shadow:0 2px 24px rgba(0,0,0,.6);filter:blur(10px);opacity:.15;transition:filter 1s ease,opacity 1s ease}
+.rcap .g{color:#C9C5BD;font-weight:400}
+.rb.on .rcap{filter:blur(0);opacity:1}
+.pt-first .pt-beats{padding-top:160vh}
+.pt-first .beat{height:auto;padding-top:2.2vh;padding-bottom:2.2vh}
+.pt-first .beat > div{filter:none!important;opacity:1!important;transition:none}
+.pt-first .who,.pt-first .say b,.pt-first .say .rest{display:inline;transition:filter .5s ease,opacity .5s ease;will-change:filter,opacity}
+.pt-first .who{display:block}
+.pt-first .beat.beat-lead{height:210vh}
+.beat{height:100vh;display:flex;align-items:center;padding:0 clamp(20px,6vw,90px)}
+.beat > div{max-width:min(380px,80vw);filter:blur(8px);opacity:.5;transition:filter .9s ease,opacity .9s ease}
+.beat.on > div{filter:blur(0);opacity:1}
+.who{font-weight:500;font-size:clamp(20px,2vw,30px)}
+.say{font-size:clamp(16px,1.3vw,19px);line-height:1.6;font-weight:400;color:#D9D6CF}
+.say b{color:#FFFFFF;font-weight:700}
+.todo{color:#8C8880;border-left:2px dashed #5A5650;padding-left:12px}
+
+/* stat statements */
+.stat{padding:22vh clamp(20px,6vw,90px);max-width:1100px}
+.cap{margin:0 0 22px;font-family:'Roboto Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(22px,2.6vw,38px);line-height:1.18;letter-spacing:.005em}
+.cap .g{color:#9C9890;font-weight:400}
+.stat .cap{filter:blur(10px);opacity:.5;transition:filter 1s,opacity 1s}
+.stat.on .cap{filter:blur(0);opacity:1}
+.stat.on .cap:nth-child(2){transition-delay:.4s}.stat.on .cap:nth-child(3){transition-delay:.8s}
+
+/* aerial: sticky footage, caps scroll over it */
+.aer{position:relative}
+.aer-stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.aer-stage > *{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.aer-stage:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.15) 40%,rgba(0,0,0,.55))}
+.aer-text{position:relative;z-index:2;margin-top:-100vh}
+.aer-text .cap{opacity:1}
+.aer-text .cap *{opacity:1}
+.aer-step{height:100vh;display:flex;align-items:center;padding:0 clamp(20px,6vw,90px)}
+.aer-step .cap{max-width:1000px;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+
+/* video */
+.vid{position:relative;height:100vh;overflow:hidden}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.65))}
+.vid .cap{position:absolute;z-index:1;left:clamp(20px,6vw,90px);right:clamp(20px,6vw,90px);bottom:clamp(40px,10vh,110px);max-width:1000px;opacity:1}
+.vid .cap *{opacity:1}
+
+/* map (journey, unchanged) */
+.journey{position:relative}
+.mapwrap{position:sticky;top:0;height:100vh;overflow:hidden;background:#05070A}
+#map{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;left:clamp(18px,5vw,64px);bottom:clamp(24px,6vh,56px);display:flex;gap:clamp(24px,4vw,56px);z-index:2}
+.hud .n{font-family:'Anton',Impact,sans-serif;font-size:clamp(48px,7vw,104px);line-height:.9}
+.hud .l{margin-top:8px;opacity:.7;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+.maptitle{position:absolute;left:clamp(18px,5vw,64px);top:90px;z-index:2}
+.steps{position:relative;z-index:3;margin-top:-100vh;pointer-events:none}
+.step{height:110vh;display:flex;align-items:center;justify-content:flex-end;padding:0 clamp(18px,5vw,72px)}
+.card{pointer-events:auto;max-width:400px;background:#000c;backdrop-filter:blur(6px);border-left:3px solid #BE332F;padding:24px 26px;opacity:.25;transition:opacity .6s}
+.card.on{opacity:1}
+.card h3{margin:8px 0 10px;font-weight:500;font-size:24px}
+.card p{margin:0;font-weight:300;font-size:17px;line-height:1.55}
+.mono{font-weight:500;letter-spacing:.18em;text-transform:uppercase;font-size:12px}
+
+/* outro */
+.outro{height:400vh;position:relative;z-index:23;margin-top:-110vh}
+.outro-in{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,3.5vh,36px);text-align:center;padding:0 2vw}
+.outro p{margin:0;white-space:nowrap;font-size:min(2.05vw,34px);font-weight:500;line-height:1.3;filter:blur(14px);opacity:.25;transition:filter 1.8s ease,opacity 1.8s ease}
+.outro p.on{filter:blur(0);opacity:1}
+.outro p:not(.on):not(.next){opacity:0}
+@media (max-width:700px){.outro p{white-space:normal;font-size:20px;max-width:90vw}}
+.outro .peace{margin-top:40px;font-family:'Roboto Condensed',sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(16px,1.6vw,20px)}
+footer{padding:36px clamp(18px,5vw,72px) 90px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;border-top:1px solid #222;opacity:.7;font-size:13px}
+
+.camp{position:relative;z-index:9;margin-top:-100vh}
+.camp-stage{position:sticky;top:0;height:100vh;overflow:hidden;pointer-events:none}
+.camp-svg{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.camp-svg .camp-draw{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;stroke-linejoin:round;opacity:.8}
+.camp-svg .tent{fill:none;stroke:#fff;stroke-width:1.5;stroke-linejoin:round;opacity:0;transition:opacity .4s}
+.camp-svg .tent.on{opacity:.75}
+.camp-svg .lab{transition:opacity .8s}
+.camp-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.35) 55%,rgba(0,0,0,0))}
+.camp-text{position:relative;margin-top:-100vh;padding-top:115vh}
+.camp-step{min-height:95vh;display:flex;align-items:center;padding:0 clamp(20px,6vw,90px)}
+.camp-end{height:110vh}
+.camp-cap{margin:0;max-width:1500px;font:800 clamp(24px,3vw,52px)/1.18 'Roboto',Arial,sans-serif;text-transform:uppercase;color:#fff;letter-spacing:-.005em}
+.camp-cap b,.camp-cap span{transition:opacity 1.2s ease,filter 1.2s ease;opacity:0;filter:blur(10px)}
+.camp-cap span{font-weight:400}
+.camp-step.on .camp-cap b{opacity:1;filter:blur(0)}
+.camp-step.on .camp-cap span{opacity:.6;filter:blur(0);transition-delay:.5s}
+
+.pt-hassan{margin-top:-100vh;z-index:10}
+.pt-hassan .pt-beats{padding-top:200vh}
+.pt-hassan .beat.beat-lead{height:190vh}
+
+.doodle path,.doodle circle{fill:none;stroke:#F2F0EC;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.doodle text{fill:#F2F0EC;font-family:'Caveat',cursive;font-weight:700;font-size:22px}
+
+.stat.scale{max-width:none;padding:0;position:relative;z-index:11;margin-top:-140vh;height:260vh}
+.scale-stage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,90px);align-items:center;padding:0 clamp(20px,6vw,90px);pointer-events:none}
+.scale-text .cap{font-size:clamp(22px,2.6vw,46px)}
+.stat.scale .cap{filter:blur(10px);opacity:0}
+.stat.scale.on .cap{filter:blur(0);opacity:1}
+.scale-fig{opacity:0;transition:opacity 1s .6s}
+.stat.scale.on .scale-fig{opacity:1}
+.pgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(8px,1.1vw,18px) clamp(6px,.9vw,14px);max-width:440px}
+.pp{width:100%;height:auto;fill:#2A2E33;transition:fill .5s}
+.pp.need{fill:#F2F0EC}
+.pp.hungry{fill:#E0524D}
+.pkey{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font:500 14px/1.3 'Roboto',Arial,sans-serif;color:#C9C6C0}
+.pkey span{display:flex;align-items:center;gap:8px}
+.pkey i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.k0{background:#2A2E33}.k1{background:#F2F0EC}.k2{background:#E0524D}
+.pnote{margin-top:10px;font-family:'Caveat',cursive;font-weight:700;font-size:22px;color:#F2F0EC;transform:rotate(-3deg);transform-origin:left;display:inline-block}
+@media (max-width:900px){.scale-stage{grid-template-columns:1fr;align-content:center;gap:28px}.pgrid{max-width:300px}}
+
+.pt-farah{margin-top:-60vh;z-index:12}
+.pt-farah .pt-beats{padding-top:190vh}
+.pt-farah .beat.beat-lead{height:210vh}
+
+.pt-p07{margin-top:-100vh;z-index:13}
+.pt-p07 .pt-beats{padding-top:190vh}
+.pt-p07 .beat.beat-lead{height:210vh}
+
+/* portrait template (Hassan) */
+@media (min-width:901px){
+.pt.pt-first .pt-img{left:auto;right:0;width:64vw;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+.pt.pt-first .pt-img img{object-position:50% center}
+}
+.pt.pt-first .beat > div{max-width:min(27vw,480px)!important}
+@media (max-width:900px){.pt.pt-first .pt-img{width:100%}.pt.pt-first .beat > div{max-width:calc(100vw - 2*clamp(20px,6vw,90px))!important}}
+.pt-abd .pt-img{left:auto!important;right:0;width:74vw!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+.pt-abd .pt-img img{object-position:42% center}
+@media (max-width:900px){.pt-abd .pt-img{width:100%!important}}
+
+.pt-p08{margin-top:-100vh;z-index:14}
+.pt-p08 .pt-beats{padding-top:190vh}
+.pt-p08 .beat.beat-lead{height:210vh}
+
+.pt-p09{margin-top:-100vh;z-index:15}
+.pt-p09 .pt-beats{padding-top:190vh}
+.pt-p09 .beat.beat-lead{height:210vh}
+
+.pt-p10{margin-top:-100vh;z-index:16}
+.pt-p10 .pt-beats{padding-top:190vh}
+.pt-p10 .beat.beat-lead{height:210vh}
+
+.kids{position:relative;z-index:17;margin-top:-190vh}
+.kids-stage{position:sticky;top:0;height:100vh;overflow:hidden;pointer-events:none}
+.kids-svg{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.kids-svg .kid circle,.kids-svg .kid path{fill:none;stroke:#F2F0EC;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.kids-svg .kid{opacity:0;transition:opacity .5s,transform .5s}
+.kids-svg .kid.on{opacity:.8}
+.kids-svg .kid.hurt.red circle,.kids-svg .kid.hurt.red path{stroke:#E5342B}
+.kids-svg .kid.dim{opacity:.18}
+.kids-svg .k-draw,.kids-svg .k-crack{fill:none;stroke:#F2F0EC;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.85}
+.kids-svg .k-crack{stroke:#E5342B;stroke-width:2.6}
+.kids-svg .k-lab{fill:#F2F0EC;font:700 34px 'Caveat',cursive;transition:opacity .8s}
+.kids-text .camp-step{justify-content:flex-end}
+.kids-text .camp-cap{max-width:min(820px,46vw);text-align:right}
+.kids-shade{position:absolute;inset:0;background:linear-gradient(270deg,rgba(0,0,0,.85),rgba(0,0,0,.35) 50%,rgba(0,0,0,0))}
+@media (max-width:900px){.kids-text .camp-cap{max-width:none;text-align:left}.kids-text .camp-step{justify-content:flex-start}}
+
+.pt-p11{margin-top:-100vh;z-index:18}
+.pt-p11 .pt-beats{padding-top:190vh}
+.pt-p11 .beat.beat-lead{height:210vh}
+
+.pt-p12{margin-top:-100vh;z-index:19}
+.pt-p12 .pt-beats{padding-top:190vh}
+.pt-p12 .beat.beat-lead{height:210vh}
+
+.pt-p13{margin-top:-100vh;z-index:20}
+.pt-p13 .pt-beats{padding-top:190vh}
+.pt-p13 .beat.beat-lead{height:210vh}
+
+.cv{position:relative;z-index:21;margin-top:-190vh}
+.cv-stage{position:sticky;top:0;height:100vh;overflow:hidden;pointer-events:none}
+.cv-svg{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.cv-svg circle,.cv-svg path{fill:none;stroke:#F2F0EC;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cv-svg .cv-v{opacity:0;transition:opacity .8s,transform 1.2s}
+.cv-svg .cv-v.on{opacity:.55}
+.cv-svg .cv-v circle,.cv-svg .cv-v path{stroke:#9CCBEB}
+.cv-svg .cv-p{opacity:0;transition:opacity .5s}
+.cv-svg .cv-p.on{opacity:.8}
+.cv-svg .cv-p.cv-red.hit circle,.cv-svg .cv-p.cv-red.hit path{stroke:#E5342B}
+.cv-svg .cv-lab{fill:#F2F0EC;font:700 34px 'Caveat',cursive;transition:opacity .8s}
+
+.pt-p14{margin-top:-110vh;z-index:22}
+.pt-p14 .pt-beats{padding-top:190vh}
+.pt-p14 .beat.beat-lead{height:210vh}
+
+.finale{position:relative;z-index:24;height:240vh;margin-top:-100vh}
+.finale-stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 20px 6vh;text-align:center}
+.finale-img{position:absolute;inset:0;opacity:0}
+.finale-img img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+.finale-txt{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3vh,32px)}
+.finale-tag{font-family:'Roboto',sans-serif;font-weight:700;color:#D8322C;font-size:clamp(44px,5.4vw,84px);line-height:1;letter-spacing:-.01em;filter:blur(14px);opacity:0;transition:filter 1.6s ease,opacity 1.6s ease}
+.finale-cta{font-family:'Roboto',sans-serif;font-weight:700;color:#fff;text-decoration:none;text-transform:uppercase;font-size:clamp(20px,2.2vw,34px);letter-spacing:.01em;filter:blur(14px);opacity:0;transition:filter 1.6s ease .5s,opacity 1.6s ease .5s}
+.finale-cta:hover{color:#D8322C}
+.finale.on .finale-tag,.finale.on .finale-cta{filter:blur(0);opacity:1}
+
+@media (min-width:901px){.pt.pt-p11 .pt-img{width:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 22%,#000 52%);mask-image:linear-gradient(90deg,transparent 0,transparent 22%,#000 52%)}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="bar"></div>
+<nav>
+  <a href="#top" aria-label="Inside Yemen home"><img src="assets/yemen/un-emblem.png" alt="United Nations"></a>
+  <div class="links"><a href="#top">Home</a><a href="#about">About</a><a href="https://crisisrelief.un.org/yemen" target="_blank" rel="noopener">Donate</a></div>
+</nav>
+<a class="pf" href="Inside Yemen Case Study.dc.html">← Portfolio case study</a>
+
+<!-- 00 · HERO -->
+<div class="open-wrap">
+<section class="hero" id="top" data-screen-label="00 Hero">
+  <div class="hero-img"><img id="heroImg" src="assets/yemen/jamila-hero.jpg" alt="Jamila"></div>
+  <h1>INSIDE YEMEN</h1>
+  <div class="sub">PORTRAITS OF RESILIENCE</div>
+</section>
+
+<!-- 01 · INTRO -->
+<section class="intro" data-screen-label="01 Intro"><div class="intro-dim" id="introDim"></div><div class="intro-in">
+  <p>They fled war and violence in search of safety.</p>
+  <p>They lost their homes, family members, friends, neighbours.</p>
+  <p>They live in makeshift shelters, not knowing when they’ll be able to return home.</p>
+  <p>In Yemen, millions of people are trapped in the world’s worst humanitarian crisis.</p>
+  <p class="red">Yet, they stand and hope for a better future.</p>
+</div></section>
+</div>
+
+<!-- P01 · ABDIYAH -->
+<section class="pt pt-first pt-abd" data-screen-label="P01 Abdiyah" data-fade="1.1">
+  <div class="pt-stage"><div class="pt-img" style="opacity:0"><img src="assets/yemen/abdiyah.jpg" alt="Abdiyah"></div><div class="pt-fade"></div></div>
+  <div class="pt-beats">
+    <div class="beat"><div class="who">Abdiyah, 37, mother of two.</div></div>
+    <div class="beat"><div class="say">“We fled Hudaydah because of the war and my daughter’s health condition. <b>The sounds of the rockets hitting the nearby port terrified her. She would scream and could not stop.</b></div></div>
+    <div class="beat"><div class="say">Now that we’re in Aden, she started feeling better and she started talking again. Mingling with people helped her. In Hudaydah, I was working.</div></div>
+    <div class="beat"><div class="say">Here, I don’t have a job, my parents are alone in Hudaydah and we live here in one room that we share with other people. I hope to return to my city. <b>I miss my parents and all our memories.”</b></div></div>
+    <div class="beat beat-lead" aria-hidden="true"></div>
+  </div>
+</section>
+
+
+
+<!-- JOURNEY (kept as is) -->
+<section class="journey" id="journey" data-screen-label="04 Journey">
+  <div class="mapwrap">
+    <svg id="map" aria-label="Map of the route from Hudaydah to Aden"></svg>
+    <div class="maptitle"><div class="mono red">The journey</div><div style="font-size:clamp(22px,2.6vw,34px);font-weight:300;margin-top:6px">Hudaydah → Aden</div></div>
+    <div class="hud"><div><div class="n" id="km">0</div><div class="l">Kilometres</div></div><div><div class="n" id="dur">0 days</div><div class="l">On the road</div></div></div>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="card"><div class="mono red">Leg 1</div><h3>Out of Hudaydah</h3><p>The first stretch south, away from the port and the front line. Four days to cover 63.5 km.</p></div></div>
+    <div class="step"><div class="card"><div class="mono red">Leg 2</div><h3>Down the Tihamah coast</h3><p>Through the coastal plain towards Mokha. Four more days, 275.5 km from home.</p></div></div>
+    <div class="step"><div class="card"><div class="mono red">Leg 3</div><h3>East to Aden</h3><p>Past Bab al-Mandab and along the Gulf of Aden. Seven days and 462 km after leaving.</p></div></div>
+    <div class="step"><div class="card"><div class="mono red">Today</div><h3>Three years in Aden</h3><p>One room, shared with other families. Still waiting to go home.</p></div></div>
+  </div>
+</section>
+
+<!-- P02 · HALA -->
+<section class="pt pt-first pt-hala" data-screen-label="P02 Hala">
+  <div class="pt-stage"><div class="pt-img" style="opacity:0"><img src="assets/yemen/hala.jpg" alt="Hala"></div><div class="pt-fade"></div></div>
+  <div class="pt-beats">
+    <div class="beat"><div class="who">Hala, 11.</div></div>
+    <div class="beat"><div class="say"><b>“I miss safety. I miss my grandfather, my grandmother and my aunts. I want to return to Hudaydah.”</b></div></div>
+    <div class="beat"><div class="say">“I have all my toys in Hudaydah, a car and dolls. What I prefer are my dolls. And my friend Maryam. I am happy when I go to school and play.”</div></div>
+    <div class="beat"><div class="say"><b>“We eat one meal a day,” says Hala’s mother. “If we eat breakfast, we do not eat lunch. And if we do not eat both meals, then we eat dinner.”</b></div></div>
+    <div class="beat beat-lead" aria-hidden="true"></div>
+  </div>
+</section>
+
+
+
+<!-- HUNGER -->
+<section class="hunger" data-screen-label="05 Hunger"><div class="hunger-in" id="hungerIn">
+  <p class="cap"><span class="g">The UN estimates that some</span> 16 million people in Yemen will go hungry in 2021. Acute malnutrition threatens half of Yemen’s children under age 5 <span class="g">in 2021.</span></p>
+  <p class="cap"><span class="g">Escalating conflict, severe economic decline and limited humanitarian funding are the main reasons</span></p>
+  <p class="cap red">the country is facing the risk of famine.</p>
+</div></section>
+
+<!-- P03, P04 -->
+<!-- P03 · SEHAM -->
+<section class="pt pt-first pt-seham" data-screen-label="P03 Seham" data-hold="-0.15" data-fin="0.4">
+  <div class="pt-stage"><div class="pt-img" style="opacity:0"><img src="assets/yemen/seham.jpg" alt="Seham"></div><div class="pt-fade"></div></div>
+  <div class="pt-beats">
+    <div class="beat"><div class="who">Seham, 18.</div></div>
+    <div class="beat"><div class="say"><b>“I lost my uncles, my aunts, my grandfather and my grandmother because of the war.”</b></div></div>
+    <div class="beat"><div class="say">“The most valuable thing in my life is my family: my brothers, my father and my mother.”</div></div>
+    <div class="beat beat-lead" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="pt pt-first pt-hend" data-screen-label="P04 Hend" data-hold="0" data-fade="0.8">
+  <div class="pt-stage"><div class="pt-img" style="opacity:0"><img src="assets/yemen/hend-crop.jpg" alt="Hend"></div><div class="pt-fade"></div></div>
+  <div class="pt-beats">
+    <div class="beat"><div class="who">Hend, 10.</div></div>
+    <div class="beat"><div class="say">“When I think of Hudaydah, I remember my house, my friends, my grandmother, my stepsister, and I cry.”</div></div>
+    <div class="beat"><div class="say"><b>“My life has changed. I miss my friends.</b> I used to play with them all the time. We had cars and toys, and we were playing jumprope. The friend who loved me the most is Qututa.”</div></div>
+    <div class="beat beat-lead" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- SCHOOL (aerial) -->
+<section class="camp" data-screen-label="06 Abandoned school">
+  <div class="camp-stage">
+    <svg class="camp-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g class="camp-rain" stroke="#9CCBEB" stroke-width="1.4" stroke-linecap="round" opacity="0"><path d="M0 0 l-10 26"/><path d="M97 53 l-10 26"/><path d="M194 106 l-10 26"/><path d="M291 159 l-10 26"/><path d="M388 212 l-10 26"/><path d="M485 265 l-10 26"/><path d="M582 318 l-10 26"/><path d="M679 371 l-10 26"/><path d="M776 424 l-10 26"/><path d="M873 477 l-10 26"/><path d="M970 530 l-10 26"/><path d="M1067 583 l-10 26"/><path d="M1164 636 l-10 26"/><path d="M1261 689 l-10 26"/><path d="M1358 742 l-10 26"/><path d="M1455 795 l-10 26"/><path d="M1552 848 l-10 26"/><path d="M49 1 l-10 26"/><path d="M146 54 l-10 26"/><path d="M243 107 l-10 26"/><path d="M340 160 l-10 26"/><path d="M437 213 l-10 26"/><path d="M534 266 l-10 26"/><path d="M631 319 l-10 26"/><path d="M728 372 l-10 26"/><path d="M825 425 l-10 26"/><path d="M922 478 l-10 26"/><path d="M1019 531 l-10 26"/><path d="M1116 584 l-10 26"/><path d="M1213 637 l-10 26"/><path d="M1310 690 l-10 26"/><path d="M1407 743 l-10 26"/><path d="M1504 796 l-10 26"/><path d="M1 849 l-10 26"/><path d="M98 2 l-10 26"/><path d="M195 55 l-10 26"/><path d="M292 108 l-10 26"/><path d="M389 161 l-10 26"/><path d="M486 214 l-10 26"/><path d="M583 267 l-10 26"/><path d="M680 320 l-10 26"/><path d="M777 373 l-10 26"/><path d="M874 426 l-10 26"/><path d="M971 479 l-10 26"/><path d="M1068 532 l-10 26"/><path d="M1165 585 l-10 26"/><path d="M1262 638 l-10 26"/><path d="M1359 691 l-10 26"/><path d="M1456 744 l-10 26"/><path d="M1553 797 l-10 26"/><path d="M50 850 l-10 26"/><path d="M147 3 l-10 26"/><path d="M244 56 l-10 26"/><path d="M341 109 l-10 26"/><path d="M438 162 l-10 26"/><path d="M535 215 l-10 26"/><path d="M632 268 l-10 26"/><path d="M729 321 l-10 26"/><path d="M826 374 l-10 26"/><path d="M923 427 l-10 26"/><path d="M1020 480 l-10 26"/><path d="M1117 533 l-10 26"/><path d="M1214 586 l-10 26"/><path d="M1311 639 l-10 26"/><path d="M1408 692 l-10 26"/><path d="M1505 745 l-10 26"/><path d="M2 798 l-10 26"/><path d="M99 851 l-10 26"/><path d="M196 4 l-10 26"/><path d="M293 57 l-10 26"/></g>
+      <path class="camp-draw camp-wall" pathLength="1" d="M600 300 L1430 300 L1430 780 L600 780 Z"/>
+      <path class="camp-draw camp-bld" pathLength="1" d="M600 300 L600 230 L1430 230 L1430 300 M600 265 L1430 265 M640 230 v70 M690 230 v70 M740 230 v70 M790 230 v70 M840 230 v70 M890 230 v70 M940 230 v70 M990 230 v70 M1040 230 v70 M1090 230 v70 M1140 230 v70 M1190 230 v70 M1240 230 v70 M1290 230 v70 M1340 230 v70 M1390 230 v70"/>
+      <g class="camp-tents"><path class="tent" d="M636 349 L653 327 L670 349 Z M653 327 L653 349"/><path class="tent" d="M692 354 L712 332 L732 354 Z M712 332 L712 354"/><path class="tent" d="M748 352 L771 330 L794 352 Z M771 330 L771 352"/><path class="tent" d="M795 350 L812 328 L829 350 Z M812 328 L812 350"/><path class="tent" d="M851 355 L871 333 L891 355 Z M871 333 L871 355"/><path class="tent" d="M898 353 L921 331 L944 353 Z M921 331 L921 353"/><path class="tent" d="M954 351 L971 329 L988 351 Z M971 329 L971 351"/><path class="tent" d="M1001 349 L1021 327 L1041 349 Z M1021 327 L1021 349"/><path class="tent" d="M1057 354 L1080 332 L1103 354 Z M1080 332 L1080 354"/><path class="tent" d="M1104 352 L1121 330 L1138 352 Z M1121 330 L1121 352"/><path class="tent" d="M1160 350 L1180 328 L1200 350 Z M1180 328 L1180 350"/><path class="tent" d="M1216 355 L1239 333 L1262 355 Z M1239 333 L1239 355"/><path class="tent" d="M1263 353 L1280 331 L1297 353 Z M1280 331 L1280 353"/><path class="tent" d="M1319 351 L1339 329 L1359 351 Z M1339 329 L1339 351"/><path class="tent" d="M669 405 L689 383 L709 405 Z M689 383 L689 405"/><path class="tent" d="M716 407 L739 381 L762 407 Z M739 381 L739 407"/><path class="tent" d="M772 409 L789 379 L806 409 Z M789 379 L789 409"/><path class="tent" d="M819 406 L839 384 L859 406 Z M839 384 L839 406"/><path class="tent" d="M875 408 L898 382 L921 408 Z M898 382 L898 408"/><path class="tent" d="M922 410 L939 380 L956 410 Z M939 380 L939 410"/><path class="tent" d="M978 407 L998 385 L1018 407 Z M998 385 L998 407"/><path class="tent" d="M1034 409 L1057 383 L1080 409 Z M1057 383 L1057 409"/><path class="tent" d="M1081 411 L1098 381 L1115 411 Z M1098 381 L1098 411"/><path class="tent" d="M1137 401 L1157 379 L1177 401 Z M1157 379 L1157 401"/><path class="tent" d="M1184 410 L1207 384 L1230 410 Z M1207 384 L1207 410"/><path class="tent" d="M1240 412 L1257 382 L1274 412 Z M1257 382 L1257 412"/><path class="tent" d="M1287 402 L1307 380 L1327 402 Z M1307 380 L1307 402"/><path class="tent" d="M1343 411 L1366 385 L1389 411 Z M1366 385 L1366 411"/><path class="tent" d="M641 454 L664 432 L687 454 Z M664 432 L664 454"/><path class="tent" d="M688 467 L705 437 L722 467 Z M705 437 L705 467"/><path class="tent" d="M744 461 L764 435 L784 461 Z M764 435 L764 461"/><path class="tent" d="M800 455 L823 433 L846 455 Z M823 433 L823 455"/><path class="tent" d="M847 461 L864 431 L881 461 Z M864 431 L864 461"/><path class="tent" d="M903 462 L923 436 L943 462 Z M923 436 L923 462"/><path class="tent" d="M950 456 L973 434 L996 456 Z M973 434 L973 456"/><path class="tent" d="M1006 462 L1023 432 L1040 462 Z M1023 432 L1023 462"/><path class="tent" d="M1053 463 L1073 437 L1093 463 Z M1073 437 L1073 463"/><path class="tent" d="M1109 457 L1132 435 L1155 457 Z M1132 435 L1132 457"/><path class="tent" d="M1156 463 L1173 433 L1190 463 Z M1173 433 L1173 463"/><path class="tent" d="M1212 457 L1232 431 L1252 457 Z M1232 431 L1232 457"/><path class="tent" d="M1268 458 L1291 436 L1314 458 Z M1291 436 L1291 458"/><path class="tent" d="M1315 464 L1332 434 L1349 464 Z M1332 434 L1332 464"/><path class="tent" d="M665 510 L682 488 L699 510 Z M682 488 L682 510"/><path class="tent" d="M721 508 L741 486 L761 508 Z M741 486 L741 508"/><path class="tent" d="M768 506 L791 484 L814 506 Z M791 484 L791 506"/><path class="tent" d="M824 511 L841 489 L858 511 Z M841 489 L841 511"/><path class="tent" d="M871 509 L891 487 L911 509 Z M891 487 L891 509"/><path class="tent" d="M927 507 L950 485 L973 507 Z M950 485 L950 507"/><path class="tent" d="M974 505 L991 483 L1008 505 Z M991 483 L991 505"/><path class="tent" d="M1030 510 L1050 488 L1070 510 Z M1050 488 L1050 510"/><path class="tent" d="M1086 508 L1109 486 L1132 508 Z M1109 486 L1109 508"/><path class="tent" d="M1133 506 L1150 484 L1167 506 Z M1150 484 L1150 506"/><path class="tent" d="M1189 511 L1209 489 L1229 511 Z M1209 489 L1209 511"/><path class="tent" d="M1236 509 L1259 487 L1282 509 Z M1259 487 L1259 509"/><path class="tent" d="M1292 507 L1309 485 L1326 507 Z M1309 485 L1309 507"/><path class="tent" d="M1339 505 L1359 483 L1379 505 Z M1359 483 L1359 505"/><path class="tent" d="M637 559 L657 537 L677 559 Z M657 537 L657 559"/><path class="tent" d="M693 561 L716 535 L739 561 Z M716 535 L716 561"/><path class="tent" d="M740 570 L757 540 L774 570 Z M757 540 L757 570"/><path class="tent" d="M796 560 L816 538 L836 560 Z M816 538 L816 560"/><path class="tent" d="M852 562 L875 536 L898 562 Z M875 536 L875 562"/><path class="tent" d="M899 571 L916 541 L933 571 Z M916 541 L916 571"/><path class="tent" d="M955 561 L975 539 L995 561 Z M975 539 L975 561"/><path class="tent" d="M1002 563 L1025 537 L1048 563 Z M1025 537 L1025 563"/><path class="tent" d="M1058 565 L1075 535 L1092 565 Z M1075 535 L1075 565"/><path class="tent" d="M1105 562 L1125 540 L1145 562 Z M1125 540 L1125 562"/><path class="tent" d="M1161 564 L1184 538 L1207 564 Z M1184 538 L1184 564"/><path class="tent" d="M1208 566 L1225 536 L1242 566 Z M1225 536 L1225 566"/><path class="tent" d="M1264 563 L1284 541 L1304 563 Z M1284 541 L1284 563"/><path class="tent" d="M1320 565 L1343 539 L1366 565 Z M1343 539 L1343 565"/><path class="tent" d="M670 615 L693 593 L716 615 Z M693 593 L693 615"/><path class="tent" d="M717 621 L734 591 L751 621 Z M734 591 L734 621"/><path class="tent" d="M773 615 L793 589 L813 615 Z M793 589 L793 615"/><path class="tent" d="M820 609 L843 587 L866 609 Z M843 587 L843 609"/><path class="tent" d="M876 622 L893 592 L910 622 Z M893 592 L893 622"/><path class="tent" d="M923 616 L943 590 L963 616 Z M943 590 L943 616"/><path class="tent" d="M979 610 L1002 588 L1025 610 Z M1002 588 L1002 610"/><path class="tent" d="M1026 623 L1043 593 L1060 623 Z M1043 593 L1043 623"/><path class="tent" d="M1082 617 L1102 591 L1122 617 Z M1102 591 L1102 617"/><path class="tent" d="M1138 611 L1161 589 L1184 611 Z M1161 589 L1161 611"/><path class="tent" d="M1185 617 L1202 587 L1219 617 Z M1202 587 L1202 617"/><path class="tent" d="M1241 618 L1261 592 L1281 618 Z M1261 592 L1261 618"/><path class="tent" d="M1288 612 L1311 590 L1334 612 Z M1311 590 L1311 612"/><path class="tent" d="M1344 618 L1361 588 L1378 618 Z M1361 588 L1361 618"/><path class="tent" d="M642 664 L659 642 L676 664 Z M659 642 L659 664"/><path class="tent" d="M689 662 L709 640 L729 662 Z M709 640 L709 662"/><path class="tent" d="M745 667 L768 645 L791 667 Z M768 645 L768 667"/><path class="tent" d="M792 665 L809 643 L826 665 Z M809 643 L809 665"/><path class="tent" d="M848 663 L868 641 L888 663 Z M868 641 L868 663"/><path class="tent" d="M904 661 L927 639 L950 661 Z M927 639 L927 661"/><path class="tent" d="M951 666 L968 644 L985 666 Z M968 644 L968 666"/><path class="tent" d="M1007 664 L1027 642 L1047 664 Z M1027 642 L1027 664"/><path class="tent" d="M1054 662 L1077 640 L1100 662 Z M1077 640 L1077 662"/><path class="tent" d="M1110 667 L1127 645 L1144 667 Z M1127 645 L1127 667"/><path class="tent" d="M1157 665 L1177 643 L1197 665 Z M1177 643 L1177 665"/><path class="tent" d="M1213 663 L1236 641 L1259 663 Z M1236 641 L1236 663"/><path class="tent" d="M1260 661 L1277 639 L1294 661 Z M1277 639 L1277 661"/><path class="tent" d="M1316 666 L1336 644 L1356 666 Z M1336 644 L1336 666"/><path class="tent" d="M666 713 L686 691 L706 713 Z M686 691 L686 713"/><path class="tent" d="M722 722 L745 696 L768 722 Z M745 696 L745 722"/><path class="tent" d="M769 724 L786 694 L803 724 Z M786 694 L786 724"/><path class="tent" d="M825 714 L845 692 L865 714 Z M845 692 L845 714"/><path class="tent" d="M872 723 L895 697 L918 723 Z M895 697 L895 723"/><path class="tent" d="M928 725 L945 695 L962 725 Z M945 695 L945 725"/><path class="tent" d="M975 715 L995 693 L1015 715 Z M995 693 L995 715"/><path class="tent" d="M1031 717 L1054 691 L1077 717 Z M1054 691 L1054 717"/><path class="tent" d="M1078 726 L1095 696 L1112 726 Z M1095 696 L1095 726"/><path class="tent" d="M1134 716 L1154 694 L1174 716 Z M1154 694 L1154 716"/><path class="tent" d="M1190 718 L1213 692 L1236 718 Z M1213 692 L1213 718"/><path class="tent" d="M1237 727 L1254 697 L1271 727 Z M1254 697 L1254 727"/><path class="tent" d="M1293 717 L1313 695 L1333 717 Z M1313 695 L1313 717"/><path class="tent" d="M1340 719 L1363 693 L1386 719 Z M1363 693 L1363 719"/></g>
+      <path class="camp-flood" d="M600 780 L1430 780 L1430 780 L600 780 Z" fill="#009EDB" fill-opacity=".22"/>
+      <g class="camp-labels" fill="#fff" font-family="Roboto,Arial,sans-serif" font-size="15" letter-spacing="3">
+        <text class="lab lab1" x="600" y="210" opacity="0">FORMER SCHOOL · 2 STOREYS</text>
+        <text class="lab lab2" x="1430" y="812" text-anchor="end" opacity="0">≈ 700 FAMILIES</text>
+        <text class="lab lab3" x="600" y="812" opacity="0" fill="#9CCBEB">FLOODS WHEN IT RAINS</text>
+      </g>
+    </svg>
+    <div class="camp-shade"></div>
+  </div>
+  <div class="camp-text">
+    <div class="camp-step"><p class="camp-cap"><b>Some 700 of these displaced families from Hudaydah now live in cramped conditions</b> <span>in an abandoned school on the outskirts of Aden.</span></p></div>
+    <div class="camp-step"><p class="camp-cap" style="width:444px;height:591px"><span>The former school is a walled two-storey building.</span> <b style="width:1088px;height:197px">The outdoor playground is now a dense sea of tents and makeshift shelters, which floods during rains.</b></p></div>
+    <div class="camp-end" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- P05 -->
+<!-- P05 · HASSAN -->
+<section class="pt pt-first pt-hassan" data-screen-label="P05 Hassan" data-hold="0.9">
+  <div class="pt-stage"><div class="pt-img" style="opacity:0"><img src="assets/yemen/hassan.jpg" alt="Hassan"></div><div class="pt-fade"></div></div>
+  <div class="pt-beats">
+    <div class="beat"><div class="who">Hassan, 70, father of 10.</div></div>
+    <div class="beat"><div class="say">“The war has made us lose our humanity and value as human beings. <b>Life in the camp is tiring. But complaining to someone other than God is a humiliation.</b> We do not have a future. Our future is gone. I hope there will be a future for our children.”</div></div>
+    <div class="beat beat-lead" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- SCALE -->
+<section class="stat scale" data-screen-label="07 Scale">
+  <div class="scale-stage">
+    <div class="scale-text">
+      <p class="cap">After more than six years of brutal conflict, the scale of the catastrophe is staggering: <span class="g">more than 20 million Yemenis need humanitarian aid and protection.</span></p>
+      <p class="cap red">That includes 16 million who will go hungry this year.</p>
+    </div>
+    <div class="scale-fig" aria-hidden="true">
+      <div class="pgrid"><svg class="pp" data-i="0" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="1" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="2" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="3" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="4" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="5" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="6" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="7" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="8" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="9" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="10" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="11" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="12" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="13" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="14" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="15" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="16" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="17" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="18" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="19" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="20" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="21" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="22" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="23" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="24" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="25" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="26" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="27" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="28" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg><svg class="pp" data-i="29" viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40 V22 a10 10 0 0 1 20 0 V40 z"/></svg></div>
+      <div class="pkey"><span><i class="k0"></i>Population ≈ 30M</span><span><i class="k1"></i>20M need aid</span><span><i class="k2"></i>16M hungry</span></div>
+      <div class="pnote">1 figure = 1 million people</div>
+    </div>
+  </div>
+</section>
+
+<!-- P06–P10 -->
+<!-- P06 · FARAH -->
+<section class="pt pt-first pt-farah" data-screen-label="P06 Farah" data-hold="0.9" data-fin="0.25">
+  <div class="pt-stage"><div class="pt-img" style="opacity:0"><img src="assets/yemen/farah.jpg" alt="Farah"></div><div class="pt-fade"></div></div>
+  <div class="pt-beats">
+    <div class="beat"><div class="who">Farah, 12, lives with her aunt.</div></div>
+    <div class="beat"><div class="say">Her older sister, who is 17, just got married and returned to Hudaydah to live with her husband. “I learned that the leaves of trees contain chlorophyll and absorb the sun’s rays. I want to be a teacher. My favourite subject is science. <b>I feel happy when I go to school and learn.”</b></div></div>
+    <div class="beat beat-lead" aria-hidden="true"></div>
+  </div>
+</section>
+<!-- P07 · WAHBA -->
+<section class="pt pt-first pt-p07" data-screen-label="P07 Wahba" data-hold="0.9" data-fin="0.25">
+  <div class="pt-stage"><div class="pt-img" style="opacity:0"><img src="assets/yemen/wahba.jpg" alt="Wahba"></div><div class="pt-fade"></div></div>
+  <div class="pt-beats">
+    <div class="beat"><div class="who">Wahba, 13.</div></div>
+    <div class="beat"><div class="say"><b>“I want to be a doctor when I grow up.”</b></div></div>
+    <div class="beat"><div class="say"><b>“My mother passed away a year ago. Since then our life has changed.</b> I do not study but I like to learn. I cannot study now because I am the one who plays the role of my mother in the house.”</div></div>
+    <div class="beat beat-lead" aria-hidden="true"></div>
+  </div>
+</section>
+<!-- P08 · MAGHREBI -->
+<section class="pt pt-first pt-p08" data-screen-label="P08 Maghrebi" data-hold="0.9" data-fin="0.25">
+  <div class="pt-stage"><div class="pt-img" style="opacity:0"><img src="assets/yemen/maghrebi.jpg" alt="Maghrebi"></div><div class="pt-fade"></div></div>
+  <div class="pt-beats">
+    <div class="beat"><div class="who">Maghrebi, 19.</div></div>
+    <div class="beat"><div class="say"><b>“When I draw, I forget life here in the camp.”</b></div></div>
+    <div class="beat"><div class="say">Maghrebi fled Hudaydah three years ago when his friend was killed and he was almost forced to join the fighting. He learned how to paint by watching his father, an artist, draw. He hopes one day to make a living from art.</div></div>
+    <div class="beat beat-lead" aria-hidden="true"></div>
+  </div>
+</section>
+<!-- P09 · AYAT -->
+<section class="pt pt-first pt-p09" data-screen-label="P09 Ayat" data-hold="0.9" data-fin="0.25">
+  <div class="pt-stage"><div class="pt-img" style="opacity:0"><img src="assets/yemen/ayat.jpg" alt="Ayat"></div><div class="pt-fade"></div></div>
+  <div class="pt-beats">
+    <div class="beat"><div class="who">Ayat, 11.</div></div>
+    <div class="beat"><div class="say"><b>“I love studying. My favourite subject is the Holy Qur’an. When I read it, I feel peace and relief.”</b></div></div>
+    <div class="beat beat-lead" aria-hidden="true"></div>
+  </div>
+</section>
+<!-- P10 · ANGAM -->
+<section class="pt pt-first pt-p10" data-screen-label="P10 Angam" data-hold="0.9" data-fin="0.25">
+  <div class="pt-stage"><div class="pt-img" style="opacity:0"><img src="assets/yemen/angam.jpg" alt="Angam"></div><div class="pt-fade"></div></div>
+  <div class="pt-beats">
+    <div class="beat"><div class="who">Angam, 7.</div></div>
+    <div class="beat"><div class="say">She has six brothers and sisters. <b>She stopped going to school because her family cannot afford schoolbooks, bags and uniforms.</b></div></div>
+    <div class="beat beat-lead" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- CHILDREN (aerial) -->
+
+
+<!-- P11–P13 -->
+
+<!-- 06b · CHILDREN -->
+<section class="kids" data-screen-label="06b Children">
+  <div class="kids-stage">
+    <svg class="kids-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g class="kids-fig"><g class="kid" transform="translate(120 210)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(178 210)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(236 210)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid hurt" transform="translate(294 210)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(352 210)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(410 210)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(468 210)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(526 210)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(584 210)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid hurt" transform="translate(642 210)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(134 330)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(192 330)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(250 330)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(308 330)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid hurt" transform="translate(366 330)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(424 330)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(482 330)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(540 330)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(598 330)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(656 330)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(120 450)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(178 450)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid hurt" transform="translate(236 450)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(294 450)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(352 450)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(410 450)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(468 450)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid hurt" transform="translate(526 450)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(584 450)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(642 450)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(134 570)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid hurt" transform="translate(192 570)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(250 570)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(308 570)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(366 570)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(424 570)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid hurt" transform="translate(482 570)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(540 570)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(598 570)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g><g class="kid" transform="translate(656 570)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 44 M0 20 L-14 32 M0 20 L14 32 M0 44 L-10 66 M0 44 L10 66"/></g></g>
+      <g class="kids-school">
+        <path class="k-draw" pathLength="1" d="M150 760 L150 420 L410 250 L670 420 L670 760 Z"/>
+        <path class="k-draw" pathLength="1" d="M370 760 L370 610 L450 610 L450 760"/>
+        <path class="k-draw" pathLength="1" d="M210 470 h90 v80 h-90 Z M520 470 h90 v80 h-90 Z M210 600 h90 v80 h-90 Z M520 600 h90 v80 h-90 Z"/>
+        <path class="k-draw" pathLength="1" d="M410 300 m-28 0 a28 28 0 1 0 56 0 a28 28 0 1 0 -56 0"/>
+        <path class="k-crack" pathLength="1" d="M410 252 L395 320 L425 372 L388 440 L420 520 L400 610"/>
+        <path class="k-crack" pathLength="1" d="M670 470 L625 505 L650 560 L600 600 L615 660"/>
+        <path class="k-crack" pathLength="1" d="M150 520 L195 545 L175 600 L230 640"/>
+        <text class="k-lab" x="150" y="815" transform="rotate(-3 150 815)">2,500+ schools</text>
+      </g>
+      <text class="k-lab k-lab1" x="120" y="740" transform="rotate(-3 120 740)">thousands killed or maimed</text>
+    </svg>
+    
+  </div>
+  <div class="camp-text kids-text">
+    <div class="camp-step"><p class="camp-cap"><b>Children are bearing the brunt of the conflict.</b><br><span>Thousands have been killed and maimed.</span></p></div>
+    <div class="camp-step"><p class="camp-cap"><b>At least 2 million children in Yemen are out of school.</b> <span>More than 2,500 schools have been damaged, destroyed or otherwise made unusable.</span></p></div>
+    <div class="camp-end"></div>
+  </div>
+</section>
+<!-- P11 · SALEM -->
+<section class="pt pt-first pt-p11" data-screen-label="P11 Salem" data-hold="0.9" data-fin="0.25">
+  <div class="pt-stage"><div class="pt-img" style="opacity:0"><video src="assets/yemen/salem.mp4" poster="assets/yemen/salem.jpg" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block;object-position:60% center"></video></div><div class="pt-fade"></div></div>
+  <div class="pt-beats">
+    <div class="beat"><div class="who">Salem, 37.</div></div>
+    <div class="beat"><div class="say">Salem, father of five, is a volunteer and member of the camp’s community committee. “I teach people how to keep healthy and wash their hands to protect themselves. Before the war, I was working at sea. After the war, work stopped.</div></div>
+    <div class="beat"><div class="say"><b>I did not expect to be displaced. What keeps me going is my family. I hope that the future will be better for our children, more beautiful than what we live in now.”</b></div></div>
+    <div class="beat beat-lead" aria-hidden="true"></div>
+  </div>
+</section>
+<!-- P12 · KAMAL -->
+<section class="pt pt-first pt-p12" data-screen-label="P12 Kamal" data-hold="0.9" data-fin="0.25">
+  <div class="pt-stage"><div class="pt-img" style="opacity:0"><img src="assets/yemen/kamal.jpg" alt="Kamal"></div><div class="pt-fade"></div></div>
+  <div class="pt-beats">
+    <div class="beat"><div class="who">Kamal, 35.</div></div>
+    <div class="beat"><div class="say">“Our life here is one day working and 10 days without work. My family, my son and his mother, are the most important things to me.</div></div>
+    <div class="beat"><div class="say"><b>My son has a heart disease. All I wish for is for him to be cured. He is what I am most proud of and what keeps me going.”</b></div></div>
+    <div class="beat beat-lead" aria-hidden="true"></div>
+  </div>
+</section>
+<!-- P13 · SAEED -->
+<section class="pt pt-first pt-p13" data-screen-label="P13 Saeed" data-hold="0.9" data-fin="0.25">
+  <div class="pt-stage"><div class="pt-img" style="opacity:0"><img src="assets/yemen/saeed.jpg" alt="Saeed"></div><div class="pt-fade"></div></div>
+  <div class="pt-beats">
+    <div class="beat"><div class="who">Saeed, 45.</div></div>
+    <div class="beat"><div class="say"><b>“If I die, who will look after my kids?”</b></div></div>
+    <div class="beat"><div class="say"><b>Saeed is a father of three, with another child due this year. “I had a good home and provided well for my family, but then the war came and everything changed.</b></div></div>
+    <div class="beat"><div class="say">Life is very hard, and I worry all the time about the safety of my children and their health. When the children get sick I can’t afford to buy them medicine, so I can only turn to God.”</div></div>
+    <div class="beat beat-lead" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- COVID (aerial) -->
+
+<!-- 09 · COVID -->
+<section class="cv" data-screen-label="09 Covid">
+  <div class="cv-stage">
+    <svg class="cv-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g class="cv-vir"><g class="cv-v" transform="translate(230 230)"><circle cx="0" cy="0" r="34"/><path d="M34.0 0.0 L44.0 0.0 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M27.5 20.0 L35.6 25.9 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M10.5 32.3 L13.6 41.8 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-10.5 32.3 L-13.6 41.8 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-27.5 20.0 L-35.6 25.9 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-34.0 0.0 L-44.0 0.0 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-27.5 -20.0 L-35.6 -25.9 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-10.5 -32.3 L-13.6 -41.8 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M10.5 -32.3 L13.6 -41.8 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M27.5 -20.0 L35.6 -25.9 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 "/></g><g class="cv-v" transform="translate(420 170)"><circle cx="0" cy="0" r="22"/><path d="M22.0 0.0 L32.0 0.0 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M17.8 12.9 L25.9 18.8 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M6.8 20.9 L9.9 30.4 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-6.8 20.9 L-9.9 30.4 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-17.8 12.9 L-25.9 18.8 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-22.0 0.0 L-32.0 0.0 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-17.8 -12.9 L-25.9 -18.8 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-6.8 -20.9 L-9.9 -30.4 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M6.8 -20.9 L9.9 -30.4 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M17.8 -12.9 L25.9 -18.8 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 "/></g><g class="cv-v" transform="translate(560 300)"><circle cx="0" cy="0" r="28"/><path d="M28.0 0.0 L38.0 0.0 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M22.7 16.5 L30.7 22.3 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M8.7 26.6 L11.7 36.1 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-8.7 26.6 L-11.7 36.1 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-22.7 16.5 L-30.7 22.3 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-28.0 0.0 L-38.0 0.0 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-22.7 -16.5 L-30.7 -22.3 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-8.7 -26.6 L-11.7 -36.1 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M8.7 -26.6 L11.7 -36.1 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M22.7 -16.5 L30.7 -22.3 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 "/></g><g class="cv-v" transform="translate(330 380)"><circle cx="0" cy="0" r="18"/><path d="M18.0 0.0 L28.0 0.0 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M14.6 10.6 L22.7 16.5 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M5.6 17.1 L8.7 26.6 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-5.6 17.1 L-8.7 26.6 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-14.6 10.6 L-22.7 16.5 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-18.0 0.0 L-28.0 0.0 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-14.6 -10.6 L-22.7 -16.5 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-5.6 -17.1 L-8.7 -26.6 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M5.6 -17.1 L8.7 -26.6 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M14.6 -10.6 L22.7 -16.5 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 "/></g><g class="cv-v" transform="translate(640 170)"><circle cx="0" cy="0" r="16"/><path d="M16.0 0.0 L26.0 0.0 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M12.9 9.4 L21.0 15.3 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M4.9 15.2 L8.0 24.7 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-4.9 15.2 L-8.0 24.7 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-12.9 9.4 L-21.0 15.3 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-16.0 0.0 L-26.0 0.0 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-12.9 -9.4 L-21.0 -15.3 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-4.9 -15.2 L-8.0 -24.7 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M4.9 -15.2 L8.0 -24.7 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M12.9 -9.4 L21.0 -15.3 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 "/></g><g class="cv-v" transform="translate(150 380)"><circle cx="0" cy="0" r="14"/><path d="M14.0 0.0 L24.0 0.0 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M11.3 8.2 L19.4 14.1 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M4.3 13.3 L7.4 22.8 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-4.3 13.3 L-7.4 22.8 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-11.3 8.2 L-19.4 14.1 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-14.0 0.0 L-24.0 0.0 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-11.3 -8.2 L-19.4 -14.1 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M-4.3 -13.3 L-7.4 -22.8 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M4.3 -13.3 L7.4 -22.8 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 M11.3 -8.2 L19.4 -14.1 m-2.5 0 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 "/></g></g>
+      <g class="cv-ppl"><g class="cv-p" transform="translate(150 560)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 40 M0 18 L-12 30 M0 18 L12 30 M0 40 L-9 60 M0 40 L9 60"/></g><g class="cv-p" transform="translate(196 560)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 40 M0 18 L-12 30 M0 18 L12 30 M0 40 L-9 60 M0 40 L9 60"/></g><g class="cv-p" transform="translate(150 652)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 40 M0 18 L-12 30 M0 18 L12 30 M0 40 L-9 60 M0 40 L9 60"/></g><g class="cv-p cv-red" transform="translate(196 652)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 40 M0 18 L-12 30 M0 18 L12 30 M0 40 L-9 60 M0 40 L9 60"/></g><g class="cv-p" transform="translate(262 560)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 40 M0 18 L-12 30 M0 18 L12 30 M0 40 L-9 60 M0 40 L9 60"/></g><g class="cv-p" transform="translate(308 560)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 40 M0 18 L-12 30 M0 18 L12 30 M0 40 L-9 60 M0 40 L9 60"/></g><g class="cv-p" transform="translate(262 652)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 40 M0 18 L-12 30 M0 18 L12 30 M0 40 L-9 60 M0 40 L9 60"/></g><g class="cv-p cv-red" transform="translate(308 652)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 40 M0 18 L-12 30 M0 18 L12 30 M0 40 L-9 60 M0 40 L9 60"/></g><g class="cv-p" transform="translate(374 560)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 40 M0 18 L-12 30 M0 18 L12 30 M0 40 L-9 60 M0 40 L9 60"/></g><g class="cv-p" transform="translate(420 560)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 40 M0 18 L-12 30 M0 18 L12 30 M0 40 L-9 60 M0 40 L9 60"/></g><g class="cv-p" transform="translate(374 652)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 40 M0 18 L-12 30 M0 18 L12 30 M0 40 L-9 60 M0 40 L9 60"/></g><g class="cv-p cv-red" transform="translate(420 652)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 40 M0 18 L-12 30 M0 18 L12 30 M0 40 L-9 60 M0 40 L9 60"/></g><g class="cv-p" transform="translate(486 560)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 40 M0 18 L-12 30 M0 18 L12 30 M0 40 L-9 60 M0 40 L9 60"/></g><g class="cv-p" transform="translate(532 560)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 40 M0 18 L-12 30 M0 18 L12 30 M0 40 L-9 60 M0 40 L9 60"/></g><g class="cv-p" transform="translate(486 652)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 40 M0 18 L-12 30 M0 18 L12 30 M0 40 L-9 60 M0 40 L9 60"/></g><g class="cv-p cv-red" transform="translate(532 652)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 40 M0 18 L-12 30 M0 18 L12 30 M0 40 L-9 60 M0 40 L9 60"/></g><g class="cv-p" transform="translate(598 560)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 40 M0 18 L-12 30 M0 18 L12 30 M0 40 L-9 60 M0 40 L9 60"/></g><g class="cv-p" transform="translate(644 560)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 40 M0 18 L-12 30 M0 18 L12 30 M0 40 L-9 60 M0 40 L9 60"/></g><g class="cv-p" transform="translate(598 652)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 40 M0 18 L-12 30 M0 18 L12 30 M0 40 L-9 60 M0 40 L9 60"/></g><g class="cv-p cv-red" transform="translate(644 652)"><circle cx="0" cy="0" r="9"/><path d="M0 9 L0 40 M0 18 L-12 30 M0 18 L12 30 M0 40 L-9 60 M0 40 L9 60"/></g></g>
+      <text class="cv-lab" x="150" y="800" transform="rotate(-3 150 800)">1 in 4 who caught it died</text>
+    </svg>
+  </div>
+  <div class="camp-text kids-text">
+    <div class="camp-step"><p class="camp-cap"><b>Years of war and deprivation have damaged people’s immune systems.</b> <span>About a quarter of Yemenis who contracted COVID-19 have died, a rate much higher than the global average.</span></p></div>
+    <div class="camp-end"></div>
+  </div>
+</section>
+
+
+<!-- P14 -->
+<!-- P14 · ZAHRA -->
+<section class="pt pt-first pt-p14" data-screen-label="P14 Zahra" data-hold="0.9" data-fin="0.25">
+  <div class="pt-stage"><div class="pt-img" style="opacity:0"><img src="assets/yemen/zahra.jpg" alt="Zahra"></div><div class="pt-fade"></div></div>
+  <div class="pt-beats">
+    <div class="beat"><div class="who">Zahra, 23.</div></div>
+    <div class="beat"><div class="say">“The thing that makes me the happiest is when all of us sit down and discuss our wishes. <b>My sister wants to complete her studies at the university. My brother wants to get married. I miss stability. I hope we can return to our hometown.”</b></div></div>
+    <div class="beat beat-lead" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- OUTRO -->
+<section class="outro" id="about" data-screen-label="10 Outro"><div class="outro-in">
+  <p>Every month, humanitarian agencies help more than 10 million people in Yemen.</p>
+  <p>More funding right now is the fastest way to help.</p>
+  <p>Only a political solution can end the crisis altogether.</p>
+  <p class="red peace">It is time for peace</p>
+</div></section>
+
+<!-- 11 · FINALE -->
+<section class="finale" data-screen-label="11 Finale">
+  <div class="finale-stage">
+    <div class="finale-img"><img src="assets/yemen/dove-boy.jpg" alt="A boy holding a white dove"></div>
+    <div class="finale-txt">
+      <div class="finale-tag">#YemenCantWait</div>
+      <a class="finale-cta" href="https://crisisrelief.un.org/yemen-crisis" target="_blank" rel="noopener">Donate now</a>
+    </div>
+  </div>
+</section>
+
+<script>
+const $ = s => document.querySelector(s);
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+const prog = el => { const r = el.getBoundingClientRect(); return clamp(-r.top/Math.max(1,r.height-innerHeight),0,1); };
+
+// reveal
+const mid = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), {rootMargin:'-40% 0px -40% 0px'});
+document.querySelectorAll('.beat').forEach(el => mid.observe(el));
+const lines = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); else if (e.boundingClientRect.top > 0) e.target.classList.remove('on'); }), {rootMargin:'0px 0px -45% 0px'});
+const seqs = [...document.querySelectorAll('.intro, .outro')].map(s => ({ s, ps: [...s.querySelectorAll('p')] }));
+function seqReveal(){ for (const {s, ps} of seqs) { const r = s.getBoundingClientRect(); const prog = (-r.top - (s.classList.contains('intro') ? innerHeight*0.55 : -innerHeight*0.25)) / (r.height - innerHeight*(s.classList.contains('intro') ? 3.4 : 1.4)); const n = Math.floor(prog * ps.length); ps.forEach((p, i) => p.classList.toggle('on', i < n)); } }
+addEventListener('scroll', seqReveal, {passive:true}); seqReveal();
+[...document.querySelectorAll('.intro, .outro')].forEach(sec=>{ const ps=[...sec.querySelectorAll('p')]; function nx(){ const i=ps.findIndex(p=>!p.classList.contains('on')); ps.forEach((p,k)=>p.classList.toggle('next',k===i)); } addEventListener('scroll',nx,{passive:true}); nx(); });
+(function(){ const road=document.querySelector('.road'), fx=document.getElementById('roadFx'); if(!road) return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-35% 0px -35% 0px'});
+ road.querySelectorAll('.rb:not(.rb-end)').forEach(el=>io.observe(el));
+ function rv(){ const r=road.getBoundingClientRect(), h=innerHeight; const vin=Math.min(1,Math.max(0,(-0.65*h - r.top)/(0.7*h))); const vout=Math.min(1,Math.max(0,(r.bottom/h - 1.05)/0.85)); fx.style.opacity=(vin*vout).toFixed(3); }
+ addEventListener('scroll',rv,{passive:true}); addEventListener('resize',rv); rv(); })();
+(function(){ const j=document.getElementById('journey'), mw=j.querySelector('.mapwrap');
+ function jv(){ const r=j.getBoundingClientRect(), h=innerHeight; const fin=Math.min(1,Math.max(0,(1.0*h - r.top)/(1.4*h))); const fout=Math.min(1,Math.max(0,(r.bottom/h - 1.0)/1.3)); mw.style.opacity=(fin*fout).toFixed(3); mw.style.transform = r.top>0 ? 'translateY('+(-r.top).toFixed(1)+'px)' : 'none'; }
+ addEventListener('scroll',jv,{passive:true}); addEventListener('resize',jv); jv(); })();
+(function(){ const sec=document.querySelector('.hunger'), inn=document.getElementById('hungerIn'); if(!sec) return; const cs=[...sec.querySelectorAll('.cap')];
+ function hv(){ const r=sec.getBoundingClientRect(), h=innerHeight; const p=(-r.top + 1)/(r.height - h*1.6); const k=Math.floor(Math.max(0,p)*cs.length + (p>0?1:0)) - 1;
+  const early = r.top < h*1.2;
+  cs.forEach((c,i)=>{ c.classList.toggle('h-on', (i<=k && p>0) || (i===0 && early)); c.classList.toggle('h-next', i===Math.max(k, early?0:-1)+1); });
+  const fin = Math.min(1,Math.max(0,(1.2*h - r.top)/(1.0*h)));
+  inn.style.opacity=(fin*Math.min(1,Math.max(0,(r.bottom/h - 1.0)/0.55))).toFixed(3);
+  inn.style.visibility = (+inn.style.opacity > 0.001) ? 'visible' : 'hidden'; }
+ addEventListener('scroll',hv,{passive:true}); addEventListener('resize',hv); hv(); })();
+(function(){ const bs=[...document.querySelectorAll('.pt-first .beat:not(.beat-lead)')];
+ bs.forEach(b=>{ const say=b.querySelector('.say'); if(!say) return; [...say.childNodes].forEach(n=>{ if(n.nodeType===3 && n.textContent.trim()){ const sp=document.createElement('span'); sp.className='rest'; sp.textContent=n.textContent; say.replaceChild(sp,n);} }); });
+ const set=(els,v)=>els.forEach(e=>{ e.style.opacity=(0.3+0.7*v).toFixed(3); e.style.filter='blur('+((1-v)*2.5).toFixed(1)+'px)'; });
+ function br(){ bs.forEach(b=>{ const r=b.getBoundingClientRect(); const q=Math.min(1,Math.max(0,(innerHeight*0.82 - r.top)/(innerHeight*0.45)));
+  const hasB=!!b.querySelector('.say b'); const head=b.querySelectorAll('.who, .say b'), rest=b.querySelectorAll('.say .rest');
+  if(hasB){ set(head, Math.min(1,q/0.3)); set(rest, Math.min(1,Math.max(0,(q-0.3)/0.7))); } else { set(head, Math.min(1,q/0.4)); set(rest, Math.min(1,q)); } }); }
+ addEventListener('scroll',br,{passive:true}); addEventListener('resize',br); br(); })();
+(function(){ const intro=document.querySelector('.intro'), dim=document.getElementById('introDim'), inn=document.querySelector('.intro-in'), t=document.querySelectorAll('.open-wrap > .hero h1, .open-wrap > .hero .sub');
+ function hx(){ const p=Math.min(1,Math.max(0,(-intro.getBoundingClientRect().top)/(innerHeight*0.8))); dim.style.opacity=Math.max(Math.min(1,p*1.1)*0.96, 1-Math.min(1,Math.max(0,(intro.getBoundingClientRect().bottom/innerHeight-1.75)/0.55))).toFixed(3); t.forEach(e=>e.style.opacity=Math.max(0,1-p*2.2).toFixed(3)); const b=intro.getBoundingClientRect().bottom/innerHeight; const out=Math.min(1,Math.max(0,(b-1.75)/0.55)); inn.style.opacity=(Math.min(1,Math.max(0,(p-0.6)/0.12))*out).toFixed(3); inn.style.visibility = out<=0 ? 'hidden' : 'visible'; }
+ addEventListener('scroll',hx,{passive:true}); hx(); })();
+const wide = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); }), {threshold:.35});
+document.querySelectorAll('.stat').forEach(el => wide.observe(el));
+
+// ---------- map ----------
+const W = () => innerWidth, H = () => innerHeight;
+const svg = d3.select('#map');
+const gLand = svg.append('g'), gRoute = svg.append('g'), gPts = svg.append('g');
+const places = [
+  {n:'Hudaydah', c:[42.954,14.798], a:'end'},
+  {n:'Bayt al-Faqih', c:[43.282,14.516], a:'start'},
+  {n:'Mokha', c:[43.250,13.320], a:'end'},
+  {n:'Aden', c:[45.030,12.800], a:'start'}
+];
+const legs = [
+  [[42.954,14.798],[43.10,14.66],[43.282,14.516]],
+  [[43.282,14.516],[43.315,14.195],[43.40,13.95],[43.33,13.70],[43.250,13.320]],
+  [[43.250,13.320],[43.40,12.95],[43.62,12.70],[44.10,12.66],[44.60,12.72],[44.88,12.76],[44.9852,12.8951]]
+];
+function densify(line){ const out=[]; for(let i=0;i<line.length-1;i++){ const f=d3.geoInterpolate(line[i],line[i+1]); for(let t=0;t<1;t+=0.04) out.push(f(t)); } out.push(line[line.length-1]); return out; }
+const dense = legs.map(densify);
+const views = [{c:[43.8,13.7],k:1.0},{c:[43.15,14.65],k:2.4},{c:[43.25,14.0],k:1.5},{c:[44.0,13.2],k:1.15},{c:[44.9852,12.8951],k:9}];
+const stats = [[0,'0 days'],[63.5,'4 days'],[275.5,'8 days'],[462,'15 days'],[462,'3 years']];
+let land, view = {...views[0]}, legP = [0,0,0], step = 0;
+const proj = d3.geoMercator(), path = d3.geoPath(proj);
+const baseScale = () => Math.min(W(),H()) * 22;
+function render(){
+  svg.attr('viewBox',`0 0 ${W()} ${H()}`);
+  proj.center(view.c).scale(baseScale()*view.k).translate([W()*0.42,H()*0.5]);
+  if (land) gLand.selectAll('path').attr('d', path);
+  gRoute.selectAll('path').attr('d',(d,i)=>{ const n=Math.max(2,Math.round(dense[i].length*legP[i])); return path({type:'LineString',coordinates:dense[i].slice(0,n)}); }).attr('opacity',(d,i)=>legP[i]>0?1:0);
+  gPts.selectAll('g').attr('transform',d=>`translate(${proj(d.c)})`);
+}
+fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json').then(r=>r.json()).then(t=>{
+  land = topojson.feature(t, t.objects.countries).features.filter(f=>['Yemen','Saudi Arabia','Oman','Eritrea','Djibouti','Ethiopia','Somalia','Somaliland'].includes(f.properties.name));
+  gLand.selectAll('path').data(land).join('path').attr('fill',d=>d.properties.name==='Yemen'?'#1E2328':'#111418').attr('stroke',d=>d.properties.name==='Yemen'?'#5A6068':'#2A2F35').attr('stroke-width',1);
+  render();
+});
+gRoute.selectAll('path').data(legs).join('path').attr('fill','none').attr('stroke','#E0524D').attr('stroke-width',3.5).attr('stroke-linecap','round').attr('stroke-linejoin','round');
+const pg = gPts.selectAll('g').data(places).join('g');
+pg.append('circle').attr('r',5).attr('fill','#F2F0EC');
+pg.append('text').text(d=>d.n).attr('x',d=>d.a==='end'?-12:12).attr('y',5).attr('text-anchor',d=>d.a).attr('fill','#F2F0EC').attr('font-family','Roboto').attr('font-size',15).attr('font-weight',500);
+const camp = gPts.append('g').datum({c:[44.9852,12.8951]}).attr('opacity',0);
+camp.append('circle').attr('r',10).attr('fill','none').attr('stroke','#E0524D').attr('stroke-width',2);
+camp.append('circle').attr('r',4).attr('fill','#E0524D');
+camp.append('text').text('Displacement site, Aden').attr('x',16).attr('y',-14).attr('fill','#F2F0EC').attr('font-family','Roboto').attr('font-size',15);
+
+const doodles = [
+  {s:1, c:[42.954,14.798], sh:'<path d="M-30 -4 C-28 -26 8 -30 24 -16 C38 -4 30 22 6 26 C-18 30 -34 14 -28 -6 C-26 -14 -18 -20 -10 -22"/>', t:'home', tx:-70, ty:-32},
+  {s:2, c:[43.40,13.95], sh:'<path d="M14 -6 l6 -8 M26 2 l6 -8 M38 10 l6 -8"/><path d="M60 -30 C80 -34 96 -22 92 -6"/><path d="M86 -12 l6 7 l6 -9"/>', t:'4 days on foot', tx:50, ty:-38},
+  {s:3, c:[43.62,12.70], sh:'<path d="M0 26 C20 40 60 40 90 22"/><path d="M82 16 l9 6 l-6 9"/>', t:'462 km', tx:14, ty:62},
+  {s:4, c:[44.9852,12.8951], sh:'<path d="M-6 -36 l12 -12 l12 12 z"/><path d="M6 -48 v12"/><path d="M-20 -30 C-26 -60 34 -66 36 -34"/>', t:'still waiting', tx:30, ty:-58}
+];
+const dg = gPts.selectAll('g.doodle').data(doodles).join('g').attr('class','doodle').attr('opacity',0);
+dg.html(d=>d.sh + '<text x="'+d.tx+'" y="'+d.ty+'" transform="rotate(-4 '+d.tx+' '+d.ty+')">'+d.t+'</text>');
+dg.each(function(){ this.querySelectorAll('path').forEach(p=>{ const L=p.getTotalLength?p.getTotalLength():200; p.style.strokeDasharray=L; p.style.strokeDashoffset=L; p.style.transition='stroke-dashoffset 1.4s ease .5s'; }); });
+function go(s){
+  if (s===step) return; const from = {...view}, fromP=[...legP], to = views[s];
+  const toP = [0,1,2].map(i=> s>i ? 1 : 0); step = s;
+  const i = d3.interpolate(from, {c:to.c,k:to.k});
+  d3.transition().duration(1600).ease(d3.easeCubicInOut).tween('v',()=>t=>{ view=i(t); legP=fromP.map((p,j)=>p+(toP[j]-p)*t); render(); });
+  const [km,dur] = stats[s]; const k0 = +$('#km').textContent||0;
+  d3.select('#km').transition().duration(1400).tween('t',function(){ const f=d3.interpolate(k0,km); return t=>this.textContent=(Math.round(f(t)*10)/10).toString(); });
+  $('#dur').textContent = dur;
+  camp.transition().duration(800).attr('opacity', s===4?1:0);
+  dg.each(function(d){ const on = s>=d.s; d3.select(this).transition().duration(700).attr('opacity', on?1:0); this.querySelectorAll('path').forEach(p=>p.style.strokeDashoffset = on?0:p.style.strokeDasharray); });
+}
+const cards = [...document.querySelectorAll('.card')], stepsEls = [...document.querySelectorAll('.step')];
+const stepIO = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const idx=stepsEls.indexOf(e.target); cards.forEach((c,j)=>c.classList.toggle('on',j===idx)); go(idx+1);} }),{rootMargin:'-45% 0px -45% 0px'});
+stepsEls.forEach(s=>stepIO.observe(s));
+
+// ---------- portraits: slow push-in while beats scroll ----------
+const pts = [...document.querySelectorAll('.pt')].map(s => ({ s, img: s.querySelector('.pt-img') }));
+function onScroll(){
+  $('#bar').style.width = (scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+'%';
+  for (const {s, img} of pts) {
+    const r = s.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) { if (s.classList.contains('pt-first')) img.style.opacity = '0'; continue; }
+    const lock = Math.min(1, Math.max(0, -r.top/(innerHeight*0.05))) * Math.min(1, Math.max(0, (r.bottom - innerHeight)/(innerHeight*0.25)));
+    if (s.classList.contains('pt-hala')) { img.style.transform = 'none'; const jb = document.getElementById('journey').getBoundingClientRect().bottom/innerHeight; const fin = Math.min(1, Math.max(0, (2.0 - jb)/1.3)); const tb = s.querySelectorAll('.beat:not(.beat-lead)'); const lb = tb[tb.length-1].getBoundingClientRect().bottom/innerHeight; const fout = 1 - Math.min(1, Math.max(0, (0.85 - lb)/0.9)); img.style.opacity = (fin*fout*lock).toFixed(3); }
+    else if (s.classList.contains('pt-first')) { img.style.transform = 'none'; const fin = Math.min(1, Math.max(0, (innerHeight*(s.dataset.fin!=null ? +s.dataset.fin : -0.3) - r.top) / (innerHeight*1.1))); const tb = s.querySelectorAll('.beat:not(.beat-lead)'); const lb = tb[tb.length-1].getBoundingClientRect().bottom/innerHeight + (+s.dataset.hold || 0); const fout = 1 - Math.min(1, Math.max(0, (0.6 - lb) / (+s.dataset.fade || 0.65))); img.style.opacity = (fin*fout*lock).toFixed(3); }
+    else { const p = prog(s); img.style.transform = `scale(${1.06 - p*0.06})`; }
+  }
+}
+addEventListener('scroll', onScroll, {passive:true});
+addEventListener('resize', ()=>{ render(); onScroll(); });
+onScroll(); render();
+</script>
+<script>
+(()=>{const c=document.querySelector('.camp'); if(!c) return; const svg=c.querySelector('.camp-svg'); const st=[...c.querySelectorAll('.camp-step')];
+const wall=svg.querySelector('.camp-wall'), bld=svg.querySelector('.camp-bld'), tents=[...svg.querySelectorAll('.tent')], rain=svg.querySelector('.camp-rain'), flood=svg.querySelector('.camp-flood'), L=[...svg.querySelectorAll('.lab')];
+const io=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('on',x.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'}); st.forEach(x=>io.observe(x));
+const cl=v=>Math.min(1,Math.max(0,v));
+function u(){const h=innerHeight, r=c.getBoundingClientRect(); const fin=cl((0.05*h - r.top)/(0.8*h)); const fout=cl((r.bottom - h)/(0.7*h));
+ svg.style.opacity=(fin*fout).toFixed(3);
+ const t0=st[0].getBoundingClientRect().top, t1=st[1].getBoundingClientRect().top;
+ const p1=cl((h*0.95 - t0)/(h*0.9)), p2=cl((h*1.1 - t1)/(h*0.7)), p3=cl((h*0.45 - t1)/(h*0.55));
+ wall.style.strokeDashoffset=(1-cl(p1*1.6)).toFixed(3); bld.style.strokeDashoffset=(1-cl(p1*1.6-0.4)).toFixed(3);
+ const n=Math.round(cl(p1*1.4-0.3)*tents.length*0.35 + p2*tents.length*0.65); tents.forEach((t,i)=>t.classList.toggle('on', i<n));
+ rain.setAttribute('opacity',(p3*0.7).toFixed(2)); const fy=780-110*p3; flood.setAttribute('d','M600 780 L1430 780 L1430 '+fy.toFixed(1)+' Q1220 '+(fy-10).toFixed(1)+' 1015 '+fy.toFixed(1)+' T600 '+fy.toFixed(1)+' Z');
+ L[0].setAttribute('opacity', p1>0.6?1:0); L[1].setAttribute('opacity', p2>0.8?1:0); L[2].setAttribute('opacity', p3>0.5?1:0);}
+addEventListener('scroll',u,{passive:true}); addEventListener('resize',u); u();})();
+</script>
+
+<script>
+(()=>{const sc=document.querySelector('.stat.scale'); if(!sc) return; const pp=[...sc.querySelectorAll('.pp')]; const hi=document.querySelector('.pt-hassan .pt-img');
+const cl=v=>Math.min(1,Math.max(0,v));
+function u(){ const r=sc.getBoundingClientRect(), h=innerHeight; if(r.bottom<0||r.top>h) { if(r.top>h) sc.classList.remove('on'); return; }
+ const ho = hi ? +hi.style.opacity : 0; const past = r.top < -0.2*h;
+ const on = (ho < 0.3 && r.top < 0.4*h) || past; sc.classList.toggle('on', on);
+ const p = cl((-0.35*h - r.top)/(1.1*h)); const need = Math.round(cl(p*1.8)*20), hung = Math.round(cl(p*1.8-0.8)*16);
+ pp.forEach((el,i)=>{ el.classList.toggle('need', on && i<need); el.classList.toggle('hungry', on && i<hung); });
+ const fout = cl((r.bottom - 0.6*h)/(0.5*h)); sc.querySelector('.scale-stage').style.opacity = fout.toFixed(3); }
+addEventListener('scroll',u,{passive:true}); addEventListener('resize',u); u();})();
+</script>
+<script>
+(()=>{const c=document.querySelector('.kids'); if(!c) return; const svg=c.querySelector('.kids-svg'); const st=[...c.querySelectorAll('.camp-step')];
+const kids=[...svg.querySelectorAll('.kid')], draws=[...svg.querySelectorAll('.k-draw')], cracks=[...svg.querySelectorAll('.k-crack')], school=svg.querySelector('.kids-school'), lab1=svg.querySelector('.k-lab1'), lab2=school.querySelector('.k-lab');
+const io=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('on',x.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'}); st.forEach(x=>io.observe(x));
+const cl=v=>Math.min(1,Math.max(0,v));
+function u(){const h=innerHeight, r=c.getBoundingClientRect(); if(r.bottom<0||r.top>h) return;
+ const fin=cl((0.05*h - r.top)/(0.8*h)), fout=cl((r.bottom - h)/(0.7*h)); svg.style.opacity=(fin*fout).toFixed(3);
+ const t0=st[0].getBoundingClientRect().top, t1=st[1].getBoundingClientRect().top;
+ const p1=cl((h*0.95 - t0)/(h*0.8)), p2=cl((h*1.0 - t1)/(h*0.8));
+ const n=Math.round(cl(p1*1.5)*kids.length); const red=p1>0.75;
+ kids.forEach((k,i)=>{ k.classList.toggle('on', i<n); k.classList.toggle('red', red); k.classList.toggle('dim', p2>0.15); });
+ lab1.setAttribute('opacity', red && p2<0.15 ? 1 : 0);
+ school.style.opacity = p2>0.05 ? 1 : 0;
+ draws.forEach((d,i)=>d.style.strokeDashoffset=(1-cl(p2*2-i*0.15)).toFixed(3));
+ cracks.forEach((d,i)=>d.style.strokeDashoffset=(1-cl(p2*2-1-i*0.12)).toFixed(3));
+ lab2.setAttribute('opacity', p2>0.85?1:0);}
+addEventListener('scroll',u,{passive:true}); addEventListener('resize',u); u();})();
+</script>
+<script>
+(()=>{const c=document.querySelector('.cv'); if(!c) return; const svg=c.querySelector('.cv-svg'); const st=[...c.querySelectorAll('.camp-step')];
+const V=[...svg.querySelectorAll('.cv-v')], P=[...svg.querySelectorAll('.cv-p')], R=[...svg.querySelectorAll('.cv-red')], lab=svg.querySelector('.cv-lab');
+const io=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('on',x.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'}); st.forEach(x=>io.observe(x));
+const cl=v=>Math.min(1,Math.max(0,v));
+function u(){const h=innerHeight, r=c.getBoundingClientRect(); if(r.bottom<0||r.top>h) return;
+ const fin=cl((0.05*h - r.top)/(0.8*h)), fout=cl((r.bottom - h)/(0.7*h)); svg.style.opacity=(fin*fout).toFixed(3);
+ const p=cl((h*0.95 - st[0].getBoundingClientRect().top)/(h*0.9));
+ V.forEach((v,i)=>v.classList.toggle('on', p>0.05+i*0.06));
+ const n=Math.round(cl(p*1.6-0.2)*P.length); P.forEach((x,i)=>x.classList.toggle('on', i<n));
+ const hit=p>0.8; R.forEach(x=>x.classList.toggle('hit', hit)); lab.setAttribute('opacity', hit?1:0);}
+addEventListener('scroll',u,{passive:true}); addEventListener('resize',u); u();})();
+</script>
+<script>
+(()=>{const s=document.querySelector('.finale'); if(!s) return; const img=s.querySelector('.finale-img');
+function u(){ const r=s.getBoundingClientRect(), h=innerHeight; if(r.bottom<0||r.top>h) return;
+ const p=Math.min(1,Math.max(0,(-r.top)/(0.9*h))); img.style.opacity=p.toFixed(3); s.classList.toggle('on', p>0.85); }
+addEventListener('scroll',u,{passive:true}); addEventListener('resize',u); u();})();
+</script>
+</body>
+</html>
