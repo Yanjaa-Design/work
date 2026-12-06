@@ -19,133 +19,238 @@
 <main style="font-family:'Instrument Sans',sans-serif; color:#111111; background:#F4F3EF;">
 
 <header style="position:sticky; top:0; z-index:20; background:rgba(244,243,239,0.86); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid rgba(17,17,17,0.08);">
-  <div style="max-width:1320px; margin:0 auto; padding:12px clamp(20px,5vw,64px); display:flex; justify-content:space-between; align-items:center; gap:20px;">
+  <div style="max-width:1320px; margin:0 auto; padding:12px clamp(16px,5vw,64px); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 20px;">
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <a href="Portfolio Home.dc.html" style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#111111; text-decoration:none;">← All work</a>
+    <button onClick="{{ navToggle }}" aria-label="Menu" style="all:unset; cursor:pointer; width:40px; height:40px; margin:-8px -8px -8px 0; display:flex; align-items:center; justify-content:center; font-size:20px; line-height:1; color:#111111;">{{ navIcon }}</button>
+    </sc-if>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
     <span style="display:flex; align-items:center; gap:10px; font-weight:600; font-size:14px; white-space:nowrap;"><span style="width:10px; height:10px; border-radius:50%; background:#F4B819;"></span>mngsummit.org redesign</span>
     <nav class="ux-nav" style="display:flex; gap:2px; min-width:0; overflow-x:auto; font-family:'IBM Plex Mono',monospace; font-size:12px;">
       <a href="#ux-overview" style="padding:6px 8px; border-radius:999px; white-space:nowrap;">Overview</a><a href="#ux-ai" style="padding:6px 8px; border-radius:999px; white-space:nowrap;">AI workflow</a><a href="#ux-ia" style="padding:6px 8px; border-radius:999px; white-space:nowrap;">IA</a><a href="#ux-mobile" style="padding:6px 8px; border-radius:999px; white-space:nowrap;">Mobile</a><a href="#ux-system" style="padding:6px 8px; border-radius:999px; white-space:nowrap;">System</a><a href="#ux-screens" style="padding:6px 8px; border-radius:999px; white-space:nowrap;">Screens</a>
     </nav>
-    <span style="display:flex; gap:12px; font-family:'IBM Plex Mono',monospace; font-size:12px; color:#6B6A65; white-space:nowrap;"><a href="Portfolio Home.dc.html" style="color:#6B6A65; text-decoration:none;">← All work</a><span style="opacity:0.4;">|</span><a href="MNG Identity 2019.dc.html" style="color:#6B6A65;">2019</a><a href="MNG Summit 2022.dc.html" style="color:#6B6A65;">2022</a><a href="MNG Summit 2024.dc.html" style="color:#6B6A65;">2024</a><a href="MNG Summit 2026.dc.html" style="color:#6B6A65;">2026</a><span style="color:#111111;">Web</span><span style="color:#CFCDC6;">|</span><a href="UN OCHA Website.dc.html" style="color:#6B6A65;">UN OCHA →</a></span>
+    <span style="display:flex; flex-wrap:wrap; gap:6px 12px; font-family:'IBM Plex Mono',monospace; font-size:12px; color:#6B6A65;"><a href="Portfolio Home.dc.html" style="color:#6B6A65; text-decoration:none;">← All work</a><span style="opacity:0.4;">|</span><a href="MNG Identity 2019.dc.html" style="color:#6B6A65;">2019</a><a href="MNG Summit 2022.dc.html" style="color:#6B6A65;">2022</a><a href="MNG Summit 2024.dc.html" style="color:#6B6A65;">2024</a><a href="MNG Summit 2026.dc.html" style="color:#6B6A65;">2026</a><span style="color:#111111;">Web</span><span style="color:#CFCDC6;">|</span><a href="UN OCHA Website.dc.html" style="color:#6B6A65;">UN OCHA →</a></span>
+    </sc-if>
   </div>
+  <sc-if value="{{ navOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex; flex-direction:column; padding:4px 16px 14px; border-top:1px solid rgba(17,17,17,0.08);">
+    <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="6">
+      <a href="{{ l.href }}" onClick="{{ navClose }}" style="display:flex; justify-content:space-between; align-items:center; padding:13px 0; border-bottom:1px solid rgba(17,17,17,0.08); font-weight:600; font-size:17px; color:#111111; text-decoration:none;"><span>{{ l.t }}</span><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8A8983;">{{ l.n }}</span></a>
+    </sc-for>
+  </div>
+  </sc-if>
 </header>
 
-<section data-screen-label="00 Hero" style="padding:clamp(56px,8vw,110px) clamp(20px,5vw,64px) 0;">
-  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(40px,5vw,64px);">
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,420px),1fr)); gap:32px 64px; align-items:end;">
-      <div style="display:flex; flex-direction:column; gap:22px;">
-        <span style="align-self:flex-start; font-family:'IBM Plex Mono',monospace; font-size:12px; padding:6px 12px; border-radius:999px; background:#FFFFFF; border:1px solid rgba(17,17,17,0.1);">UX/UI case study · 2026</span>
-        <h1 style="margin:0; font-weight:600; font-size:clamp(46px,7vw,104px); line-height:0.95; letter-spacing:-0.045em;">12 years of community, <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;">one thumb</span> away.</h1>
+<section data-screen-label="00 Hero" style="padding:clamp(32px,8vw,110px) clamp(16px,5vw,64px) 0;">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(20px,5vw,64px);">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,420px),1fr)); gap:clamp(12px,3vw,32px) 64px; align-items:end;">
+      <div style="display:flex; flex-direction:column; gap:clamp(12px,2vw,22px);">
+        <span style="align-self:flex-start; font-family:'IBM Plex Mono',monospace; font-size:clamp(10px,1vw,12px); padding:5px 10px; border-radius:999px; background:#FFFFFF; border:1px solid rgba(17,17,17,0.1);">UX/UI case study · 2026</span>
+        <h1 style="margin:0; font-family:'Montserrat',sans-serif; font-weight:800; font-size:clamp(34px,6.4vw,96px); line-height:0.98; letter-spacing:-0.045em;">12 years of community, <span style="font-family:'Montserrat',sans-serif; font-weight:900; font-style:normal; background:linear-gradient(transparent 58%, #F4B819 58%, #F4B819 92%, transparent 92%); padding:0 0.06em; -webkit-box-decoration-break:clone; box-decoration-break:clone;">one thumb</span> away.</h1>
       </div>
-      <p style="margin:0; font-size:clamp(17px,1.4vw,20px); line-height:1.55; color:#4A4944; max-width:46ch; text-wrap:pretty;">Rebuilding mngsummit.org from a single-event template into a mobile-first home for ten summits, five programs and every person who built them. Research and content gathered with AI, decisions made by hand.</p>
+      <p style="margin:0; font-size:clamp(15px,1.4vw,20px); line-height:1.5; color:#4A4944; max-width:46ch; text-wrap:pretty;">Rebuilding mngsummit.org from a single-event template into a mobile-first home for ten summits, five programs and every person who built them. Research and content gathered with AI, decisions made by hand.</p>
     </div>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px,1fr)); border-top:1px solid rgba(17,17,17,0.12);">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(150px,calc(50% - 8px)),1fr)); column-gap:16px; border-top:1px solid rgba(17,17,17,0.12);">
       <sc-for list="{{ meta }}" as="m" hint-placeholder-count="4">
-        <div style="display:flex; flex-direction:column; gap:6px; padding:18px 18px 18px 0;"><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8A8983; text-transform:uppercase; letter-spacing:0.06em;">{{ m.k }}</span><span style="font-weight:500; font-size:16px;">{{ m.v }}</span></div>
+        <div style="display:flex; flex-direction:column; gap:4px; padding:clamp(10px,1.6vw,18px) 0;"><span style="font-family:'IBM Plex Mono',monospace; font-size:clamp(10px,1vw,11px); color:#8A8983; text-transform:uppercase; letter-spacing:0.06em;">{{ m.k }}</span><span style="font-weight:500; font-size:clamp(13px,1.3vw,16px); line-height:1.3;">{{ m.v }}</span></div>
       </sc-for>
     </div>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; align-items:flex-end; gap:10px;">
+      <a href="https://mngsummit.org/" target="_blank" rel="noopener" style="flex:1 1 0; min-width:0; display:block; border-radius:8px; overflow:hidden; background:#FFFFFF; border:1px solid rgba(17,17,17,0.12); box-shadow:0 10px 24px rgba(80,50,0,0.18); text-decoration:none;">
+        <div style="display:flex; align-items:center; gap:4px; padding:5px 7px; background:#ECEAE4; border-bottom:1px solid rgba(17,17,17,0.08);"><span style="width:5px; height:5px; border-radius:50%; background:#FF5F57;"></span><span style="width:5px; height:5px; border-radius:50%; background:#FEBC2E;"></span><span style="width:5px; height:5px; border-radius:50%; background:#28C840;"></span><span style="flex:1; margin-left:6px; height:9px; border-radius:4px; background:#FFFFFF; font-family:'IBM Plex Mono',monospace; font-size:6px; line-height:9px; color:#8A8983; padding-left:5px;">mngsummit.org</span></div>
+        <div style="aspect-ratio:16 / 11; overflow:hidden;"><img src="assets/web26/home.jpg" alt="New homepage on desktop" style="display:block; width:100%; height:auto;"></div>
+      </a>
+      <a href="https://mngsummit.org/" target="_blank" rel="noopener" style="flex:0 0 27%; display:block; border-radius:14px; padding:3px; background:#111111; box-shadow:0 10px 24px rgba(80,50,0,0.22);">
+        <div style="aspect-ratio:9 / 19.5; border-radius:11px; overflow:hidden; background:#000000;"><img src="assets/web26/m-home.jpg" alt="New homepage on mobile" style="display:block; width:100%; height:auto;"></div>
+      </a>
+    </div>
+    </sc-if>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
     <div data-screen-label="Hero stage" style="position:relative; border-radius:28px; background:#F4B819; padding:clamp(28px,5vw,72px) clamp(20px,5vw,72px) 0; overflow:hidden; min-height:clamp(320px,46vw,620px);">
       <div style="position:relative; max-width:880px; border-radius:14px 14px 0 0; overflow:hidden; background:#FFFFFF; box-shadow:0 30px 80px rgba(80,50,0,0.28);">
         <div style="display:flex; align-items:center; gap:7px; padding:11px 14px; background:#F1F0EC; border-bottom:1px solid #E2E0DA;"><span style="width:10px; height:10px; border-radius:50%; background:#E5E3DD;"></span><span style="width:10px; height:10px; border-radius:50%; background:#E5E3DD;"></span><span style="width:10px; height:10px; border-radius:50%; background:#E5E3DD;"></span><span style="margin:0 auto; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8A8983;"><a href="https://mngsummit.org/" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">mngsummit.org ↗</a></span></div>
         <div class="ux-s" style="height:clamp(280px,38vw,520px); overflow-y:auto;"><a href="https://mngsummit.org/" target="_blank" rel="noopener" title="Open live page ↗" style="display:block; cursor:pointer;"><img src="assets/web26/home.jpg" alt="New homepage" style="display:block; width:100%; height:auto;"></a></div>
       </div>
-      <div style="position:absolute; right:clamp(16px,6vw,90px); top:clamp(40px,6vw,90px); width:clamp(130px,17vw,240px); border-radius:34px; padding:7px; background:#111111; box-shadow:0 40px 80px rgba(60,40,0,0.35);">
-        <div class="ux-s" style="aspect-ratio:9/19.5; border-radius:28px; overflow-y:auto; background:#000;"><a href="https://mngsummit.org/" target="_blank" rel="noopener" title="Open live page ↗" style="display:block;"><img src="assets/web26/m-home.jpg" alt="Homepage on mobile" style="display:block; width:100%; height:auto;"></a></div>
+      <div style="position:absolute; right:clamp(16px,6vw,90px); top:clamp(40px,6vw,90px); width:clamp(68px,17vw,240px); border-radius:clamp(16px,2.4vw,34px); padding:clamp(3px,0.5vw,7px); background:#111111; box-shadow:0 40px 80px rgba(60,40,0,0.35);">
+        <div class="ux-s" style="aspect-ratio:9/19.5; border-radius:clamp(13px,2vw,28px); overflow-y:auto; background:#000;"><a href="https://mngsummit.org/" target="_blank" rel="noopener" title="Open live page ↗" style="display:block;"><img src="assets/web26/m-home.jpg" alt="Homepage on mobile" style="display:block; width:100%; height:auto;"></a></div>
       </div>
       <span style="position:absolute; left:clamp(20px,5vw,72px); top:16px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#5A4300;">↓ scroll inside both screens</span>
     </div>
+    </sc-if>
   </div>
 </section>
 
-<section id="ux-overview" data-screen-label="01 Overview" style="padding:clamp(80px,10vw,140px) clamp(20px,5vw,64px);">
-  <div style="max-width:1320px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,300px),1fr)); gap:16px;">
-    <sc-for list="{{ overview }}" as="o" hint-placeholder-count="3">
-      <div style="background:#FFFFFF; border-radius:24px; padding:clamp(24px,3vw,36px); display:flex; flex-direction:column; gap:14px; border:1px solid rgba(17,17,17,0.06);">
-        <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8A8983;">{{ o.n }}</span>
-        <span style="font-family:'Instrument Serif',serif; font-size:clamp(30px,2.8vw,40px); line-height:1; letter-spacing:-0.01em;">{{ o.t }}</span>
-        <span style="font-size:16px; line-height:1.6; color:#4A4944; text-wrap:pretty;">{{ o.b }}</span>
+<section id="ux-overview" data-screen-label="01 Overview" style="padding:clamp(36px,10vw,140px) clamp(16px,5vw,64px) clamp(44px,10vw,140px);">
+  <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex; flex-direction:column; border-bottom:1px solid rgba(17,17,17,0.12);">
+    <sc-for list="{{ overviewM }}" as="o" hint-placeholder-count="3">
+      <div style="padding:12px 0; display:flex; align-items:baseline; gap:12px; border-top:1px solid rgba(17,17,17,0.12);">
+        <span style="flex:none; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px; color:#B8860B;">{{ o.i }}</span>
+        <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:3px;">
+          <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.08em; color:#8A8983;">{{ o.n }}</span>
+          <span style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:17px; line-height:1.15; letter-spacing:-0.02em;">{{ o.t }}</span>
+          <span style="font-size:13px; line-height:1.35; color:#4A4944;">{{ o.s }}</span>
+        </div>
       </div>
     </sc-for>
   </div>
+  </sc-if>
+  <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+  <div style="max-width:1320px; margin:0 auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,3vw,48px);">
+    <sc-for list="{{ overview }}" as="o" hint-placeholder-count="3">
+      <div style="display:flex; flex-direction:column; gap:clamp(8px,1.2vw,14px); min-width:0;">
+        <span style="font-family:'Montserrat',sans-serif; font-weight:900; font-size:clamp(28px,3.4vw,44px); line-height:0.85; letter-spacing:-0.04em; color:{{ o.fg }};">{{ o.i }}</span>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:clamp(10px,1vw,12px); letter-spacing:0.08em; color:{{ o.fg }};">{{ o.n }}</span>
+        <span style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:clamp(18px,2.2vw,32px); line-height:1.08; letter-spacing:-0.03em;">{{ o.t }}</span>
+        <span style="font-size:clamp(13px,1.3vw,16px); line-height:1.5; color:#4A4944; text-wrap:pretty;">{{ o.b }}</span>
+      </div>
+    </sc-for>
+  </div>
+  </sc-if>
 </section>
 
-<section data-screen-label="02 Audit" style="padding:0 clamp(20px,5vw,64px) clamp(80px,10vw,140px);">
-  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(32px,4vw,48px);">
-    <div style="display:flex; flex-direction:column; gap:14px; max-width:760px;">
+<section data-screen-label="02 Audit" style="padding:0 clamp(16px,5vw,64px) clamp(44px,10vw,140px);">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(16px,4vw,48px);">
+    <div style="display:flex; flex-direction:column; gap:clamp(8px,1.4vw,14px); max-width:760px;">
       <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8A8983;">02 — Discover</span>
-      <h2 style="margin:0; font-weight:600; font-size:clamp(32px,4vw,56px); line-height:1; letter-spacing:-0.035em;">Auditing what <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;">was there</span>.</h2>
+      <h2 style="margin:0; font-family:'Montserrat',sans-serif; font-weight:800; font-size:clamp(27px,3.6vw,52px); line-height:1.02; letter-spacing:-0.04em;">Auditing what <span style="font-family:'Montserrat',sans-serif; font-weight:900; font-style:normal; background:linear-gradient(transparent 58%, #F4B819 58%, #F4B819 92%, transparent 92%); padding:0 0.06em; -webkit-box-decoration-break:clone; box-decoration-break:clone;">was there</span>.</h2>
     </div>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,380px),1fr)); gap:16px; align-items:stretch;">
-      <div style="position:relative; display:flex; flex-direction:column; gap:12px;">
+    <div style="display:grid; grid-template-columns:{{ auditCols }}; gap:clamp(10px,1.6vw,20px); align-items:stretch;">
+      <div style="position:relative; display:flex; flex-direction:column; gap:12px; min-width:0; order:{{ auditOrder }};">
         <span style="align-self:flex-start; font-family:'IBM Plex Mono',monospace; font-size:11px; padding:5px 10px; border-radius:999px; background:#111111; color:#FFFFFF;">Before · the old homepage</span>
-        <div style="border-radius:14px; overflow:hidden; background:#FFFFFF; border:1px solid rgba(17,17,17,0.1);"><div style="display:flex; align-items:center; gap:6px; padding:9px 12px; background:#F1F0EC; border-bottom:1px solid #E2E0DA;"><span style="width:8px; height:8px; border-radius:50%; background:#DCDAD3;"></span><span style="width:8px; height:8px; border-radius:50%; background:#DCDAD3;"></span><span style="width:8px; height:8px; border-radius:50%; background:#DCDAD3;"></span><span style="margin-left:8px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8A8983;">mngsummit.org · before</span></div><div class="ux-s" style="height:clamp(340px,40vw,540px); overflow-y:auto; background:#0055A4;"><img loading="lazy" decoding="async" src="assets/web26/old-home.jpg" alt="The old MNG Summit homepage, full length" style="display:block; width:100%; height:auto;"></div></div>
+        <div style="border-radius:14px; overflow:hidden; background:#FFFFFF; border:1px solid rgba(17,17,17,0.1);"><div style="display:flex; align-items:center; gap:6px; padding:9px 12px; background:#F1F0EC; border-bottom:1px solid #E2E0DA;"><span style="width:8px; height:8px; border-radius:50%; background:#DCDAD3;"></span><span style="width:8px; height:8px; border-radius:50%; background:#DCDAD3;"></span><span style="width:8px; height:8px; border-radius:50%; background:#DCDAD3;"></span><span style="margin-left:8px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8A8983;">mngsummit.org · before</span></div><div class="ux-s" style="height:clamp(200px,36vw,540px); overflow-y:auto; background:#0055A4;"><img loading="lazy" decoding="async" src="assets/web26/old-home.jpg" alt="The old MNG Summit homepage, full length" style="display:block; width:100%; height:auto;"></div></div>
       </div>
-      <div style="display:flex; flex-direction:column; gap:10px; padding-top:36px;">
+      <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;">
         <sc-for list="{{ audit }}" as="a" hint-placeholder-count="4">
-          <div style="display:grid; grid-template-columns:36px minmax(0,1fr); gap:14px; align-items:start; background:#FFFFFF; border-radius:18px; padding:18px 20px; border:1px solid rgba(17,17,17,0.06);">
-            <span style="width:28px; height:28px; border-radius:50%; background:#111111; color:#F4B819; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:12px;">{{ a.n }}</span>
-            <div style="display:flex; flex-direction:column; gap:4px;"><span style="font-weight:600; font-size:17px;">{{ a.t }}</span><span style="font-size:14px; line-height:1.55; color:#5A5954;">{{ a.b }}</span></div>
+          <div style="background:#FFFFFF; border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:6px; border:1px solid rgba(17,17,17,0.06);">
+            <span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px; color:#B8860B;">0{{ a.n }}</span>
+            <span style="font-weight:600; font-size:14px; line-height:1.2;">{{ a.t }}</span>
+            <span style="font-size:11.5px; line-height:1.35; color:#5A5954;">{{ a.s }}</span>
           </div>
         </sc-for>
       </div>
+      </sc-if>
+      <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex; flex-direction:column; justify-content:center; gap:clamp(6px,1vw,12px); padding-top:clamp(56px,7vw,90px); min-width:0;">
+        <sc-for list="{{ audit }}" as="a" hint-placeholder-count="4">
+          <div style="display:grid; grid-template-columns:clamp(40px,4.4vw,60px) minmax(0,1fr); gap:clamp(10px,1.4vw,16px); align-items:start; padding:clamp(6px,1vw,12px) 0;">
+            <span style="font-family:'Montserrat',sans-serif; font-weight:900; font-size:clamp(28px,3.4vw,44px); line-height:0.85; letter-spacing:-0.04em; color:{{ a.fg }};">0{{ a.n }}</span>
+            <div style="display:flex; flex-direction:column; gap:4px; min-width:0;"><span style="font-weight:700; font-size:clamp(14px,1.5vw,18px); line-height:1.2; color:#111111;">{{ a.t }}</span><span style="font-size:clamp(12px,1.2vw,14px); line-height:1.45; color:#4A4944;">{{ a.b }}</span></div>
+          </div>
+        </sc-for>
+      </div>
+      </sc-if>
     </div>
   </div>
 </section>
 
-<section id="ux-ai" data-screen-label="05 AI workflow" style="padding:0 clamp(20px,5vw,64px) clamp(80px,10vw,140px);">
-  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(32px,4vw,48px);">
+<section id="ux-ai" data-screen-label="05 AI workflow" style="padding:0 clamp(16px,5vw,64px) clamp(44px,10vw,140px);">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(16px,4vw,48px);">
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,380px),1fr)); gap:20px 64px; align-items:end;">
-      <div style="display:flex; flex-direction:column; gap:14px;">
-        <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8A8983;">02b — Audit, with AI</span>
-        <h2 style="margin:0; font-weight:600; font-size:clamp(32px,4vw,56px); line-height:1; letter-spacing:-0.035em;">AI gathers. <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;">I decide.</span></h2>
+      <div style="display:flex; flex-direction:column; gap:clamp(8px,1.4vw,14px);">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:clamp(11px,1vw,12px); color:#8A8983;">02b — Audit, with AI</span>
+        <h2 style="margin:0; font-family:'Montserrat',sans-serif; font-weight:800; font-size:clamp(27px,3.6vw,52px); line-height:1.02; letter-spacing:-0.04em;">AI gathers. <span style="font-family:'Montserrat',sans-serif; font-weight:900; font-style:normal; background:linear-gradient(transparent 58%, #F4B819 58%, #F4B819 92%, transparent 92%); padding:0 0.06em; -webkit-box-decoration-break:clone; box-decoration-break:clone;">I decide.</span></h2>
       </div>
-      <p style="margin:0; font-size:17px; line-height:1.6; color:#4A4944; text-wrap:pretty;">The audit didn't stop at the old site. I connected AI to everything I had in hand, twelve years of photos, decks, event pages and newsletters, and audited it all side by side. The new architecture grew from real content, not guesses.</p>
+      <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}"><p style="margin:0; font-size:17px; line-height:1.6; color:#4A4944; text-wrap:pretty;">The audit didn't stop at the old site. I connected AI to everything I had in hand, twelve years of photos, decks, event pages and newsletters, and audited it all side by side. The new architecture grew from real content, not guesses.</p></sc-if>
     </div>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <div style="border-radius:18px; background-color:#EFEDE7; background-image:radial-gradient(rgba(17,17,17,0.14) 1px, transparent 1.2px); background-size:14px 14px; padding:14px 12px; display:flex; flex-direction:column; gap:12px;">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.1em; color:#B8860B;">SOURCES → SORTED → DECIDED</span>
+      <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 10px;">
+        <sc-for list="{{ pipelineM }}" as="p" hint-placeholder-count="4">
+          <div style="display:flex; flex-direction:column; gap:6px; min-width:0;">
+            <span style="display:flex; justify-content:space-between; align-items:center; font-family:'IBM Plex Mono',monospace; font-size:9px; color:#4A4944;"><span>{{ p.step }}</span><span style="font-size:13px; color:#B8860B;">{{ p.arrow }}</span></span>
+            <span style="background:#FFFFFF; padding:9px 10px; font-weight:600; font-size:13px; line-height:1.2; letter-spacing:-0.01em; color:#111111; transform:rotate({{ p.rot }}); box-shadow:0 1px 0 rgba(17,17,17,0.1), 0 4px 10px rgba(17,17,17,0.06);">{{ p.title }}</span>
+            <div style="display:flex; flex-wrap:wrap; gap:4px;"><sc-for list="{{ p.tags2 }}" as="t" hint-placeholder-count="2"><span style="background:#FBE7A6; padding:3px 6px; font-size:10px; line-height:1.2; color:#111111; transform:rotate(0.8deg);">{{ t }}</span></sc-for></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
     <div style="border-radius:24px; background-color:#EFEDE7; background-image:radial-gradient(rgba(17,17,17,0.14) 1px, transparent 1.2px); background-size:18px 18px; padding:clamp(20px,3vw,40px); display:flex; flex-direction:column; gap:14px;">
       <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.1em; color:#B8860B;">SOURCES → SORTED → DECIDED</span>
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,220px),1fr)); gap:clamp(18px,2vw,28px); align-items:start;">
+      <div style="display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(10px,2vw,28px); align-items:start;">
         <sc-for list="{{ pipeline }}" as="p" hint-placeholder-count="4">
-          <div style="display:flex; flex-direction:column; gap:12px;">
-            <span style="display:flex; justify-content:space-between; align-items:center;"><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#4A4944;">{{ p.step }}</span><span style="font-size:18px; color:#B8860B;">{{ p.arrow }}</span></span>
-            <span style="background:#FFFFFF; padding:14px; font-weight:600; font-size:17px; line-height:1.25; letter-spacing:-0.01em; transform:rotate(-0.8deg); box-shadow:0 1px 0 rgba(17,17,17,0.08);">{{ p.title }}</span>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;"><sc-for list="{{ p.tags }}" as="t" hint-placeholder-count="4"><span style="background:#FBE7A6; padding:7px 10px; font-size:12.5px; line-height:1.2; color:#111111; transform:rotate(0.7deg);">{{ t }}</span></sc-for></div>
+          <div style="display:flex; flex-direction:column; gap:clamp(8px,1.2vw,12px); min-width:0;">
+            <span style="display:flex; justify-content:space-between; align-items:center;"><span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px; color:{{ p.fg }};">{{ p.step }}</span><span style="font-size:18px; color:{{ p.fg }};">{{ p.arrow }}</span></span>
+            <span style="background:{{ p.bg }}; color:{{ p.ink }}; padding:clamp(10px,1.4vw,14px); font-weight:700; font-size:clamp(14px,1.5vw,17px); line-height:1.25; letter-spacing:-0.01em; transform:rotate(-0.8deg);">{{ p.title }}</span>
+            <div style="display:flex; flex-wrap:wrap; gap:clamp(5px,0.8vw,8px);"><sc-for list="{{ p.tags }}" as="t" hint-placeholder-count="4"><span style="background:{{ p.tag }}; padding:clamp(5px,0.7vw,7px) clamp(7px,1vw,10px); font-size:clamp(11px,1.1vw,12.5px); line-height:1.2; color:#111111; transform:rotate(0.7deg);">{{ t }}</span></sc-for></div>
           </div>
         </sc-for>
       </div>
-      <div style="display:flex; gap:16px; flex-wrap:wrap; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#4A4944;"><span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; background:#FFFFFF;"></span>STEP</span><span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; background:#FBE7A6;"></span>WHAT WENT IN</span></div>
+      <div style="display:flex; gap:16px; flex-wrap:wrap; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#4A4944;"><span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; background:#1C3A8C;"></span>STEP</span><span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; background:#FBE7A6;"></span>WHAT WENT IN</span></div>
     </div>
+    </sc-if>
   </div>
 </section>
 
-<section data-screen-label="03 Users" style="background:#FFFFFF; color:#111111; padding:clamp(80px,10vw,140px) clamp(20px,5vw,64px);">
-  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(32px,4vw,48px);">
+<section data-screen-label="03 Users" style="background:#FFFFFF; color:#111111; padding:clamp(44px,10vw,140px) clamp(16px,5vw,64px);">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(16px,4vw,48px);">
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,380px),1fr)); gap:20px 64px; align-items:end;">
-      <div style="display:flex; flex-direction:column; gap:14px;">
-        <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8A8983;">03 — Define</span>
-        <h2 style="margin:0; font-weight:600; font-size:clamp(32px,4vw,56px); line-height:1; letter-spacing:-0.035em;">Four visitors, <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;">four jobs</span>.</h2>
+      <div style="display:flex; flex-direction:column; gap:clamp(8px,1.4vw,14px);">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:clamp(11px,1vw,12px); color:#8A8983;">03 — Define</span>
+        <h2 style="margin:0; font-family:'Montserrat',sans-serif; font-weight:800; font-size:clamp(27px,3.6vw,52px); line-height:1.02; letter-spacing:-0.04em;">Four visitors, <span style="font-family:'Montserrat',sans-serif; font-weight:900; font-style:normal; background:linear-gradient(transparent 58%, #F4B819 58%, #F4B819 92%, transparent 92%); padding:0 0.06em; -webkit-box-decoration-break:clone; box-decoration-break:clone;">four jobs</span>.</h2>
       </div>
-      <p style="margin:0; font-size:17px; line-height:1.6; color:#4A4944; text-wrap:pretty;">Instead of pages, I started from jobs to be done. Each job became a top-level door in the navigation.</p>
+      <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}"><p style="margin:0; font-size:17px; line-height:1.6; color:#4A4944; text-wrap:pretty;">Instead of pages, I started from jobs to be done. Each job became a top-level door in the navigation.</p></sc-if>
     </div>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,260px),1fr)); gap:14px;">
-      <sc-for list="{{ jobs }}" as="j" hint-placeholder-count="4">
-        <div style="border-radius:22px; padding:24px; background:#F4F3EF; border:1px solid rgba(17,17,17,0.06); display:flex; flex-direction:column; gap:16px; min-height:220px;">
-          <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8A6400; text-transform:uppercase; letter-spacing:0.06em;">{{ j.who }}</span>
-          <span style="font-family:'Instrument Serif',serif; font-size:26px; line-height:1.15;">“{{ j.job }}”</span>
-          <span style="margin-top:auto; display:flex; justify-content:space-between; align-items:center; padding-top:14px; border-top:1px solid #E2E0DA; font-size:14px; color:#6B6A65;"><span>Door</span><span style="color:#111111; font-weight:600;">{{ j.door }} →</span></span>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;">
+      <sc-for list="{{ jobsM }}" as="j" hint-placeholder-count="4">
+        <div style="border-radius:14px; padding:12px; background:{{ j.bg }}; display:flex; flex-direction:column; gap:8px;">
+          <span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:9px; color:#111111; text-transform:uppercase; letter-spacing:0.08em;">{{ j.who }}</span>
+          <span style="flex:1; font-family:'Montserrat',sans-serif; font-weight:700; font-size:13px; line-height:1.25; letter-spacing:-0.01em; color:#111111;">“{{ j.job }}”</span>
+          <span style="align-self:flex-start; background:#111111; color:#FFFFFF; border-radius:999px; padding:4px 10px; font-size:11px; font-weight:600;">{{ j.door }} →</span>
         </div>
       </sc-for>
     </div>
+    </sc-if>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+    <div style="display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(8px,1.2vw,14px);">
+      <sc-for list="{{ jobs }}" as="j" hint-placeholder-count="4">
+        <div style="border-radius:clamp(14px,1.8vw,22px); padding:clamp(14px,2vw,24px); background:{{ j.bg }}; display:flex; flex-direction:column; gap:clamp(10px,1.4vw,16px); min-height:clamp(180px,18vw,220px); min-width:0;">
+          <span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:clamp(10px,1vw,11px); color:#111111; text-transform:uppercase; letter-spacing:0.06em;">{{ j.who }}</span>
+          <span style="font-family:'Montserrat',sans-serif; font-weight:700; font-size:clamp(15px,1.7vw,20px); line-height:1.25; letter-spacing:-0.02em;">“{{ j.job }}”</span>
+          <span style="margin-top:auto; align-self:flex-start; background:#111111; color:#FFFFFF; border-radius:999px; padding:clamp(5px,0.6vw,7px) clamp(10px,1.2vw,14px); font-size:clamp(11px,1.1vw,14px); font-weight:600;">{{ j.door }} →</span>
+        </div>
+      </sc-for>
+    </div>
+    </sc-if>
   </div>
 </section>
 
 
-<section id="ux-ia" data-screen-label="04 IA" style="padding:clamp(80px,10vw,140px) clamp(20px,5vw,64px);">
-  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(32px,4vw,48px);">
+<section id="ux-ia" data-screen-label="04 IA" style="padding:clamp(44px,10vw,140px) clamp(16px,5vw,64px);">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(16px,4vw,48px);">
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,380px),1fr)); gap:20px 64px; align-items:end;">
-      <div style="display:flex; flex-direction:column; gap:14px;">
-        <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8A8983;">04 — Information architecture</span>
-        <h2 style="margin:0; font-weight:600; font-size:clamp(32px,4vw,56px); line-height:1; letter-spacing:-0.035em;">From a <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;">flyer</span> to a hub.</h2>
+      <div style="display:flex; flex-direction:column; gap:clamp(8px,1.4vw,14px);">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:clamp(11px,1vw,12px); color:#8A8983;">04 — Information architecture</span>
+        <h2 style="margin:0; font-family:'Montserrat',sans-serif; font-weight:800; font-size:clamp(27px,3.6vw,52px); line-height:1.02; letter-spacing:-0.04em;">From a <span style="font-family:'Montserrat',sans-serif; font-weight:900; font-style:normal; background:linear-gradient(transparent 58%, #F4B819 58%, #F4B819 92%, transparent 92%); padding:0 0.06em; -webkit-box-decoration-break:clone; box-decoration-break:clone;">flyer</span> to a hub.</h2>
       </div>
-      <p style="margin:0; font-size:17px; line-height:1.6; color:#4A4944; text-wrap:pretty;">The old site rebuilt itself every year and overwrote the last. The new tree keeps every summit, and gives programs, people and partners a permanent home.</p>
+      <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}"><p style="margin:0; font-size:17px; line-height:1.6; color:#4A4944; text-wrap:pretty;">The old site rebuilt itself every year and overwrote the last. The new tree keeps every summit, and gives programs, people and partners a permanent home.</p></sc-if>
     </div>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div style="background:#F4F3EF; border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:8px;">
+        <span style="display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:10px; color:#4A4944;"><span>BEFORE</span><span>5 tabs, 1 level</span></span>
+        <div style="display:flex; flex-wrap:wrap; gap:4px;"><span style="padding:5px 8px; border-radius:999px; background:#F7C9C2; font-size:11px; text-decoration:line-through; text-decoration-color:#C2412D;">About</span><span style="padding:5px 8px; border-radius:999px; background:#F7C9C2; font-size:11px; text-decoration:line-through; text-decoration-color:#C2412D;">Events</span><span style="padding:5px 8px; border-radius:999px; background:#F7C9C2; font-size:11px; text-decoration:line-through; text-decoration-color:#C2412D;">Blog</span><span style="padding:5px 8px; border-radius:999px; background:#F7C9C2; font-size:11px; text-decoration:line-through; text-decoration-color:#C2412D;">Get involved</span><span style="padding:5px 8px; border-radius:999px; background:#F7C9C2; font-size:11px; text-decoration:line-through; text-decoration-color:#C2412D;">Donate</span></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <span style="display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:10px; color:#4A4944;"><span>AFTER</span><span>6 doors, 3 levels</span></span>
+        <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px;">
+          <sc-for list="{{ iaM }}" as="n" hint-placeholder-count="6">
+            <div style="border-radius:12px; overflow:hidden; background:#FFFFFF; border:1px solid rgba(17,17,17,0.08); display:flex; flex-direction:column;">
+              <span style="padding:7px 8px; background:{{ n.bg }}; color:{{ n.fg }}; font-weight:600; font-size:12px;">{{ n.name }}</span>
+              <div style="padding:6px 8px 8px; display:flex; flex-direction:column; gap:2px;"><sc-for list="{{ n.kids2 }}" as="k" hint-placeholder-count="2"><span style="font-size:10.5px; line-height:1.3; color:#4A4944;">{{ k }}</span></sc-for></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
     <div style="border-radius:24px; background-color:#EFEDE7; background-image:radial-gradient(rgba(17,17,17,0.14) 1px, transparent 1.2px); background-size:18px 18px; padding:clamp(20px,3vw,40px); display:flex; flex-wrap:wrap; gap:clamp(32px,5vw,72px);">
       <div style="flex:1 1 280px; padding:4px 0; display:flex; flex-direction:column; gap:22px;">
         <span style="display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:12px; color:#4A4944;"><span>Before</span><span>5 tabs, 1 level</span></span>
@@ -175,15 +280,40 @@
         <span style="margin-top:auto; font-size:14px; line-height:1.5; color:#5A5954;">Every summit keeps its page. Every door is one tap from the menu.</span>
       </div>
     </div>
+    </sc-if>
   </div>
 </section>
 
-<section data-screen-label="04b Before after" style="padding:0 clamp(20px,5vw,64px) clamp(80px,10vw,140px);">
-  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(32px,4vw,48px);">
-    <div style="display:flex; flex-direction:column; gap:14px; max-width:760px;">
+<section data-screen-label="04b Before after" style="padding:0 clamp(16px,5vw,64px) clamp(44px,10vw,140px);">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(16px,4vw,48px);">
+    <div style="display:flex; flex-direction:column; gap:clamp(8px,1.4vw,14px); max-width:760px;">
       <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8A8983;">04b — Before / after</span>
-      <h2 style="margin:0; font-weight:600; font-size:clamp(32px,4vw,56px); line-height:1; letter-spacing:-0.035em;">Same pages, <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;">new jobs</span>.</h2>
+      <h2 style="margin:0; font-family:'Montserrat',sans-serif; font-weight:800; font-size:clamp(27px,3.6vw,52px); line-height:1.02; letter-spacing:-0.04em;">Same pages, <span style="font-family:'Montserrat',sans-serif; font-weight:900; font-style:normal; background:linear-gradient(transparent 58%, #F4B819 58%, #F4B819 92%, transparent 92%); padding:0 0.06em; -webkit-box-decoration-break:clone; box-decoration-break:clone;">new jobs</span>.</h2>
     </div>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.1em; color:#B8860B;">AUDIT → NEW DIRECTION</span>
+      <div style="display:flex; flex-direction:column; gap:0; border-bottom:1px solid rgba(17,17,17,0.12);">
+        <div style="padding:12px 0; display:flex; flex-direction:column; gap:8px; border-top:1px solid rgba(17,17,17,0.12);">
+          <div style="display:flex; align-items:center; gap:10px;"><span style="flex:none; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px; color:#B8860B;">01</span><span style="font-weight:700; font-size:15px;">Home</span></div>
+          <div style="display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px; align-items:center;"><span style="font-size:12px; line-height:1.3; color:#8A8983; text-decoration:line-through; text-decoration-color:#C2412D;">One endless blue scroll</span><span style="color:#B8860B; font-size:13px;">→</span><span style="font-size:12px; line-height:1.3; font-weight:600; color:#111111;">Clear order + one “now” bar</span></div>
+        </div>
+        <div style="padding:12px 0; display:flex; flex-direction:column; gap:8px; border-top:1px solid rgba(17,17,17,0.12);">
+          <div style="display:flex; align-items:center; gap:10px;"><span style="flex:none; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px; color:#B8860B;">02</span><span style="font-weight:700; font-size:15px;">Get involved</span></div>
+          <div style="display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px; align-items:center;"><span style="font-size:12px; line-height:1.3; color:#8A8983; text-decoration:line-through; text-decoration-color:#C2412D;">One long form for everything</span><span style="color:#B8860B; font-size:13px;">→</span><span style="font-size:12px; line-height:1.3; font-weight:600; color:#111111;">Six doors, sized by effort</span></div>
+        </div>
+        <div style="padding:12px 0; display:flex; flex-direction:column; gap:8px; border-top:1px solid rgba(17,17,17,0.12);">
+          <div style="display:flex; align-items:center; gap:10px;"><span style="flex:none; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px; color:#B8860B;">03</span><span style="font-weight:700; font-size:15px;">About</span></div>
+          <div style="display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px; align-items:center;"><span style="font-size:12px; line-height:1.3; color:#8A8983; text-decoration:line-through; text-decoration-color:#C2412D;">A wall of bios</span><span style="color:#B8860B; font-size:13px;">→</span><span style="font-size:12px; line-height:1.3; font-weight:600; color:#111111;">Numbers, mission, short cards</span></div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px; border:1.5px dashed rgba(17,17,17,0.25); border-radius:14px; padding:12px 14px;">
+        <span style="flex:none; font-size:20px; line-height:1;">⌨</span>
+        <span style="font-size:13px; line-height:1.35; color:#111111;"><strong>Side-by-side screens live on desktop.</strong> Open on a laptop for the full before + after.</span>
+      </div>
+    </div>
+    </sc-if>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
     <div style="display:flex; flex-direction:column; gap:clamp(40px,5vw,64px);">
       <div style="display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:clamp(10px,2vw,24px); align-items:center;">
         <figure style="margin:0; display:flex; flex-direction:column; gap:8px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8A8983;">Before</span><div style="border-radius:14px; overflow:hidden; background:#FFFFFF; border:1px solid rgba(17,17,17,0.1);"><div style="display:flex; align-items:center; gap:6px; padding:9px 12px; background:#F1F0EC; border-bottom:1px solid #E2E0DA;"><span style="width:8px; height:8px; border-radius:50%; background:#DCDAD3;"></span><span style="width:8px; height:8px; border-radius:50%; background:#DCDAD3;"></span><span style="width:8px; height:8px; border-radius:50%; background:#DCDAD3;"></span><span style="margin-left:8px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8A8983;"><a href="https://mngsummit.org/" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">mngsummit.org ↗</a></span></div><div class="ux-s" style="height:clamp(240px,28vw,380px); overflow-y:auto;"><img loading="lazy" decoding="async" src="assets/web26/old-home.jpg" alt="mngsummit.org" style="display:block; width:100%; height:auto;"></div></div></figure>
@@ -204,55 +334,102 @@
         <div style="grid-column:1 / -1; display:flex; flex-direction:column; gap:10px; padding-top:4px;"><span style="font-weight:600; font-size:18px;">About</span><div style="display:grid; grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr); gap:clamp(10px,2vw,24px);"><div style="display:flex; flex-direction:column; gap:6px;"><span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px; letter-spacing:0.1em; color:#B3261E;">AUDIT</span><span style="font-size:15px; line-height:1.55; color:#2A2925; text-wrap:pretty;">A wall of bios. Hard to scan, no sense of scale or mission.</span></div><span></span><div style="display:flex; flex-direction:column; gap:6px;"><span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px; letter-spacing:0.1em; color:#B8860B;">NEW DIRECTION</span><span style="font-size:15px; line-height:1.55; color:#2A2925; text-wrap:pretty;">Numbers, mission and short people cards. The empty seat says "You could be next".</span></div></div></div>
       </div>
     </div>
+    </sc-if>
   </div>
 </section>
 
 
-<section id="ux-mobile" data-screen-label="06 Mobile first" style="background:#FFFFFF; color:#111111; padding:clamp(80px,10vw,140px) clamp(20px,5vw,64px);">
-  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(40px,5vw,64px);">
+<section id="ux-mobile" data-screen-label="06 Mobile first" style="background-color:#FFFFFF; background-image:{{ mobDots }}; background-size:16px 16px; color:#111111; padding:clamp(44px,10vw,140px) clamp(16px,5vw,64px);">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(18px,5vw,64px);">
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,380px),1fr)); gap:20px 64px; align-items:end;">
-      <div style="display:flex; flex-direction:column; gap:14px;">
-        <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8A8983;">05 — Mobile-first navigation</span>
-        <h2 style="margin:0; font-weight:600; font-size:clamp(32px,4vw,56px); line-height:1; letter-spacing:-0.035em;">A website that <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;">behaves like an app</span>.</h2>
+      <div style="display:flex; flex-direction:column; gap:clamp(8px,1.4vw,14px);">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:clamp(11px,1vw,12px); color:#8A8983;">05 — Mobile-first navigation</span>
+        <h2 style="margin:0; font-family:'Montserrat',sans-serif; font-weight:800; font-size:clamp(27px,3.6vw,52px); line-height:1.02; letter-spacing:-0.04em;">A website that <span style="font-family:'Montserrat',sans-serif; font-weight:900; font-style:normal; background:linear-gradient(transparent 58%, #F4B819 58%, #F4B819 92%, transparent 92%); padding:0 0.06em; -webkit-box-decoration-break:clone; box-decoration-break:clone;">behaves like an app</span>.</h2>
       </div>
-      <p style="margin:0; font-size:17px; line-height:1.6; color:#5A5954; text-wrap:pretty;">Most visitors tap in from Instagram or LinkedIn. So every screen was designed for a phone first, then scaled up to desktop.</p>
+      <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}"><p style="margin:0; font-size:17px; line-height:1.6; color:#5A5954; text-wrap:pretty;">Most visitors tap in from Instagram or LinkedIn. So every screen was designed for a phone first, then scaled up to desktop.</p></sc-if>
     </div>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.1em; color:#B8860B;">WHAT MAKES IT FEEL LIKE AN APP</span>
+      <div style="display:flex; flex-direction:column; gap:0; border-bottom:1px solid rgba(17,17,17,0.12);">
+        <sc-for list="{{ mobSum }}" as="p" hint-placeholder-count="4">
+          <div style="display:flex; align-items:baseline; gap:12px; padding:12px 0; border-top:1px solid rgba(17,17,17,0.12);">
+            <span style="flex:none; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px; color:#B8860B;">0{{ p.n }}</span>
+            <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;"><span style="font-weight:700; font-size:15px; line-height:1.2; color:#111111;">{{ p.t }}</span><span style="font-size:12px; line-height:1.3; color:#4A4944;">{{ p.b }}</span></div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px; border:1.5px dashed rgba(17,17,17,0.25); border-radius:14px; padding:12px 14px;">
+        <span style="flex:none; font-size:20px; line-height:1;">⌨</span>
+        <span style="font-size:13px; line-height:1.35; color:#111111;"><strong>Interactive phone screens live on desktop.</strong> Open on a laptop to tap through every page.</span>
+      </div>
+    </div>
+    </sc-if>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
     <div data-screen-label="Mobile carousel" style="display:flex; flex-direction:column; align-items:center; gap:28px;">
       <div style="display:flex; gap:6px; padding:5px; border-radius:999px; background:#F4F3EF; border:1px solid rgba(17,17,17,0.08);">
         <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.go }}" style="border:0; cursor:pointer; font-family:'Instrument Sans',sans-serif; font-weight:600; font-size:14px; padding:9px 18px; border-radius:999px; background:{{ t.bg }}; color:{{ t.fg }};">{{ t.label }}</button></sc-for>
       </div>
-      <div style="display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:clamp(20px,4vw,56px); align-items:center; width:100%;">
-        <div style="display:flex; flex-direction:column; gap:28px;"><sc-for list="{{ pinsL }}" as="p" hint-placeholder-count="2"><div style="display:flex; flex-direction:column; gap:6px; align-items:{{ p.align }}; text-align:{{ p.ta }};"><span style="width:28px; height:28px; border-radius:50%; background:#F4B819; color:#111111; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:12px;">{{ p.n }}</span><span style="font-weight:600; font-size:18px;">{{ p.t }}</span><span style="font-size:14px; line-height:1.55; color:#5A5954; max-width:30ch;">{{ p.b }}</span></div></sc-for></div>
-        <div style="display:flex; align-items:center; gap:clamp(8px,1.5vw,18px);">
-          <button onClick="{{ prev }}" aria-label="Previous screen" style="width:44px; height:44px; border-radius:50%; border:1px solid rgba(17,17,17,0.15); background:#FFFFFF; cursor:pointer; font-size:18px;">←</button>
-          <div style="width:clamp(200px,22vw,290px); border-radius:44px; padding:10px; background:#111111; box-shadow:0 40px 90px rgba(17,17,17,0.18);">
+      <div style="display:flex; justify-content:center; gap:clamp(14px,3vw,56px); align-items:center; width:100%;">
+        <div style="flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:clamp(16px,2.4vw,28px);"><sc-for list="{{ pinsL }}" as="p" hint-placeholder-count="2"><div style="display:flex; flex-direction:column; gap:6px; align-items:{{ p.align }}; text-align:{{ p.ta }};"><span style="width:28px; height:28px; border-radius:50%; background:#F4B819; color:#111111; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:12px;">{{ p.n }}</span><span style="font-weight:600; font-size:clamp(15px,1.6vw,18px);">{{ p.t }}</span><span style="font-size:clamp(12px,1.3vw,14px); line-height:1.5; color:#5A5954; max-width:30ch;">{{ p.b }}</span></div></sc-for></div>
+        <div style="flex:0 0 auto; display:flex; align-items:center; gap:clamp(8px,1.5vw,18px);">
+          <button onClick="{{ prev }}" aria-label="Previous screen" style="display:{{ arrowD }}; width:44px; height:44px; border-radius:50%; border:1px solid rgba(17,17,17,0.15); background:#FFFFFF; cursor:pointer; font-size:18px;">←</button>
+          <div style="width:clamp(190px,22vw,290px); border-radius:clamp(34px,3.4vw,44px); padding:clamp(8px,0.8vw,10px); background:#111111; box-shadow:0 40px 90px rgba(17,17,17,0.18);">
             <div class="ux-s" style="aspect-ratio:9/19.5; border-radius:35px; overflow-y:auto; background:#000;"><a href="{{ cur.live }}" target="_blank" rel="noopener" title="Open live page ↗" style="display:block;"><img loading="lazy" decoding="async" src="{{ cur.src }}" alt="{{ cur.label }} on mobile" style="display:block; width:100%; height:auto;"></a></div>
           </div>
-          <button onClick="{{ next }}" aria-label="Next screen" style="width:44px; height:44px; border-radius:50%; border:1px solid rgba(17,17,17,0.15); background:#FFFFFF; cursor:pointer; font-size:18px;">→</button>
+          <button onClick="{{ next }}" aria-label="Next screen" style="display:{{ arrowD }}; width:44px; height:44px; border-radius:50%; border:1px solid rgba(17,17,17,0.15); background:#FFFFFF; cursor:pointer; font-size:18px;">→</button>
         </div>
-        <div style="display:flex; flex-direction:column; gap:28px;"><sc-for list="{{ pinsR }}" as="p" hint-placeholder-count="2"><div style="display:flex; flex-direction:column; gap:6px; align-items:{{ p.align }}; text-align:{{ p.ta }};"><span style="width:28px; height:28px; border-radius:50%; background:#F4B819; color:#111111; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:12px;">{{ p.n }}</span><span style="font-weight:600; font-size:18px;">{{ p.t }}</span><span style="font-size:14px; line-height:1.55; color:#5A5954; max-width:30ch;">{{ p.b }}</span></div></sc-for></div>
+        <div style="flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:clamp(16px,2.4vw,28px);"><sc-for list="{{ pinsR }}" as="p" hint-placeholder-count="2"><div style="display:flex; flex-direction:column; gap:6px; align-items:{{ p.align }}; text-align:{{ p.ta }};"><span style="width:28px; height:28px; border-radius:50%; background:#F4B819; color:#111111; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:12px;">{{ p.n }}</span><span style="font-weight:600; font-size:clamp(15px,1.6vw,18px);">{{ p.t }}</span><span style="font-size:clamp(12px,1.3vw,14px); line-height:1.5; color:#5A5954; max-width:30ch;">{{ p.b }}</span></div></sc-for></div>
       </div>
       <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8A8983;">{{ counter }} · tap the tabs or arrows, scroll inside the phone</span>
     </div>
+    </sc-if>
 </div>
   </div>
 </section>
 
-<section id="ux-system" data-screen-label="07 Design system" style="padding:clamp(80px,10vw,140px) clamp(20px,5vw,64px);">
-  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(32px,4vw,48px);">
+<section id="ux-system" data-screen-label="07 Design system" style="padding:clamp(44px,10vw,140px) clamp(16px,5vw,64px);">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(16px,4vw,48px);">
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,380px),1fr)); gap:20px 64px; align-items:end;">
-      <div style="display:flex; flex-direction:column; gap:14px;">
-        <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8A8983;">06 — Design system</span>
-        <h2 style="margin:0; font-weight:600; font-size:clamp(32px,4vw,56px); line-height:1; letter-spacing:-0.035em;">Tokens with <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;">a job</span>.</h2>
+      <div style="display:flex; flex-direction:column; gap:clamp(8px,1.4vw,14px);">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:clamp(11px,1vw,12px); color:#8A8983;">06 — Design system</span>
+        <h2 style="margin:0; font-family:'Montserrat',sans-serif; font-weight:800; font-size:clamp(27px,3.6vw,52px); line-height:1.02; letter-spacing:-0.04em;">Tokens with <span style="font-family:'Montserrat',sans-serif; font-weight:900; font-style:normal; background:linear-gradient(transparent 58%, #F4B819 58%, #F4B819 92%, transparent 92%); padding:0 0.06em; -webkit-box-decoration-break:clone; box-decoration-break:clone;">a job</span>.</h2>
       </div>
-      <p style="margin:0; font-size:17px; line-height:1.6; color:#4A4944; text-wrap:pretty;">Not a new brand. Built on the <a href="MNG Identity 2019.dc.html" style="color:#111111; font-weight:600; text-decoration:underline; text-underline-offset:3px;">2019 identity</a>: same colors, same mark, same arrow, tuned for screens. Every color now maps to an action.</p>
+      <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}"><p style="margin:0; font-size:17px; line-height:1.6; color:#4A4944; text-wrap:pretty;">Not a new brand. Built on the <a href="MNG Identity 2019.dc.html" style="color:#111111; font-weight:600; text-decoration:underline; text-underline-offset:3px;">2019 identity</a>: same colors, same mark, same arrow, tuned for screens. Every color now maps to an action.</p></sc-if>
     </div>
-    
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,200px),1fr)); gap:14px;">
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <div style="display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px;">
+        <sc-for list="{{ tokens }}" as="t" hint-placeholder-count="5">
+          <div style="display:flex; flex-direction:column; gap:5px; min-width:0;">
+            <div style="height:48px; border-radius:10px; background:{{ t.hex }}; border:1px solid rgba(17,17,17,0.08);"></div>
+            <span style="font-weight:600; font-size:11px; line-height:1.1;">{{ t.role }}</span>
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:8px; color:#8A8983;">{{ t.hex }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:10px 0; border-top:1px solid #EDEBE5; border-bottom:1px solid #EDEBE5;">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:#8A8983;">TYPE</span>
+        <span style="font-family:'Montserrat',sans-serif; font-weight:900; font-size:26px; letter-spacing:-0.03em; line-height:1;">Aa</span>
+        <span style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:15px;">Montserrat</span>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:#8A8983;">900 / 800 / 500</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:#8A8983;">COMPONENTS</span>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;"><span style="background:#1C3A8C; color:#FFFFFF; font-family:'Montserrat',sans-serif; font-weight:800; font-size:9px; letter-spacing:0.1em; padding:9px 12px; border-radius:999px;">VOLUNTEER →</span><span style="border:2px solid #111111; font-family:'Montserrat',sans-serif; font-weight:800; font-size:9px; letter-spacing:0.1em; padding:7px 10px; border-radius:999px;">EMAIL THE BOARD</span><span style="background:#F4B819; font-family:'Montserrat',sans-serif; font-weight:800; font-size:9px; padding:5px 8px; border-radius:999px;">2024</span></div>
+        <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;">
+          <div style="border-radius:12px; background:#D2303F; color:#FFFFFF; padding:10px; display:flex; flex-direction:column; justify-content:space-between; min-height:64px; font-family:'Montserrat',sans-serif;"><span style="font-weight:800; font-size:8px; letter-spacing:0.12em;">SPEAK</span><span style="display:flex; justify-content:space-between; font-weight:900; font-size:13px;">Apply<span>→</span></span></div>
+          <div style="border-radius:12px; border:2px dashed #1C3A8C; background:#F4EBD8; color:#1C3A8C; padding:10px; display:flex; flex-direction:column; justify-content:space-between; min-height:64px; font-family:'Montserrat',sans-serif;"><span style="font-weight:800; font-size:8px; letter-spacing:0.12em;">EMPTY STATE</span><span style="font-weight:900; font-size:13px;">You could be next</span></div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+    <div style="display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(8px,1.2vw,14px);">
       <sc-for list="{{ tokens }}" as="t" hint-placeholder-count="5">
-        <div style="display:flex; flex-direction:column; gap:12px;">
-          <div style="height:110px; border-radius:14px; background:{{ t.hex }}; border:1px solid rgba(17,17,17,0.06);"></div>
-          <div style="display:flex; flex-direction:column; gap:2px;"><span style="font-weight:600; font-size:16px;">{{ t.role }}</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8A8983;">{{ t.hex }} · {{ t.use }}</span></div>
+        <div style="display:flex; flex-direction:column; gap:clamp(6px,1vw,12px); min-width:0;">
+          <div style="height:clamp(72px,8vw,110px); border-radius:clamp(10px,1.2vw,14px); background:{{ t.hex }}; border:1px solid rgba(17,17,17,0.06);"></div>
+          <div style="display:flex; flex-direction:column; gap:2px;"><span style="font-weight:600; font-size:clamp(13px,1.3vw,16px);">{{ t.role }}</span><span style="font-family:'IBM Plex Mono',monospace; font-size:clamp(9px,1vw,12px); line-height:1.35; color:#8A8983;">{{ t.hex }} · {{ t.use }}</span></div>
         </div>
       </sc-for>
     </div>
@@ -272,38 +449,39 @@
         </div>
       </div>
     </div>
+    </sc-if>
   </div>
 </section>
 
-<section id="ux-screens" data-screen-label="08 Key screens" style="padding:0 0 clamp(80px,10vw,140px) clamp(20px,5vw,64px);">
-  <div style="max-width:1320px; display:flex; flex-direction:column; gap:14px; padding-right:clamp(20px,5vw,64px); margin-bottom:clamp(28px,3vw,40px);">
-    <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8A8983;">07 — Key screens</span>
-    <h2 style="margin:0; font-weight:600; font-size:clamp(32px,4vw,56px); line-height:1; letter-spacing:-0.035em;">Six doors, <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;">one voice</span>.</h2>
-    <span style="font-size:15px; color:#6B6A65;">Swipe across. Scroll inside each window.</span>
+<section id="ux-screens" data-screen-label="08 Key screens" style="padding:0 0 clamp(44px,10vw,140px) clamp(16px,5vw,64px);">
+  <div style="max-width:1320px; display:flex; flex-direction:column; gap:clamp(8px,1.4vw,14px); padding-right:clamp(16px,5vw,64px); margin-bottom:clamp(16px,3vw,40px);">
+    <span style="font-family:'IBM Plex Mono',monospace; font-size:clamp(11px,1vw,12px); color:#8A8983;">07 — Key screens</span>
+    <h2 style="margin:0; font-family:'Montserrat',sans-serif; font-weight:800; font-size:clamp(27px,3.6vw,52px); line-height:1.02; letter-spacing:-0.04em;">Six doors, <span style="font-family:'Montserrat',sans-serif; font-weight:900; font-style:normal; background:linear-gradient(transparent 58%, #F4B819 58%, #F4B819 92%, transparent 92%); padding:0 0.06em; -webkit-box-decoration-break:clone; box-decoration-break:clone;">one voice</span>.</h2>
+    <span style="font-size:clamp(13px,1.2vw,15px); color:#6B6A65;">Swipe across. Scroll inside each window.</span>
   </div>
-  <div class="ux-s" style="display:flex; gap:16px; overflow-x:auto; padding:6px clamp(20px,5vw,64px) 22px 0; scroll-snap-type:x mandatory;">
+  <div class="ux-s" style="display:flex; gap:clamp(10px,1.6vw,16px); overflow-x:auto; padding:6px clamp(16px,5vw,64px) 12px 0; scroll-snap-type:x mandatory;">
     <sc-for list="{{ screens }}" as="s" hint-placeholder-count="6">
-      <figure style="margin:0; flex:0 0 clamp(280px,34vw,460px); scroll-snap-align:start; display:flex; flex-direction:column; gap:12px;">
-        <div style="border-radius:18px; overflow:hidden; background:#FFFFFF; border:1px solid rgba(17,17,17,0.08);">
+      <figure style="margin:0; flex:0 0 clamp(240px,34vw,460px); scroll-snap-align:start; display:flex; flex-direction:column; gap:clamp(8px,1.2vw,12px);">
+        <div style="border-radius:clamp(12px,1.8vw,18px); overflow:hidden; background:#FFFFFF; border:1px solid rgba(17,17,17,0.08);">
           <div style="display:flex; align-items:center; gap:6px; padding:10px 12px; background:#F1F0EC; border-bottom:1px solid #E2E0DA;"><span style="width:8px; height:8px; border-radius:50%; background:#DCDAD3;"></span><span style="width:8px; height:8px; border-radius:50%; background:#DCDAD3;"></span><span style="width:8px; height:8px; border-radius:50%; background:#DCDAD3;"></span><span style="margin-left:8px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8A8983;">{{ s.url }}</span></div>
-          <div class="ux-s" style="height:clamp(340px,38vw,500px); overflow-y:auto;"><a href="{{ s.live }}" target="_blank" rel="noopener" title="Open live page ↗" style="display:block;"><img loading="lazy" decoding="async" src="{{ s.src }}" alt="{{ s.title }}" style="display:block; width:100%; height:auto;"></a></div>
+          <div class="ux-s" style="height:clamp(220px,38vw,500px); overflow-y:auto;"><a href="{{ s.live }}" target="_blank" rel="noopener" title="Open live page ↗" style="display:block;"><img loading="lazy" decoding="async" src="{{ s.src }}" alt="{{ s.title }}" style="display:block; width:100%; height:auto;"></a></div>
         </div>
-        <figcaption style="display:flex; flex-direction:column; gap:4px; padding:0 4px;"><span style="font-weight:600; font-size:17px;">{{ s.title }}</span><span style="font-size:14px; line-height:1.5; color:#5A5954; text-wrap:pretty;">{{ s.note }}</span></figcaption>
+        <figcaption style="display:flex; flex-direction:column; gap:4px; padding:0 4px;"><span style="font-weight:600; font-size:clamp(15px,1.4vw,17px);">{{ s.title }}</span><span style="font-size:clamp(12px,1.2vw,14px); line-height:1.45; color:#5A5954; text-wrap:pretty;">{{ s.note }}</span></figcaption>
       </figure>
     </sc-for>
   </div>
 </section>
 
-<section data-screen-label="09 Outcome" style="padding:0 clamp(20px,5vw,64px) clamp(80px,10vw,140px);">
+<section data-screen-label="09 Outcome" style="padding:0 clamp(16px,5vw,64px) clamp(44px,10vw,140px);">
   <div style="max-width:1320px; margin:0 auto; display:block;">
-    <div style="color:#111111; padding-top:clamp(28px,4vw,40px); border-top:2px solid #111111; display:flex; flex-direction:column; gap:28px;">
-      <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8A8983;">08 — Outcome</span>
+    <div style="color:#111111; padding-top:clamp(20px,4vw,40px); border-top:2px solid #111111; display:flex; flex-direction:column; gap:clamp(16px,2.4vw,28px);">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:clamp(11px,1vw,12px); color:#8A8983;">08 — Outcome</span>
       <div style="display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px;">
-        <sc-for list="{{ results }}" as="r" hint-placeholder-count="3"><div style="display:flex; flex-direction:column; gap:6px;"><span style="font-weight:600; font-size:clamp(40px,4.4vw,64px); line-height:0.9; letter-spacing:-0.04em; color:#111111;">{{ r.n }}</span><span style="font-size:13px; line-height:1.4; color:#5A5954;">{{ r.l }}</span></div></sc-for>
+        <sc-for list="{{ results }}" as="r" hint-placeholder-count="3"><div style="display:flex; flex-direction:column; gap:6px;"><span style="font-family:'Montserrat',sans-serif; font-weight:900; font-size:clamp(32px,4.4vw,64px); line-height:0.9; letter-spacing:-0.04em; color:#111111;">{{ r.n }}</span><span style="font-size:clamp(11px,1.1vw,13px); line-height:1.35; color:#5A5954;">{{ r.l }}</span></div></sc-for>
       </div>
-      <div style="display:flex; flex-direction:column; gap:12px; padding-top:22px; border-top:1px solid #DCDAD3;">
-        <span style="font-family:'Instrument Serif',serif; font-style:italic; font-size:clamp(26px,2.4vw,34px); line-height:1.15;">What I learned</span>
-        <sc-for list="{{ learnings }}" as="l" hint-placeholder-count="3"><span style="display:grid; grid-template-columns:18px minmax(0,1fr); gap:10px; font-size:15px; line-height:1.55; color:#5A5954;"><span style="color:#111111;">→</span><span>{{ l }}</span></span></sc-for>
+      <div style="display:flex; flex-direction:column; gap:clamp(8px,1.2vw,12px); padding-top:clamp(14px,2vw,22px); border-top:1px solid #DCDAD3;">
+        <span style="align-self:flex-start; font-family:'Montserrat',sans-serif; font-weight:900; font-size:clamp(16px,1.6vw,20px); font-style:normal; background:linear-gradient(transparent 58%, #F4B819 58%, #F4B819 92%, transparent 92%); padding:0 0.06em; -webkit-box-decoration-break:clone; box-decoration-break:clone;">What I learned</span>
+        <sc-for list="{{ learnings }}" as="l" hint-placeholder-count="3"><span style="display:grid; grid-template-columns:18px minmax(0,1fr); gap:10px; font-size:clamp(13px,1.3vw,15px); line-height:1.5; color:#5A5954;"><span style="color:#111111;">→</span><span>{{ l }}</span></span></sc-for>
       </div>
       <a href="https://mngsummit.org/" style="margin-top:auto; align-self:flex-start; background:#F4B819; color:#111111; font-weight:600; font-size:15px; padding:14px 22px; border-radius:999px;">Visit mngsummit.org ↗</a>
     </div>
@@ -311,7 +489,7 @@
   </div>
 </section>
 
-<section data-screen-label="99 Work with me" style="background:#111111; color:#F4F3EF; padding:clamp(64px,9vw,120px) clamp(20px,6vw,96px);">
+<section data-screen-label="99 Work with me" style="background:#111111; color:#F4F3EF; padding:clamp(48px,9vw,120px) clamp(16px,6vw,96px);">
   <div style="max-width:1280px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,360px),1fr)); gap:clamp(32px,5vw,72px); align-items:end;">
     <div style="display:flex; flex-direction:column; gap:18px;">
       <span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-weight:700; font-size:12px; letter-spacing:0.16em; opacity:0.7;">WORK WITH ME</span>
@@ -332,7 +510,9 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { m: 0 };
+  state = { m: 0, vw: window.innerWidth, navOpen: false };
+  componentDidMount() { this._rs = () => this.setState({ vw: window.innerWidth }); window.addEventListener('resize', this._rs); }
+  componentWillUnmount() { window.removeEventListener('resize', this._rs); }
   renderVals() {
     const P = [
       { label: 'Home', src: 'assets/web26/m-home.jpg', live: 'https://mngsummit.org/', pins: [
@@ -354,28 +534,61 @@ class Component extends DCLogic {
     const i = this.state.m, cur = P[i];
     const go = k => () => this.setState({ m: (k + P.length) % P.length });
     const side = (arr, left) => arr.map(p => ({ ...p, align: left ? 'flex-end' : 'flex-start', ta: left ? 'right' : 'left' }));
+    const mob = this.state.vw < 640;
+    const PIPE = [
+      { step: 'Step 1', arrow: '→', title: 'Audit the old site', tags: ['Wayback', 'old pages', 'old copy'] },
+      { step: 'Step 2', arrow: '→', title: 'Audit what I had', tags: ['Drive', 'Luma', 'Instagram', 'LinkedIn', 'beehiiv', 'Canva'] },
+      { step: 'Step 3', arrow: '→', title: 'Aggregate + model', tags: ['Summit', 'Person', 'Program', 'Partner'] },
+      { step: 'Step 4', arrow: '✓', title: 'I decide the architecture', tags: ['structure', 'story', 'tone'] }
+    ];
     return {
+      isMobile: mob, isDesktop: !mob, auditCols: mob ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))', auditOrder: mob ? 0 : 2, arrowD: this.state.vw < 1100 ? 'none' : 'block',
+      mobDots: 'none',
+      mobSum: P[0].pins.map(p => ({ n: p.n, t: p.t, b: p.b })),
+      iaM: [
+        { name: 'Summit 2026', kids: ['Overview', 'Schedule', 'Speakers'], bg: '#F4B819', fg: '#111111' },
+        { name: 'Programs', kids: ['NHUB', 'Mongolians Are…', 'NYC Chapter'], bg: '#D2303F', fg: '#FFFFFF' },
+        { name: 'Archive', kids: ['2014 → 2026', 'Past speakers', 'Directory'], bg: '#F4EBD8', fg: '#111111' },
+        { name: 'About', kids: ['Board', 'Advisors', 'The crew'], bg: '#EDEBE5', fg: '#111111' },
+        { name: 'Partner', kids: ['Tiers', 'Impact', 'Contact'], bg: '#1C3A8C', fg: '#FFFFFF' },
+        { name: 'Get involved', kids: ['Speak', 'Mentor', 'Volunteer'], bg: '#111111', fg: '#FFFFFF' }
+      ].map(n => Object.assign({}, n, { kids2: n.kids.slice(0, 3) })),
+      jobsM: [
+        { who: 'Attendee', job: 'When is the next one, and how do I get in?', door: 'Summit 2026' },
+        { who: 'Alum', job: 'Show me the year I was there.', door: 'Archive' },
+        { who: 'Volunteer', job: 'Where do I fit, and how much time is it?', door: 'Get involved' },
+        { who: 'Sponsor', job: 'What does my money buy, and who do I talk to?', door: 'Partner' }
+      ].map((j, k) => Object.assign({}, j, { bg: ['#FBE7A6', '#BFDDF6', '#F7C9C2', '#B8E6CC'][k % 4] })),
+      pipelineM: PIPE.map((p, k) => Object.assign({}, p, { tags2: p.tags.slice(0, 3), rot: ['-1.2deg', '0.8deg', '-0.6deg', '1deg'][k % 4] })),
+      overviewM: [
+        { i: '01', n: 'CHALLENGE', t: 'A flyer for one weekend.', s: 'The org grew. The site didn’t.', bg: '#F7C9C2' },
+        { i: '02', n: 'APPROACH', t: 'Jobs first, pages second.', s: '4 visitor jobs → 6 doors. Phone width first.', bg: '#F4B819' },
+        { i: '03', n: 'OUTCOME', t: 'A home that remembers.', s: 'Every summit since 2014 has a page.', bg: '#6FD1A0' }
+      ],
+      navOpen: mob && this.state.navOpen, navIcon: this.state.navOpen ? '✕' : '☰',
+      navToggle: () => this.setState(s => ({ navOpen: !s.navOpen })), navClose: () => this.setState({ navOpen: false }),
+      navLinks: [['Overview','#ux-overview'],['AI workflow','#ux-ai'],['IA','#ux-ia'],['Mobile','#ux-mobile'],['System','#ux-system'],['Screens','#ux-screens']].map(([t, href], i) => ({ t, href, n: String(i + 1).padStart(2, '0') })),
       cur, counter: (i + 1) + ' / ' + P.length, prev: go(i - 1), next: go(i + 1),
       tabs: P.map((p, k) => ({ label: p.label, go: go(k), bg: k === i ? '#111111' : 'transparent', fg: k === i ? '#FFFFFF' : '#111111' })),
       pinsL: side(cur.pins.slice(0, 2), true), pinsR: side(cur.pins.slice(2), false),
       meta: [{ k: 'Role', v: 'Product designer + build lead' }, { k: 'Platform', v: 'Mobile-first web' }, { k: 'Tools', v: 'Claude + connectors' }, { k: 'Scope', v: 'Research · IA · UX · UI · content' }],
       overview: [
-        { n: 'Challenge', t: 'A flyer for one weekend.', b: 'The org grew into year-round programs, a chapter and a platform. The site still described a single event.' },
-        { n: 'Approach', t: 'Jobs first, pages second.', b: 'Mapped four visitor jobs to six doors, gathered twelve years of history with AI, designed at phone width first, and stayed inside the 2019 brand guideline.' },
-        { n: 'Outcome', t: 'A home that remembers.', b: 'Every summit since 2014 has a page. Programs, people and partners each get a permanent door.' }
+        { i: '01', fg: '#C2462B', n: 'Challenge', t: 'A flyer for one weekend.', b: 'The org grew into year-round programs, a chapter and a platform. The site still described a single event.' },
+        { i: '02', fg: '#B8860B', n: 'Approach', t: 'Jobs first, pages second.', b: 'Mapped four visitor jobs to six doors, gathered twelve years of history with AI, designed at phone width first, and stayed inside the 2019 brand guideline.' },
+        { i: '03', fg: '#2E7D4F', n: 'Outcome', t: 'A home that remembers.', b: 'Every summit since 2014 has a page. Programs, people and partners each get a permanent door.' }
       ],
       audit: [
-        { n: '1', t: 'Everything is blue', b: 'Hero, events, board, Instagram, footer: one color top to bottom. Nothing tells you where to look.' },
-        { n: '2', t: 'One endless scroll', b: 'Mission, event, board, a 20-tile Instagram wall, intern ad, donate and signup, all on one page.' },
-        { n: '3', t: 'No memory', b: 'Past summits had no home. The page only knew the next event.' },
-        { n: '4', t: 'Asks without a path', b: 'Register, Apply now, Donate, Sign up. Four asks, no order, no story behind them.' }
+        { bg: '#FCE7A6', fg: '#B8860B', s: 'One color, nowhere to look.', n: '1', t: 'Everything is blue', b: 'Hero, events, board, Instagram, footer: one color top to bottom. Nothing tells you where to look.' },
+        { bg: '#F8D3C6', fg: '#C2462B', s: 'Everything on one page.', n: '2', t: 'One endless scroll', b: 'Mission, event, board, a 20-tile Instagram wall, intern ad, donate and signup, all on one page.' },
+        { bg: '#CFE2F5', fg: '#1F5FA8', s: 'Past summits had no home.', n: '3', t: 'No memory', b: 'Past summits had no home. The page only knew the next event.' },
+        { bg: '#D5EBD6', fg: '#2E7D4F', s: 'Four asks, no order.', n: '4', t: 'Asks without a path', b: 'Register, Apply now, Donate, Sign up. Four asks, no order, no story behind them.' }
       ],
       jobs: [
         { who: 'Attendee', job: 'When is the next one, and how do I get in?', door: 'Summit 2026' },
         { who: 'Alum', job: 'Show me the year I was there.', door: 'Archive' },
         { who: 'Volunteer', job: 'Where do I fit, and how much time is it?', door: 'Get involved' },
         { who: 'Sponsor', job: 'What does my money buy, and who do I talk to?', door: 'Partner' }
-      ],
+      ].map((j, k) => Object.assign({}, j, { bg: ['#FBE7A6', '#BFDDF6', '#F7C9C2', '#B8E6CC'][k % 4] })),
       ia: [
         { name: 'Summit 2026', kids: ['Overview', 'Schedule', 'Speakers'], bg: '#F4B819', fg: '#111111' },
         { name: 'Programs', kids: ['NHUB', 'Mongolians Are…', 'NYC Chapter'], bg: '#D2303F', fg: '#FFFFFF' },
@@ -384,12 +597,12 @@ class Component extends DCLogic {
         { name: 'Partner', kids: ['Tiers', 'Impact', 'Contact'], bg: '#1C3A8C', fg: '#FFFFFF' },
         { name: 'Get involved', kids: ['Speak', 'Mentor', 'Volunteer'], bg: '#111111', fg: '#FFFFFF' }
       ],
-      pipeline: [
-        { step: 'Step 1', arrow: '→', title: 'Audit the old site', tags: ['Wayback', 'old pages', 'old copy'] },
-        { step: 'Step 2', arrow: '→', title: 'Audit what I had', tags: ['Drive', 'Luma', 'Instagram', 'LinkedIn', 'beehiiv', 'Canva'] },
-        { step: 'Step 3', arrow: '→', title: 'Aggregate + model', tags: ['Summit', 'Person', 'Program', 'Partner'] },
-        { step: 'Step 4', arrow: '✓', title: 'I decide the architecture', tags: ['structure', 'story', 'tone'] }
-      ],
+      pipeline: PIPE.map((p, k) => Object.assign({}, p, [
+        { bg: '#F4B819', ink: '#111111', tag: '#FBE7A6', fg: '#8A6400' },
+        { bg: '#1C3A8C', ink: '#FFFFFF', tag: '#CFE2F5', fg: '#1C3A8C' },
+        { bg: '#D2303F', ink: '#FFFFFF', tag: '#F8D3C6', fg: '#B0262F' },
+        { bg: '#111111', ink: '#FFFFFF', tag: '#D5EBD6', fg: '#2E7D4F' }
+      ][k])),
       tokens: [
         { role: 'Act', hex: '#F4B819', use: 'highlights, now-bar' },
         { role: 'Build', hex: '#1C3A8C', use: 'primary CTA' },

@@ -295,6 +295,28 @@ footer{padding:36px clamp(18px,5vw,72px) 90px;display:flex;flex-wrap:wrap;justif
 .finale.on .finale-tag,.finale.on .finale-cta{filter:blur(0);opacity:1}
 
 @media (min-width:901px){.pt.pt-p11 .pt-img{width:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 22%,#000 52%);mask-image:linear-gradient(90deg,transparent 0,transparent 22%,#000 52%)}}
+@media (max-width:700px){
+.hero,.finale-stage{align-items:flex-start;text-align:left;padding-left:clamp(20px,6vw,90px);padding-right:clamp(20px,6vw,90px)}
+.intro-in,.outro-in{align-items:flex-start;text-align:left;padding:0 clamp(20px,6vw,90px)}
+.intro p,.outro p{max-width:none}
+.pt .beat,.pt .beat > div{text-align:left!important;align-items:flex-start!important;justify-content:flex-start!important}
+.kids-text,.camp-step{text-align:left!important;justify-content:flex-start!important;align-items:flex-start!important}
+}
+@media (max-width:700px), (max-width:1100px) and (orientation:portrait){
+.pt .pt-img,.pt.pt-first .pt-img,.pt-abd .pt-img{left:0!important;right:0!important;top:clamp(56px,9vh,84px)!important;width:100%!important;height:calc(100vw * 1080 / 1918)!important;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 75%,transparent 100%)!important}
+.pt .pt-img img{object-fit:cover!important;object-position:center center!important}
+.pt .pt-fade{display:none}
+}
+@media (min-width:701px) and (max-width:1100px) and (orientation:portrait){
+.pt .say,.pt .who{max-width:40vw!important;width:40vw!important;margin-left:0!important;margin-right:auto!important;text-align:left!important;font-size:18px!important;line-height:1.55!important}
+}
+@media (max-width:700px), (max-width:1100px) and (orientation:portrait){
+.camp-svg,.kids-svg,.cv-svg{inset:auto!important;left:0!important;top:clamp(56px,9vh,84px)!important;width:100%!important;height:calc(100vw * 900 / 1600)!important}
+.camp-shade,.kids-shade{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.85) 60%)!important}
+.camp-cap,.camp-cap b,.camp-cap span{width:auto!important;height:auto!important;max-width:none!important}
+.camp-cap{font-size:22px!important}
+.camp-step{align-items:flex-end!important;padding-bottom:12vh!important}
+}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
 </head>
@@ -305,6 +327,7 @@ footer{padding:36px clamp(18px,5vw,72px) 90px;display:flex;flex-wrap:wrap;justif
   <div class="links"><a href="#top">Home</a><a href="#about">About</a><a href="https://crisisrelief.un.org/yemen" target="_blank" rel="noopener">Donate</a></div>
 </nav>
 <a class="pf" href="Inside Yemen Case Study.dc.html">← Portfolio case study</a>
+<script>try{if(window.frameElement&&window.frameElement.closest('#iy-live'))document.querySelector('a.pf').remove();}catch(e){}</script>
 
 <!-- 00 · HERO -->
 <div class="open-wrap">

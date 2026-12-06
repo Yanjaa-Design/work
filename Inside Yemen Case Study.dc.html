@@ -25,9 +25,14 @@ a { color:#E0524D; } a:hover { color:#FFFFFF; }
   </div>
 </nav>
 
-<section data-screen-label="00 Hero" style="position:relative; min-height:92vh; display:flex; align-items:flex-end; overflow:hidden;">
+<section data-screen-label="00 Hero" style="position:relative; min-height:{{ heroMinH }}; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden;">
+  <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+  <img src="assets/yemen/jamila-hero.jpg" alt="" style="display:block; width:100%; height:auto; aspect-ratio:1918 / 1080; -webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%); mask-image:linear-gradient(180deg,#000 70%,transparent 100%); margin-bottom:8px;">
+  </sc-if>
+  <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
   <img src="assets/yemen/jamila-hero.jpg" alt="" style="position:absolute; top:0; right:0; width:min(100%,62vw); height:100%; object-fit:cover; object-position:center 35%; -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 35%); mask-image:linear-gradient(90deg,transparent 0,#000 35%);">
   <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(11,11,11,0) 70%, #0B0B0B 100%);"></div>
+  </sc-if>
   <div style="position:relative; max-width:1320px; width:100%; margin:0 auto; padding:0 clamp(20px,5vw,64px) clamp(48px,8vh,96px); display:flex; flex-direction:column; gap:22px;">
     <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#E0524D;">UN OCHA · 2021 · Campaign microsite</span>
     <h1 style="margin:0; font-family:'Anton',Impact,sans-serif; font-weight:400; font-size:clamp(64px,8.5vw,150px); line-height:0.86; text-transform:uppercase;">Inside Yemen</h1>
@@ -40,7 +45,7 @@ a { color:#E0524D; } a:hover { color:#FFFFFF; }
 </section>
 
 <section data-screen-label="01 Role" style="border-top:1px solid rgba(255,255,255,0.08); border-bottom:1px solid rgba(255,255,255,0.08);">
-  <div style="max-width:1320px; margin:0 auto; padding:clamp(24px,3vw,36px) clamp(20px,5vw,64px); display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:24px;">
+  <div style="max-width:1320px; margin:0 auto; padding:clamp(20px,3vw,36px) clamp(16px,5vw,64px); display:grid; grid-template-columns:repeat(auto-fit, minmax(min(140px,calc(50% - 8px)),1fr)); gap:clamp(16px,2.4vw,24px) clamp(16px,2.4vw,24px);">
     <div style="display:flex; flex-direction:column; gap:6px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#9A978F;">MY ROLE</span><span style="font-size:17px; font-weight:600;">Initiator + lead, concept to launch</span></div>
     <div style="display:flex; flex-direction:column; gap:6px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#9A978F;">CHAMPIONED BY</span><span style="font-size:17px; font-weight:600;">UN Secretary-General</span></div>
     <div style="display:flex; flex-direction:column; gap:6px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#9A978F;">CRAFT</span><span style="font-size:17px; font-weight:600;">Story, UX, scrollytelling, map</span></div>
@@ -58,17 +63,26 @@ a { color:#E0524D; } a:hover { color:#FFFFFF; }
   </div>
 </section>
 
-<section data-screen-label="02b Context" style="padding:clamp(80px,10vw,140px) clamp(20px,5vw,64px); background:#151515;">
-  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:48px;">
+<section data-screen-label="02b Context" style="padding:clamp(48px,10vw,140px) clamp(16px,5vw,64px); background:#151515;">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(24px,4vw,48px);">
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,420px),1fr)); gap:24px 72px; align-items:end;">
       <div style="display:flex; flex-direction:column; gap:16px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#9A978F;">The moment · early 2021</span><h2 style="margin:0; font-weight:600; font-size:clamp(34px,4.4vw,60px); line-height:1; letter-spacing:-0.035em;">Photos in a folder. <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#E0524D;">A crisis on a deadline.</span></h2></div>
       <p style="margin:0; font-size:18px; line-height:1.6; color:#D8D5CE; text-wrap:pretty;">Giles Clarke photographed families in an abandoned school in Aden in late 2020. The portraits came back to the office and sat in a shared drive. Meanwhile, the UN was weeks from its fifth pledging event for Yemen. I saw a story waiting to be told, and an audience that needed to feel it.</p>
     </div>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 16px;">
+      <sc-for list="{{ ctx }}" as="c" hint-placeholder-count="4">
+        <div style="display:flex; flex-direction:column; gap:6px; padding:12px 0; border-top:1px solid rgba(255,255,255,0.12);"><span style="font-family:'Anton',Impact,sans-serif; font-size:36px; line-height:1; color:#FFFFFF;">{{ c.v }}</span><span style="font-size:12px; line-height:1.35; color:#B9B6AF;">{{ c.l }}</span></div>
+      </sc-for>
+    </div>
+    </sc-if>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,220px),1fr)); gap:0; border-top:1px solid rgba(255,255,255,0.12);">
       <sc-for list="{{ ctx }}" as="c" hint-placeholder-count="4">
         <div style="display:flex; flex-direction:column; gap:8px; padding:24px 24px 24px 0; border-bottom:1px solid rgba(255,255,255,0.12);"><span style="font-family:'Anton',Impact,sans-serif; font-size:clamp(44px,5vw,68px); line-height:1; color:#FFFFFF;">{{ c.v }}</span><span style="font-size:15px; line-height:1.45; color:#B9B6AF; text-wrap:pretty;">{{ c.l }}</span></div>
       </sc-for>
     </div>
+    </sc-if>
     <blockquote style="margin:0; max-width:900px; display:flex; flex-direction:column; gap:12px;"><span style="font-family:'Instrument Serif',serif; font-style:italic; font-size:clamp(30px,3.6vw,52px); line-height:1.1; color:#F2F0EC;">“Cutting aid is a death sentence.”</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#9A978F;">UN SECRETARY-GENERAL ANTÓNIO GUTERRES · 1 MARCH 2021</span></blockquote>
   </div>
 </section>
@@ -108,15 +122,15 @@ a { color:#E0524D; } a:hover { color:#FFFFFF; }
   </div>
 </section>
 
-<section id="iy-live" data-screen-label="04 Live" style="padding:clamp(80px,10vw,140px) clamp(20px,5vw,64px); background:#151515;">
-  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:28px;">
+<section id="iy-live" data-screen-label="04 Live" style="padding:clamp(48px,10vw,140px) clamp(16px,5vw,64px); background:#151515;">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(18px,2.4vw,28px);">
     <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap;">
       <div style="display:flex; flex-direction:column; gap:16px; max-width:720px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#9A978F;">03 · The experience</span><h2 style="margin:0; font-weight:600; font-size:clamp(34px,4.4vw,60px); line-height:1; letter-spacing:-0.035em;">Scroll it <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#E0524D;">right here.</span></h2><p style="margin:0; font-size:17px; line-height:1.6; color:#B9B6AF; text-wrap:pretty;">The original site is offline, so I rebuilt it from the archived files: same portraits, words, drone footage and route.</p></div>
       <a href="Inside Yemen.html" style="color:#F2F0EC; font-weight:600; font-size:15px;">Open full screen ↗</a>
     </div>
     <div style="border-radius:14px; overflow:hidden; background:#000000; box-shadow:0 40px 90px rgba(0,0,0,0.6);">
       <div style="display:flex; align-items:center; gap:6px; padding:10px 14px; background:#1F1F1F;"><span style="width:10px; height:10px; border-radius:50%; background:#3A3A3A;"></span><span style="width:10px; height:10px; border-radius:50%; background:#3A3A3A;"></span><span style="width:10px; height:10px; border-radius:50%; background:#3A3A3A;"></span><span style="flex:1; margin-left:10px; height:22px; border-radius:6px; background:#2A2A2A; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#9A978F; display:flex; align-items:center; padding:0 10px;">insideyemen2021.unocha.org</span></div>
-      <iframe src="Inside Yemen.html" title="Inside Yemen, live" style="display:block; width:100%; height:min(78vh,760px); border:0; background:#000000;"></iframe>
+      <iframe src="Inside Yemen.html" title="Inside Yemen, live" style="display:block; width:100%; aspect-ratio:16 / 10; max-height:760px; border:0; background:#000000;"></iframe>
     </div>
   </div>
 </section>
@@ -159,8 +173,13 @@ a { color:#E0524D; } a:hover { color:#FFFFFF; }
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
+  state = { vw: window.innerWidth };
+  componentDidMount() { this._rs = () => this.setState({ vw: window.innerWidth }); window.addEventListener('resize', this._rs); }
+  componentWillUnmount() { window.removeEventListener('resize', this._rs); }
   renderVals() {
+    const mob = this.state.vw < 640;
     return {
+      isMobile: mob, isDesktop: !mob, heroMinH: mob ? '0' : '92vh',
       ctx: [
         { v: '20.7M', l: 'people, two in three Yemenis, needed humanitarian aid in 2021.' },
         { v: '16M', l: 'were expected to go hungry that year.' },

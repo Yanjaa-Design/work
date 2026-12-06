@@ -20,171 +20,191 @@
 </helmet>
 <main style="font-family:'Lato',sans-serif; color:#1B2433; background:#FFFFFF;">
 
-<section data-screen-label="00 Hero" style="position:relative; padding:clamp(28px,5vw,64px) clamp(20px,6vw,96px) clamp(40px,6vw,72px); overflow:hidden; background:#FFFFFF;">
+<section data-screen-label="00 Hero" style="position:relative; padding:clamp(18px,5vw,64px) clamp(16px,6vw,96px) clamp(28px,6vw,72px); overflow:hidden; background:#FFFFFF;">
   <img src="assets/2019/pattern.png" alt="" aria-hidden="true" style="position:absolute; left:0; right:0; bottom:0; width:100%; opacity:0.9; pointer-events:none;">
-  <div style="position:relative; max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(40px,6vw,80px);">
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; font-family:'Space Mono',monospace; font-weight:700; font-size:13px; letter-spacing:0.16em; color:#5B6B80;">
-      <span>CASE STUDY · ORGANIZATION IDENTITY</span>
-      <span style="display:flex; gap:18px; flex-wrap:wrap;"><a href="Portfolio Home.dc.html" style="color:#005198; text-decoration:none;">← All work</a><span style="opacity:0.4;">|</span><span style="color:#005198;">2019</span><a href="MNG Summit 2022.dc.html" style="color:#5B6B80; text-decoration:none;">2022</a><a href="MNG Summit 2024.dc.html" style="color:#5B6B80; text-decoration:none;">2024</a><a href="MNG Summit 2026.dc.html" style="color:#5B6B80; text-decoration:none;">2026</a><a href="MNG Website 2026.dc.html" style="color:#5B6B80; text-decoration:none;">WEB →</a></span>
+  <div style="position:relative; max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(18px,6vw,80px);">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; font-family:'Space Mono',monospace; font-weight:700; font-size:clamp(10px,1.1vw,13px); letter-spacing:0.16em; color:#5B6B80;">
+      <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}"><a href="Portfolio Home.dc.html" style="color:#005198; text-decoration:none;">← All work</a><span>CASE STUDY</span></sc-if>
+      <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}"><span>CASE STUDY · ORGANIZATION IDENTITY</span>
+      <span style="display:flex; gap:18px; flex-wrap:wrap;"><a href="Portfolio Home.dc.html" style="color:#005198; text-decoration:none;">← All work</a><span style="opacity:0.4;">|</span><span style="color:#005198;">2019</span><a href="MNG Summit 2022.dc.html" style="color:#5B6B80; text-decoration:none;">2022</a><a href="MNG Summit 2024.dc.html" style="color:#5B6B80; text-decoration:none;">2024</a><a href="MNG Summit 2026.dc.html" style="color:#5B6B80; text-decoration:none;">2026</a><a href="MNG Website 2026.dc.html" style="color:#5B6B80; text-decoration:none;">WEB →</a></span></sc-if>
     </div>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,420px),1fr)); gap:clamp(32px,5vw,72px); align-items:center;">
-      <div style="display:flex; flex-direction:column; gap:24px;">
-        <span style="font-family:'Raleway',sans-serif; font-weight:900; font-size:14px; letter-spacing:0.42em; color:#D51A3C;">MNG SUMMIT · 2019</span>
-        <h1 style="margin:0; font-family:'Raleway',sans-serif; font-weight:900; font-size:clamp(40px,6.4vw,92px); line-height:0.98; letter-spacing:-0.025em; color:#005198; max-width:15ch; text-wrap:pretty;">Branding an organization for the next generation<span style="color:#FBAD18;">.</span></h1>
-        <p style="margin:0; font-size:19px; line-height:1.6; color:#3C4757; max-width:46ch; text-wrap:pretty;">The rebrand that turned a volunteer career fair into an organization. Still the parent identity today. Every summit since gets its own look on top of it.</p>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:20px 32px; padding-top:8px;">
-          <div style="display:flex; flex-direction:column; gap:6px; border-top:2px solid #005198; padding-top:12px;"><span style="font-family:'Space Mono',monospace; font-weight:700; font-size:11px; letter-spacing:0.16em; color:#5B6B80;">ROLE</span><span style="font-size:16px; line-height:1.4;">Brand designer</span></div>
-          <div style="display:flex; flex-direction:column; gap:6px; border-top:2px solid #D51A3C; padding-top:12px;"><span style="font-family:'Space Mono',monospace; font-weight:700; font-size:11px; letter-spacing:0.16em; color:#5B6B80;">YEAR</span><span style="font-size:16px; line-height:1.4;">2019 · still in use</span></div>
-          <div style="display:flex; flex-direction:column; gap:6px; border-top:2px solid #FBAD18; padding-top:12px;"><span style="font-family:'Space Mono',monospace; font-weight:700; font-size:11px; letter-spacing:0.16em; color:#5B6B80;">SCOPE</span><span style="font-size:16px; line-height:1.4;">Mark, 3 sub-brands, collateral, web</span></div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,420px),1fr)); gap:clamp(14px,5vw,72px); align-items:center;">
+      <div style="display:flex; flex-direction:column; gap:clamp(12px,2.4vw,24px);">
+        <span style="font-family:'Raleway',sans-serif; font-weight:900; font-size:clamp(11px,1.2vw,14px); letter-spacing:0.42em; color:#D51A3C;">MNG SUMMIT · 2019</span>
+        <h1 style="margin:0; font-family:'Raleway',sans-serif; font-weight:900; font-size:clamp(30px,6.4vw,92px); line-height:0.98; letter-spacing:-0.025em; color:#005198; max-width:15ch; text-wrap:pretty;">Branding an organization for the next generation<span style="color:#FBAD18;">.</span></h1>
+        <p style="margin:0; font-size:clamp(14px,1.6vw,19px); line-height:1.5; color:#3C4757; max-width:46ch; text-wrap:pretty;">The rebrand that turned a volunteer career fair into an organization. Still the parent identity today.<sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}"> Every summit since gets its own look on top of it.</sc-if></p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(150px,calc(33.3% - 11px)),1fr)); gap:clamp(10px,2vw,20px) clamp(14px,3vw,32px); padding-top:clamp(0px,0.8vw,8px);">
+          <div style="display:flex; flex-direction:column; gap:6px; border-top:2px solid #005198; padding-top:clamp(6px,1.2vw,12px);"><span style="font-family:'Space Mono',monospace; font-weight:700; font-size:clamp(9px,1vw,11px); letter-spacing:0.14em; color:#5B6B80;">ROLE</span><span style="font-size:clamp(12px,1.4vw,16px); line-height:1.3;">Brand designer</span></div>
+          <div style="display:flex; flex-direction:column; gap:6px; border-top:2px solid #D51A3C; padding-top:clamp(6px,1.2vw,12px);"><span style="font-family:'Space Mono',monospace; font-weight:700; font-size:clamp(9px,1vw,11px); letter-spacing:0.14em; color:#5B6B80;">YEAR</span><span style="font-size:clamp(12px,1.4vw,16px); line-height:1.3;">2019 · still in use</span></div>
+          <div style="display:flex; flex-direction:column; gap:6px; border-top:2px solid #FBAD18; padding-top:clamp(6px,1.2vw,12px);"><span style="font-family:'Space Mono',monospace; font-weight:700; font-size:clamp(9px,1vw,11px); letter-spacing:0.14em; color:#5B6B80;">SCOPE</span><span style="font-size:clamp(12px,1.4vw,16px); line-height:1.3;">Mark, 3 sub-brands, collateral, web</span></div>
         </div>
       </div>
-      <img src="assets/2019/collateral.jpg" alt="MNG Summit tote, folder, badge, cards and pencils" style="display:block; width:100%; height:auto; mix-blend-mode:multiply;">
+      <img src="assets/2019/collateral.jpg" alt="MNG Summit tote, folder, badge, cards and pencils" style="display:block; width:100%; max-height:clamp(200px,50vw,640px); object-fit:contain; height:auto; mix-blend-mode:multiply;">
     </div>
   </div>
 </section>
 
-<section data-screen-label="01 Brief" style="background:#005198; color:#FFFFFF; padding:clamp(64px,10vw,140px) clamp(20px,6vw,96px);">
-  <div style="max-width:1280px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:clamp(32px,6vw,96px); align-items:start;">
-    <div style="display:flex; flex-direction:column; gap:18px;">
-      <span style="font-family:'Space Mono',monospace; font-weight:700; font-size:13px; letter-spacing:0.16em; color:#FBAD18;">01 · THE BRIEF</span>
-      <h2 style="margin:0; font-family:'Raleway',sans-serif; font-weight:900; font-size:clamp(34px,4.4vw,60px); line-height:1.02; letter-spacing:-0.02em; text-wrap:pretty;">Three programs, one family<span style="color:#FBAD18;">.</span></h2>
+<section data-screen-label="01 Brief" style="background:#005198; color:#FFFFFF; padding:clamp(44px,10vw,140px) clamp(16px,6vw,96px);">
+  <div style="max-width:1280px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,300px),1fr)); gap:clamp(16px,6vw,96px); align-items:start;">
+    <div style="display:flex; flex-direction:column; gap:clamp(8px,1.6vw,18px);">
+      <span style="font-family:'Space Mono',monospace; font-weight:700; font-size:clamp(10px,1.1vw,13px); letter-spacing:0.16em; color:#FBAD18;">01 · THE BRIEF</span>
+      <h2 style="margin:0; font-family:'Raleway',sans-serif; font-weight:900; font-size:clamp(28px,4.4vw,60px); line-height:1.02; letter-spacing:-0.02em; text-wrap:pretty;">Three programs, one family<span style="color:#FBAD18;">.</span></h2>
     </div>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;">
+        <div style="display:flex; flex-direction:column; gap:4px; border-top:2px solid #FBAD18; padding-top:8px;"><span style="font-family:'Raleway',sans-serif; font-weight:900; font-size:32px; line-height:1;">5</span><span style="font-family:'Space Mono',monospace; font-weight:700; font-size:9px; letter-spacing:0.12em; color:#D6E2F0;">CAREER FAIRS</span></div>
+        <div style="display:flex; flex-direction:column; gap:4px; border-top:2px solid #FBAD18; padding-top:8px;"><span style="font-family:'Raleway',sans-serif; font-weight:900; font-size:32px; line-height:1;">8</span><span style="font-family:'Space Mono',monospace; font-weight:700; font-size:9px; letter-spacing:0.12em; color:#D6E2F0;">NHUB COMPETITIONS</span></div>
+      </div>
+      <p style="margin:0; font-size:14px; line-height:1.45; color:#D6E2F0;">Each had its own look. The ask: <b style="color:#FFFFFF;">three logos that clearly belong together.</b></p>
+    </div>
+    </sc-if>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
     <div style="display:flex; flex-direction:column; gap:18px; font-size:18px; line-height:1.65; color:#D6E2F0; text-wrap:pretty;">
       <p style="margin:0;">A volunteer team spread from Mongolia to the U.S. had run 5 annual career fairs and 8 NHUB speech competitions. Each had its own look, so nobody saw them as one organization.</p>
       <p style="margin:0;">The mission: bridge the gap between top recruiters, job seekers, young professionals and students. The challenge: <b style="color:#FFFFFF;">three logos that clearly belong together</b>, for the Summit, the Hub and NHUB.</p>
     </div>
+    </sc-if>
   </div>
 </section>
 
-<section data-screen-label="02 Logo anatomy" style="padding: clamp(64px,10vw,140px) clamp(20px,6vw,96px); position: relative">
-  <div style="max-width:1280px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,380px),1fr)); gap:clamp(40px,6vw,96px); align-items:center;">
-    <div style="position:relative; display:flex; justify-content:center;">
-      <img loading="lazy" decoding="async" src="assets/2019/mark-grid.png" alt="MNG mark on its golden-ratio construction grid" style="display:block; width:min(100%,460px); height:auto; mix-blend-mode:multiply;">
+<section data-screen-label="02 Logo anatomy" style="padding: clamp(44px,10vw,140px) clamp(16px,6vw,96px); position: relative">
+  <div style="max-width:1280px; margin:0 auto; display:grid; grid-template-columns:{{ anaCols }}; gap:clamp(14px,4vw,96px); align-items:center;">
+    <div style="position:relative; display:flex; justify-content:center; order:{{ anaOrder }}; min-width:0;">
+      <img loading="lazy" decoding="async" src="assets/2019/mark-grid.png" alt="MNG mark on its golden-ratio construction grid" style="display:block; width:min(100%,clamp(180px,40vw,460px)); height:auto; mix-blend-mode:multiply;">
       
       <span style="position:absolute; left:0; bottom:10%; font-family:'Caveat',cursive; font-weight:700; font-size:clamp(22px,2.2vw,28px); line-height:1; color:#005198; transform:rotate(3deg);">built on φ</span>
     </div>
-    <div style="display:flex; flex-direction:column; gap:22px;">
-      <span style="font-family:'Space Mono',monospace; font-weight:700; font-size:13px; letter-spacing:0.16em; color:#D51A3C;">02 · LOGO ANATOMY</span>
-      <h2 style="margin:0; font-family:'Raleway',sans-serif; font-weight:900; font-size:clamp(34px,4.4vw,60px); line-height:1.02; letter-spacing:-0.02em; color:#005198;">M, N, G, and an arrow<span style="color:#FBAD18;">.</span></h2>
+    <div style="display:flex; flex-direction:column; gap:clamp(10px,2vw,22px);">
+      <span style="font-family:'Space Mono',monospace; font-weight:700; font-size:clamp(10px,1.1vw,13px); letter-spacing:0.16em; color:#D51A3C;">02 · LOGO ANATOMY</span>
+      <h2 style="margin:0; font-family:'Raleway',sans-serif; font-weight:900; font-size:clamp(28px,4.4vw,60px); line-height:1.02; letter-spacing:-0.02em; color:#005198;">M, N, G, and an arrow<span style="color:#FBAD18;">.</span></h2>
       <div style="display:flex; flex-direction:column;">
-        <div style="display:grid; grid-template-columns:110px minmax(0,1fr); gap:16px; padding:16px 0; border-top:1px solid #D6DDE6;"><span style="font-family:'Raleway',sans-serif; font-weight:900; font-size:15px; letter-spacing:0.2em; color:#005198;">MNG</span><span style="font-size:17px; line-height:1.55; color:#3C4757;">Mongolian Next Generation. The m and the G share one frame.</span></div>
-        <div style="display:grid; grid-template-columns:110px minmax(0,1fr); gap:16px; padding:16px 0; border-top:1px solid #D6DDE6;"><span style="font-family:'Raleway',sans-serif; font-weight:900; font-size:15px; letter-spacing:0.2em; color:#D51A3C;">ARROW</span><span style="font-size:17px; line-height:1.55; color:#3C4757;">The G's tail breaks out of the box and points up. The next generation, moving forward.</span></div>
-        <div style="display:grid; grid-template-columns:110px minmax(0,1fr); gap:16px; padding:16px 0; border-top:1px solid #D6DDE6; border-bottom:1px solid #D6DDE6;"><span style="font-family:'Raleway',sans-serif; font-weight:900; font-size:15px; letter-spacing:0.2em; color:#FBAD18;">GRID</span><span style="font-size:17px; line-height:1.55; color:#3C4757;">Every curve and gap follows the golden ratio, so the mark feels natural at any size.</span></div>
+        <div style="display:grid; grid-template-columns:clamp(62px,9vw,110px) minmax(0,1fr); gap:clamp(8px,1.4vw,16px); padding:clamp(8px,1.4vw,16px) 0; border-top:1px solid #D6DDE6;"><span style="font-family:'Raleway',sans-serif; font-weight:900; font-size:clamp(10px,1.3vw,15px); letter-spacing:0.16em; color:#005198;">MNG</span><span style="font-size:clamp(12px,1.5vw,17px); line-height:1.4; color:#3C4757;">Mongolian Next Generation. The m and the G share one frame.</span></div>
+        <div style="display:grid; grid-template-columns:clamp(62px,9vw,110px) minmax(0,1fr); gap:clamp(8px,1.4vw,16px); padding:clamp(8px,1.4vw,16px) 0; border-top:1px solid #D6DDE6;"><span style="font-family:'Raleway',sans-serif; font-weight:900; font-size:clamp(10px,1.3vw,15px); letter-spacing:0.16em; color:#D51A3C;">ARROW</span><span style="font-size:clamp(12px,1.5vw,17px); line-height:1.4; color:#3C4757;">The G's tail breaks out of the box and points up. The next generation, moving forward.</span></div>
+        <div style="display:grid; grid-template-columns:clamp(62px,9vw,110px) minmax(0,1fr); gap:clamp(8px,1.4vw,16px); padding:clamp(8px,1.4vw,16px) 0; border-top:1px solid #D6DDE6; border-bottom:1px solid #D6DDE6;"><span style="font-family:'Raleway',sans-serif; font-weight:900; font-size:clamp(10px,1.3vw,15px); letter-spacing:0.16em; color:#FBAD18;">GRID</span><span style="font-size:clamp(12px,1.5vw,17px); line-height:1.4; color:#3C4757;">Every curve and gap follows the golden ratio, so the mark feels natural at any size.</span></div>
       </div>
     </div>
   </div>
-<span style="position: absolute; top: 95px; font-family: 'Caveat',cursive; font-weight: 700; font-size: clamp(24px,2.4vw,32px); line-height: 1; color: #D51A3C; transform: rotate(-5deg); left: 519px">the arrow = up next</span></section>
+<span style="display:{{ descD }}; position: absolute; top: 95px; font-family: 'Caveat',cursive; font-weight: 700; font-size: clamp(24px,2.4vw,32px); line-height: 1; color: #D51A3C; transform: rotate(-5deg); left: clamp(20px, calc(100% - 230px), 519px)">the arrow = up next</span></section>
 
-<section data-screen-label="03 Three identities" style="background:#F4F6F9; padding:clamp(64px,10vw,140px) clamp(20px,6vw,96px);">
-  <div style="max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(32px,5vw,64px);">
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:24px 80px; align-items:end;">
-      <div style="display:flex; flex-direction:column; gap:18px;">
-        <span style="font-family:'Space Mono',monospace; font-weight:700; font-size:13px; letter-spacing:0.16em; color:#D51A3C;">03 · ONE FAMILY</span>
-        <h2 style="margin:0; font-family:'Raleway',sans-serif; font-weight:900; font-size:clamp(34px,4.4vw,60px); line-height:1.02; letter-spacing:-0.02em; color:#005198;">Same arrow, flag colors<span style="color:#FBAD18;">.</span></h2>
+<section data-screen-label="03 Three identities" style="background:#F4F6F9; padding:clamp(44px,10vw,140px) clamp(16px,6vw,96px);">
+  <div style="max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(18px,5vw,64px);">
+    <div style="display:grid; grid-template-columns:{{ headCols }}; gap:clamp(12px,2.4vw,24px) clamp(24px,5vw,80px); align-items:end;">
+      <div style="display:flex; flex-direction:column; gap:clamp(8px,1.6vw,18px);">
+        <span style="font-family:'Space Mono',monospace; font-weight:700; font-size:clamp(10px,1.1vw,13px); letter-spacing:0.16em; color:#D51A3C;">03 · ONE FAMILY</span>
+        <h2 style="margin:0; font-family:'Raleway',sans-serif; font-weight:900; font-size:clamp(28px,4.4vw,60px); line-height:1.02; letter-spacing:-0.02em; color:#005198;">Same arrow, flag colors<span style="color:#FBAD18;">.</span></h2>
       </div>
-      <p style="margin:0; font-size:18px; line-height:1.6; color:#3C4757; text-wrap:pretty;">The arrow carries all three programs. Color tells them apart, and the colors come from the Mongolian flag: blue, gold, red. On its own each one is a logo. Side by side they become a brand.</p>
+      <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}"><p style="margin:0; font-size:18px; line-height:1.6; color:#3C4757; text-wrap:pretty;">The arrow carries all three programs. Color tells them apart, and the colors come from the Mongolian flag: blue, gold, red. On its own each one is a logo. Side by side they become a brand.</p></sc-if>
     </div>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,300px),1fr)); gap:20px;">
+    <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(8px,2vw,20px);">
       <div style="background:#FFFFFF; display:flex; flex-direction:column; border-top:6px solid #005198;">
-        <div style="padding:clamp(20px,3vw,32px); display:flex; flex-direction:column; gap:6px;"><span style="font-family:'Raleway',sans-serif; font-weight:900; font-size:26px; letter-spacing:0.08em; color:#005198;">SUMMIT</span><span style="font-size:15px; color:#5B6B80;">Annual career development event</span></div>
+        <div style="padding:clamp(8px,3vw,32px); display:flex; flex-direction:column; gap:6px;"><span style="font-family:'Raleway',sans-serif; font-weight:900; font-size:clamp(13px,2.2vw,26px); letter-spacing:0.06em; color:#005198;">SUMMIT</span><span style="display:{{ descD }}; font-size:15px; color:#5B6B80;">Annual career development event</span></div>
         <img loading="lazy" decoding="async" src="assets/2019/anatomy-summit.jpg" alt="Summit logo construction and variations" style="display:block; width:100%; height:auto; mix-blend-mode:multiply;">
       </div>
       <div style="background:#FFFFFF; display:flex; flex-direction:column; border-top:6px solid #FBAD18;">
-        <div style="padding:clamp(20px,3vw,32px); display:flex; flex-direction:column; gap:6px;"><span style="font-family:'Raleway',sans-serif; font-weight:900; font-size:26px; letter-spacing:0.08em; color:#C98400;">HUB</span><span style="font-size:15px; color:#5B6B80;">Digital platform</span></div>
+        <div style="padding:clamp(8px,3vw,32px); display:flex; flex-direction:column; gap:6px;"><span style="font-family:'Raleway',sans-serif; font-weight:900; font-size:clamp(13px,2.2vw,26px); letter-spacing:0.06em; color:#C98400;">HUB</span><span style="display:{{ descD }}; font-size:15px; color:#5B6B80;">Digital platform</span></div>
         <img loading="lazy" decoding="async" src="assets/2019/anatomy-hub.jpg" alt="Hub logo construction and variations" style="display:block; width:100%; height:auto; mix-blend-mode:multiply;">
       </div>
       <div style="background:#FFFFFF; display:flex; flex-direction:column; border-top:6px solid #D51A3C;">
-        <div style="padding:clamp(20px,3vw,32px); display:flex; flex-direction:column; gap:6px;"><span style="font-family:'Raleway',sans-serif; font-weight:900; font-size:26px; letter-spacing:0.08em; color:#D51A3C;">NHUB</span><span style="font-size:15px; color:#5B6B80;">Grant and speech competition</span></div>
+        <div style="padding:clamp(8px,3vw,32px); display:flex; flex-direction:column; gap:6px;"><span style="font-family:'Raleway',sans-serif; font-weight:900; font-size:clamp(13px,2.2vw,26px); letter-spacing:0.06em; color:#D51A3C;">NHUB</span><span style="display:{{ descD }}; font-size:15px; color:#5B6B80;">Grant and speech competition</span></div>
         <img loading="lazy" decoding="async" src="assets/2019/anatomy-nhub.jpg" alt="NHUB logo construction and variations" style="display:block; width:100%; height:auto; mix-blend-mode:multiply;">
       </div>
     </div>
   </div>
 </section>
 
-<section data-screen-label="04 Color + Type" style="padding:clamp(64px,10vw,140px) clamp(20px,6vw,96px);">
-  <div style="max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(32px,5vw,64px);">
-    <div style="display:flex; flex-direction:column; gap:18px; max-width:760px;">
-      <span style="font-family:'Space Mono',monospace; font-weight:700; font-size:13px; letter-spacing:0.16em; color:#D51A3C;">04 · COLOR + TYPE</span>
-      <h2 style="margin:0; font-family:'Raleway',sans-serif; font-weight:900; font-size:clamp(34px,4.4vw,60px); line-height:1.02; letter-spacing:-0.02em; color:#005198;">Four colors, two typefaces<span style="color:#FBAD18;">.</span></h2>
+<section data-screen-label="04 Color + Type" style="padding:clamp(44px,10vw,140px) clamp(16px,6vw,96px);">
+  <div style="max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(18px,5vw,64px);">
+    <div style="display:flex; flex-direction:column; gap:clamp(8px,1.6vw,18px); max-width:760px;">
+      <span style="font-family:'Space Mono',monospace; font-weight:700; font-size:clamp(10px,1.1vw,13px); letter-spacing:0.16em; color:#D51A3C;">04 · COLOR + TYPE</span>
+      <h2 style="margin:0; font-family:'Raleway',sans-serif; font-weight:900; font-size:clamp(28px,4.4vw,60px); line-height:1.02; letter-spacing:-0.02em; color:#005198;">Four colors, two typefaces<span style="color:#FBAD18;">.</span></h2>
     </div>
-    <div style="display:flex; flex-wrap:wrap; gap:clamp(24px,4vw,56px); align-items:flex-end;">
-      <div style="display:flex; flex-direction:column; gap:10px;"><img loading="lazy" decoding="async" src="assets/2019/arrow-blue.png" alt="Blue arrow" style="display:block; width:clamp(130px,14vw,180px); height:auto; mix-blend-mode:multiply;"><b style="font-family:'Raleway',sans-serif; font-size:16px; color:#005198;">Blue</b><span style="font-family:'Space Mono',monospace; font-size:12px; color:#5B6B80;">#005198 · Summit</span></div>
-      <div style="display:flex; flex-direction:column; gap:10px;"><img loading="lazy" decoding="async" src="assets/2019/arrow-gold.png" alt="Gold arrow" style="display:block; width:clamp(130px,14vw,180px); height:auto; mix-blend-mode:multiply;"><b style="font-family:'Raleway',sans-serif; font-size:16px; color:#C98400;">Gold</b><span style="font-family:'Space Mono',monospace; font-size:12px; color:#5B6B80;">#FBAD18 · Hub</span></div>
-      <div style="display:flex; flex-direction:column; gap:10px;"><img loading="lazy" decoding="async" src="assets/2019/arrow-red.png" alt="Red arrow" style="display:block; width:clamp(130px,14vw,180px); height:auto; mix-blend-mode:multiply;"><b style="font-family:'Raleway',sans-serif; font-size:16px; color:#D51A3C;">Red</b><span style="font-family:'Space Mono',monospace; font-size:12px; color:#5B6B80;">#D51A3C · NHUB</span></div>
-      <div style="display:flex; flex-direction:column; gap:10px;"><div style="width:clamp(130px,14vw,180px); aspect-ratio:180/115; background:#005198; display:flex; align-items:center; justify-content:center;"><span style="font-family:'Raleway',sans-serif; font-weight:900; font-size:15px; letter-spacing:0.2em; color:#FFFFFF;">WHITE</span></div><b style="font-family:'Raleway',sans-serif; font-size:16px;">White</b><span style="font-family:'Space Mono',monospace; font-size:12px; color:#5B6B80;">#FFFFFF · space</span></div>
+    <div style="display:grid; grid-template-columns:repeat(4,minmax(0,max-content)); gap:clamp(10px,4vw,56px); align-items:end;">
+      <div style="display:flex; flex-direction:column; gap:clamp(4px,1vw,10px); min-width:0;"><img loading="lazy" decoding="async" src="assets/2019/arrow-blue.png" alt="Blue arrow" style="display:block; width:clamp(68px,14vw,180px); height:auto; mix-blend-mode:multiply;"><b style="font-family:'Raleway',sans-serif; font-size:clamp(12px,1.4vw,16px); color:#005198;">Blue</b><span style="font-family:'Space Mono',monospace; font-size:clamp(8px,1vw,12px); line-height:1.3; color:#5B6B80;">#005198 · Summit</span></div>
+      <div style="display:flex; flex-direction:column; gap:clamp(4px,1vw,10px); min-width:0;"><img loading="lazy" decoding="async" src="assets/2019/arrow-gold.png" alt="Gold arrow" style="display:block; width:clamp(68px,14vw,180px); height:auto; mix-blend-mode:multiply;"><b style="font-family:'Raleway',sans-serif; font-size:clamp(12px,1.4vw,16px); color:#C98400;">Gold</b><span style="font-family:'Space Mono',monospace; font-size:clamp(8px,1vw,12px); line-height:1.3; color:#5B6B80;">#FBAD18 · Hub</span></div>
+      <div style="display:flex; flex-direction:column; gap:clamp(4px,1vw,10px); min-width:0;"><img loading="lazy" decoding="async" src="assets/2019/arrow-red.png" alt="Red arrow" style="display:block; width:clamp(68px,14vw,180px); height:auto; mix-blend-mode:multiply;"><b style="font-family:'Raleway',sans-serif; font-size:clamp(12px,1.4vw,16px); color:#D51A3C;">Red</b><span style="font-family:'Space Mono',monospace; font-size:clamp(8px,1vw,12px); line-height:1.3; color:#5B6B80;">#D51A3C · NHUB</span></div>
+      <div style="display:flex; flex-direction:column; gap:clamp(4px,1vw,10px); min-width:0;"><div style="width:clamp(68px,14vw,180px); aspect-ratio:180/115; background:#005198; display:flex; align-items:center; justify-content:center;"><span style="font-family:'Raleway',sans-serif; font-weight:900; font-size:clamp(10px,1.3vw,15px); letter-spacing:0.16em; color:#FFFFFF;">WHITE</span></div><b style="font-family:'Raleway',sans-serif; font-size:clamp(12px,1.4vw,16px);">White</b><span style="font-family:'Space Mono',monospace; font-size:clamp(8px,1vw,12px); line-height:1.3; color:#5B6B80;">#FFFFFF · space</span></div>
     </div>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,320px),1fr)); gap:clamp(24px,4vw,56px); padding-top:clamp(8px,2vw,24px); border-top:1px solid #D6DDE6;">
-      <div style="display:flex; flex-direction:column; gap:12px; padding-top:20px;">
-        <div style="display:flex; align-items:baseline; gap:14px;"><span style="font-family:'Raleway',sans-serif; font-weight:800; font-size:clamp(80px,9vw,128px); line-height:0.85; color:#FBAD18;">Aa</span><span style="font-family:'Raleway',sans-serif; font-weight:700; font-size:28px;">Raleway</span></div>
-        <span style="font-family:'Raleway',sans-serif; font-weight:300; font-size:20px; letter-spacing:0.02em;">Light · career development</span>
-        <span style="font-family:'Raleway',sans-serif; font-weight:800; font-size:20px; letter-spacing:0.28em; color:#005198;">EXTRABOLD · HEADLINES</span>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(320px,calc(50% - 8px)),1fr)); gap:clamp(14px,4vw,56px); padding-top:clamp(4px,2vw,24px); border-top:1px solid #D6DDE6;">
+      <div style="display:flex; flex-direction:column; gap:clamp(6px,1.2vw,12px); padding-top:clamp(8px,2vw,20px); min-width:0;">
+        <div style="display:flex; align-items:baseline; gap:clamp(6px,1.4vw,14px); flex-wrap:wrap;"><span style="font-family:'Raleway',sans-serif; font-weight:800; font-size:clamp(44px,9vw,128px); line-height:0.85; color:#FBAD18;">Aa</span><span style="font-family:'Raleway',sans-serif; font-weight:700; font-size:clamp(16px,2.4vw,28px);">Raleway</span></div>
+        <span style="font-family:'Raleway',sans-serif; font-weight:300; font-size:clamp(12px,1.8vw,20px); letter-spacing:0.02em;">Light · career development</span>
+        <span style="font-family:'Raleway',sans-serif; font-weight:800; font-size:clamp(10px,1.8vw,20px); letter-spacing:0.2em; color:#005198;">EXTRABOLD · HEADLINES</span>
       </div>
-      <div style="display:flex; flex-direction:column; gap:12px; padding-top:20px;">
-        <div style="display:flex; align-items:baseline; gap:14px;"><span style="font-family:'Lato',sans-serif; font-weight:700; font-size:clamp(80px,9vw,128px); line-height:0.85; color:#FBAD18;">Aa</span><span style="font-family:'Lato',sans-serif; font-weight:700; font-size:28px;">Lato</span></div>
-        <span style="font-size:18px; line-height:1.6; color:#3C4757; letter-spacing:0.04em; max-width:36ch;">Regular, letterspaced for body copy. Calm and readable next to bold Raleway.</span>
+      <div style="display:flex; flex-direction:column; gap:clamp(6px,1.2vw,12px); padding-top:clamp(8px,2vw,20px); min-width:0;">
+        <div style="display:flex; align-items:baseline; gap:clamp(6px,1.4vw,14px); flex-wrap:wrap;"><span style="font-family:'Lato',sans-serif; font-weight:700; font-size:clamp(44px,9vw,128px); line-height:0.85; color:#FBAD18;">Aa</span><span style="font-family:'Lato',sans-serif; font-weight:700; font-size:clamp(16px,2.4vw,28px);">Lato</span></div>
+        <span style="font-size:clamp(12px,1.6vw,18px); line-height:1.45; color:#3C4757; letter-spacing:0.04em; max-width:36ch;">Regular, letterspaced for body copy.<sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}"> Calm and readable next to bold Raleway.</sc-if></span>
       </div>
     </div>
   </div>
 </section>
 
-<section data-screen-label="05 Pattern + collateral" style="position:relative; background:#FFFFFF; padding:clamp(64px,10vw,140px) clamp(20px,6vw,96px); overflow:hidden;">
+<section data-screen-label="05 Pattern + collateral" style="position:relative; background:#FFFFFF; padding:clamp(44px,10vw,140px) clamp(16px,6vw,96px); overflow:hidden;">
   <img loading="lazy" decoding="async" src="assets/2019/pattern.png" alt="" aria-hidden="true" style="position:absolute; left:0; top:0; width:100%; opacity:0.8; pointer-events:none;">
-  <div style="position:relative; max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(32px,5vw,64px);">
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:24px 80px; align-items:end;">
-      <div style="display:flex; flex-direction:column; gap:18px;">
-        <span style="font-family:'Space Mono',monospace; font-weight:700; font-size:13px; letter-spacing:0.16em; color:#D51A3C;">05 · PATTERN + COLLATERAL</span>
-        <h2 style="margin:0; font-family:'Raleway',sans-serif; font-weight:900; font-size:clamp(34px,4.4vw,60px); line-height:1.02; letter-spacing:-0.02em; color:#005198;">The arrow, everywhere<span style="color:#FBAD18;">.</span></h2>
+  <div style="position:relative; max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(18px,5vw,64px);">
+    <div style="display:grid; grid-template-columns:{{ headCols }}; gap:clamp(12px,2.4vw,24px) clamp(24px,5vw,80px); align-items:end;">
+      <div style="display:flex; flex-direction:column; gap:clamp(8px,1.6vw,18px);">
+        <span style="font-family:'Space Mono',monospace; font-weight:700; font-size:clamp(10px,1.1vw,13px); letter-spacing:0.16em; color:#D51A3C;">05 · PATTERN + COLLATERAL</span>
+        <h2 style="margin:0; font-family:'Raleway',sans-serif; font-weight:900; font-size:clamp(28px,4.4vw,60px); line-height:1.02; letter-spacing:-0.02em; color:#005198;">The arrow, everywhere<span style="color:#FBAD18;">.</span></h2>
       </div>
-      <p style="margin:0; font-size:18px; line-height:1.6; color:#3C4757; text-wrap:pretty;">Outlined arrows in all three colors became a quiet background pattern. It sits behind business cards, badges and the website, so even small pieces read as MNG.</p>
+      <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}"><p style="margin:0; font-size:18px; line-height:1.6; color:#3C4757; text-wrap:pretty;">Outlined arrows in all three colors became a quiet background pattern. It sits behind business cards, badges and the website, so even small pieces read as MNG.</p></sc-if>
     </div>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,340px),1fr)); gap:clamp(20px,3vw,40px); align-items:center;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,340px),1fr)); gap:clamp(10px,3vw,40px); align-items:center;">
       <img loading="lazy" decoding="async" src="assets/2019/cards.jpg" alt="Business cards with the arrow pattern" style="display:block; width:100%; height:auto; mix-blend-mode:multiply; transform:rotate(-1.5deg);">
       <div style="display:flex; flex-direction:column; gap:14px;">
-        <span style="font-family:'Caveat',cursive; font-weight:700; font-size:clamp(28px,3vw,38px); line-height:1.1; color:#D51A3C; transform:rotate(-2deg); transform-origin:left center; display:inline-block;">blue front, white back, arrows in between</span>
-        <span style="font-size:16px; line-height:1.6; color:#5B6B80;">Cards, tote, folder, badge and lanyard all used the same three rules: blue, white, one arrow.</span>
+        <span style="font-family:'Caveat',cursive; font-weight:700; font-size:clamp(22px,3vw,38px); line-height:1.1; color:#D51A3C; transform:rotate(-2deg); transform-origin:left center; display:inline-block;">blue front, white back, arrows in between</span>
+        <span style="display:{{ descD }}; font-size:16px; line-height:1.6; color:#5B6B80;">Cards, tote, folder, badge and lanyard all used the same three rules: blue, white, one arrow.</span>
       </div>
     </div>
   </div>
 </section>
 
-<section data-screen-label="06 Website" style="background:#1B2433; color:#FFFFFF; padding:clamp(64px,10vw,140px) clamp(20px,6vw,96px);">
-  <div style="max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(32px,5vw,64px);">
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:24px 80px; align-items:end;">
-      <div style="display:flex; flex-direction:column; gap:18px;">
-        <span style="font-family:'Space Mono',monospace; font-weight:700; font-size:13px; letter-spacing:0.16em; color:#FBAD18;">06 · WEBSITE</span>
-        <h2 style="margin:0; font-family:'Raleway',sans-serif; font-weight:900; font-size:clamp(34px,4.4vw,60px); line-height:1.02; letter-spacing:-0.02em;">Then and now<span style="color:#FBAD18;">.</span></h2>
+<section data-screen-label="06 Website" style="background:#1B2433; color:#FFFFFF; padding:clamp(44px,10vw,140px) clamp(16px,6vw,96px);">
+  <div style="max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(18px,5vw,64px);">
+    <div style="display:grid; grid-template-columns:{{ headCols }}; gap:clamp(12px,2.4vw,24px) clamp(24px,5vw,80px); align-items:end;">
+      <div style="display:flex; flex-direction:column; gap:clamp(8px,1.6vw,18px);">
+        <span style="font-family:'Space Mono',monospace; font-weight:700; font-size:clamp(10px,1.1vw,13px); letter-spacing:0.16em; color:#FBAD18;">06 · WEBSITE</span>
+        <h2 style="margin:0; font-family:'Raleway',sans-serif; font-weight:900; font-size:clamp(28px,4.4vw,60px); line-height:1.02; letter-spacing:-0.02em;">Then and now<span style="color:#FBAD18;">.</span></h2>
       </div>
-      <p style="margin:0; font-size:18px; line-height:1.6; color:#C3CCD8; text-wrap:pretty;">The 2019 site launched the identity with the New York summit. Today mngsummit.org is the organization's home, and the same mark still leads the nav.</p>
+      <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}"><p style="margin:0; font-size:18px; line-height:1.6; color:#C3CCD8; text-wrap:pretty;">The 2019 site launched the identity with the New York summit. Today mngsummit.org is the organization's home, and the same mark still leads the nav.</p></sc-if>
     </div>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,420px),1fr)); gap:clamp(24px,4vw,48px); align-items:start;">
-      <figure style="margin:0; display:flex; flex-direction:column; gap:12px;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(300px,calc(50% - 8px)),1fr)); gap:clamp(10px,4vw,48px); align-items:start;">
+      <figure style="margin:0; display:flex; flex-direction:column; gap:clamp(6px,1.2vw,12px); min-width:0;">
         <div style="border-radius:10px; overflow:hidden; background:#0E1520; box-shadow:0 24px 48px rgba(0,0,0,0.35);">
-          <div style="display:flex; align-items:center; gap:8px; padding:11px 14px; background:#263247;"><span style="width:10px; height:10px; border-radius:50%; background:#D51A3C;"></span><span style="width:10px; height:10px; border-radius:50%; background:#FBAD18;"></span><span style="width:10px; height:10px; border-radius:50%; background:#4C8FD6;"></span><span style="margin-left:12px; font-family:'Space Mono',monospace; font-size:12px; color:#8E9BB0;">mngsummit.org · 2019</span></div>
-          <div style="aspect-ratio:16/10; overflow-y:auto; overscroll-behavior:contain; background:#FFFFFF; scrollbar-width:thin; scrollbar-color:#FBAD18 #0E1520;"><img loading="lazy" decoding="async" src="assets/2019/site-2019-scroll.jpg" alt="MNG Summit 2019 website, page by page" style="display:block; width:100%; height:auto;"></div>
+          <div style="display:flex; align-items:center; gap:clamp(4px,0.8vw,8px); padding:clamp(6px,1vw,11px) clamp(8px,1.2vw,14px); background:#263247;"><span style="flex:none; width:clamp(6px,0.9vw,10px); height:clamp(6px,0.9vw,10px); border-radius:50%; background:#D51A3C;"></span><span style="flex:none; width:clamp(6px,0.9vw,10px); height:clamp(6px,0.9vw,10px); border-radius:50%; background:#FBAD18;"></span><span style="flex:none; width:clamp(6px,0.9vw,10px); height:clamp(6px,0.9vw,10px); border-radius:50%; background:#4C8FD6;"></span><span style="margin-left:clamp(4px,1vw,12px); font-family:'Space Mono',monospace; font-size:clamp(8px,1vw,12px); color:#8E9BB0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">mngsummit.org · 2019</span></div>
+          <div style="aspect-ratio:{{ siteAR }}; overflow-y:auto; overscroll-behavior:contain; background:#FFFFFF; scrollbar-width:thin; scrollbar-color:#FBAD18 #0E1520;"><img loading="lazy" decoding="async" src="assets/2019/site-2019-scroll.jpg" alt="MNG Summit 2019 website, page by page" style="display:block; width:100%; height:auto;"></div>
         </div>
-        <figcaption style="font-family:'Space Mono',monospace; font-weight:700; font-size:12px; letter-spacing:0.14em; color:#8E9BB0;">2019 · NEW YORK CITY · SCROLL INSIDE ↕</figcaption>
+        <figcaption style="font-family:'Space Mono',monospace; font-weight:700; font-size:clamp(8px,1vw,12px); letter-spacing:0.1em; line-height:1.4; color:#8E9BB0;">2019 · NEW YORK CITY · SCROLL INSIDE ↕</figcaption>
       </figure>
-      <figure style="margin:0; display:flex; flex-direction:column; gap:12px;">
+      <figure style="margin:0; display:flex; flex-direction:column; gap:clamp(6px,1.2vw,12px); min-width:0;">
         <div style="border-radius:10px; overflow:hidden; background:#0E1520; box-shadow:0 24px 48px rgba(0,0,0,0.35);">
-          <div style="display:flex; align-items:center; gap:8px; padding:11px 14px; background:#263247;"><span style="width:10px; height:10px; border-radius:50%; background:#D51A3C;"></span><span style="width:10px; height:10px; border-radius:50%; background:#FBAD18;"></span><span style="width:10px; height:10px; border-radius:50%; background:#4C8FD6;"></span><span style="margin-left:12px; font-family:'Space Mono',monospace; font-size:12px; color:#8E9BB0;">mngsummit.org</span></div>
-          <div style="aspect-ratio:16/10; overflow-y:auto; overscroll-behavior:contain; background:#111111; scrollbar-width:thin; scrollbar-color:#FBAD18 #0E1520;"><img loading="lazy" decoding="async" src="assets/2019/site-today.jpg" alt="mngsummit.org homepage, full page" style="display:block; width:100%; height:auto;"></div>
+          <div style="display:flex; align-items:center; gap:clamp(4px,0.8vw,8px); padding:clamp(6px,1vw,11px) clamp(8px,1.2vw,14px); background:#263247;"><span style="flex:none; width:clamp(6px,0.9vw,10px); height:clamp(6px,0.9vw,10px); border-radius:50%; background:#D51A3C;"></span><span style="flex:none; width:clamp(6px,0.9vw,10px); height:clamp(6px,0.9vw,10px); border-radius:50%; background:#FBAD18;"></span><span style="flex:none; width:clamp(6px,0.9vw,10px); height:clamp(6px,0.9vw,10px); border-radius:50%; background:#4C8FD6;"></span><span style="margin-left:clamp(4px,1vw,12px); font-family:'Space Mono',monospace; font-size:clamp(8px,1vw,12px); color:#8E9BB0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">mngsummit.org</span></div>
+          <div style="aspect-ratio:{{ siteAR }}; overflow-y:auto; overscroll-behavior:contain; background:#111111; scrollbar-width:thin; scrollbar-color:#FBAD18 #0E1520;"><img loading="lazy" decoding="async" src="assets/2019/site-today.jpg" alt="mngsummit.org homepage, full page" style="display:block; width:100%; height:auto;"></div>
         </div>
-        <figcaption style="font-family:'Space Mono',monospace; font-weight:700; font-size:12px; letter-spacing:0.14em; color:#8E9BB0;">TODAY · SCROLL INSIDE ↕ · <a href="https://mngsummit.org/" style="color:#FBAD18; text-decoration:none;">MNGSUMMIT.ORG ↗</a></figcaption>
+        <figcaption style="font-family:'Space Mono',monospace; font-weight:700; font-size:clamp(8px,1vw,12px); letter-spacing:0.1em; line-height:1.4; color:#8E9BB0;">TODAY · SCROLL INSIDE ↕ · <a href="https://mngsummit.org/" style="color:#FBAD18; text-decoration:none;">MNGSUMMIT.ORG ↗</a></figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<section data-screen-label="07 Each summit" style="padding:clamp(64px,10vw,140px) clamp(20px,6vw,96px);">
-  <div style="max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(32px,5vw,56px);">
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:24px 80px; align-items:end;">
-      <div style="display:flex; flex-direction:column; gap:18px;">
-        <span style="font-family:'Space Mono',monospace; font-weight:700; font-size:13px; letter-spacing:0.16em; color:#D51A3C;">07 · THE SYSTEM TODAY</span>
-        <h2 style="margin:0; font-family:'Raleway',sans-serif; font-weight:900; font-size:clamp(34px,4.4vw,60px); line-height:1.02; letter-spacing:-0.02em; color:#005198;">A steady parent, a new look every summit<span style="color:#FBAD18;">.</span></h2>
+<section data-screen-label="07 Each summit" style="padding:clamp(44px,10vw,140px) clamp(16px,6vw,96px);">
+  <div style="max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(18px,5vw,56px);">
+    <div style="display:grid; grid-template-columns:{{ headCols }}; gap:clamp(12px,2.4vw,24px) clamp(24px,5vw,80px); align-items:end;">
+      <div style="display:flex; flex-direction:column; gap:clamp(8px,1.6vw,18px);">
+        <span style="font-family:'Space Mono',monospace; font-weight:700; font-size:clamp(10px,1.1vw,13px); letter-spacing:0.16em; color:#D51A3C;">07 · THE SYSTEM TODAY</span>
+        <h2 style="margin:0; font-family:'Raleway',sans-serif; font-weight:900; font-size:clamp(28px,4.4vw,60px); line-height:1.02; letter-spacing:-0.02em; color:#005198;">A steady parent, a new look every summit<span style="color:#FBAD18;">.</span></h2>
       </div>
-      <p style="margin:0; font-size:18px; line-height:1.6; color:#3C4757; text-wrap:pretty;">The 2019 mark stays put. Each summit gets its own theme and identity, then sits next to the MNG mark. Three recent ones:</p>
+      <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}"><p style="margin:0; font-size:18px; line-height:1.6; color:#3C4757; text-wrap:pretty;">The 2019 mark stays put. Each summit gets its own theme and identity, then sits next to the MNG mark. Three recent ones:</p></sc-if>
     </div>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,300px),1fr)); gap:clamp(20px,2.4vw,32px); padding:8px 4px;">
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <a href="MNG Summit 2022.dc.html" style="display:grid; grid-template-columns:96px minmax(0,1fr) auto; gap:12px; align-items:center; text-decoration:none; color:#FFFFFF; background:#120E2E; border-radius:12px; overflow:hidden; padding-right:14px;"><img src="assets/2022/banner.jpg" alt="" style="display:block; width:96px; height:72px; object-fit:cover;"><span style="display:flex; flex-direction:column; gap:3px; min-width:0;"><span style="font-family:'Space Mono',monospace; font-weight:700; font-size:9px; letter-spacing:0.12em; color:#CFC8E6;">2022 · BOSTON</span><span style="font-family:'Raleway',sans-serif; font-weight:900; font-size:16px; line-height:1.1;">Future of Work<span style="color:#FFC400;">.</span></span></span><span style="font-family:'Raleway',sans-serif; font-weight:900; font-size:18px; color:#FFC400;">→</span></a>
+      <a href="MNG Summit 2024.dc.html" style="display:grid; grid-template-columns:96px minmax(0,1fr) auto; gap:12px; align-items:center; text-decoration:none; color:#1E1A1A; background:#FBF1EA; border-radius:12px; overflow:hidden; padding-right:14px;"><img src="assets/2024/backdrop-live.jpg" alt="" style="display:block; width:96px; height:72px; object-fit:cover; object-position:50% 22%;"><span style="display:flex; flex-direction:column; gap:3px; min-width:0;"><span style="font-family:'Space Mono',monospace; font-weight:700; font-size:9px; letter-spacing:0.12em; color:#8A3A40;">2024 · SAN FRANCISCO</span><span style="font-family:'Raleway',sans-serif; font-weight:900; font-size:16px; line-height:1.1;">United for Impact<span style="color:#EB5966;">.</span></span></span><span style="font-family:'Raleway',sans-serif; font-weight:900; font-size:18px; color:#EB5966;">→</span></a>
+      <a href="MNG Summit 2026.dc.html" style="display:grid; grid-template-columns:96px minmax(0,1fr) auto; gap:12px; align-items:center; text-decoration:none; color:#F5EFE4; background:#0B1A2E; border-radius:12px; overflow:hidden; padding-right:14px;"><img src="assets/2026-card-backdrop-group.jpg" alt="" style="display:block; width:96px; height:72px; object-fit:cover; object-position:50% 30%;"><span style="display:flex; flex-direction:column; gap:3px; min-width:0;"><span style="font-family:'Space Mono',monospace; font-weight:700; font-size:9px; letter-spacing:0.12em; color:#9DB6D4;">2026 · NEW YORK</span><span style="font-family:'Raleway',sans-serif; font-weight:900; font-size:16px; line-height:1.1;">Hi × AI<span style="color:#F0793F;">.</span></span></span><span style="font-family:'Raleway',sans-serif; font-weight:900; font-size:18px; color:#F0793F;">→</span></a>
+    </div>
+    </sc-if>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,200px),1fr)); gap:clamp(14px,2.4vw,32px); padding:8px 4px;">
       <a href="MNG Summit 2022.dc.html" style="text-decoration:none; color:#FFFFFF; background:#120E2E; display:flex; flex-direction:column; border-radius:14px; overflow:hidden; box-shadow:0 24px 50px rgba(11,26,46,0.18); transform:rotate(0.6deg); transition:transform .25s ease, box-shadow .25s ease;" style-hover="transform:rotate(0deg) translateY(-6px); box-shadow:0 34px 70px rgba(11,26,46,0.28);">
         <div style="position:relative; aspect-ratio:16/10; overflow:hidden;">
           <img loading="lazy" decoding="async" src="assets/2022/banner.jpg" alt="Future of Work key art, MNG Summit 2022" style="display:block; width:100%; height:100%; object-fit:cover; object-position:50% 50%;">
@@ -231,10 +251,11 @@
         </div>
       </a>
     </div>
+    </sc-if>
   </div>
 </section>
 
-<section data-screen-label="08 Close" style="background:#005198; color:#FFFFFF; padding:clamp(56px,8vw,110px) clamp(20px,6vw,96px);">
+<section data-screen-label="08 Close" style="background:#005198; color:#FFFFFF; padding:clamp(36px,8vw,110px) clamp(16px,6vw,96px);">
   <div style="max-width:1280px; margin:0 auto; display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap;">
     <div style="display:flex; flex-direction:column; gap:10px;">
       <span style="font-family:'Raleway',sans-serif; font-weight:900; font-size:clamp(30px,4vw,54px); line-height:1; letter-spacing:-0.02em;">Mongolian Next Generation<span style="color:#FBAD18;">.</span></span>
@@ -244,9 +265,9 @@
   </div>
 </section>
 
-<section data-screen-label="99 Work with me" style="background:#005198; color:#FFFFFF; padding:clamp(64px,9vw,120px) clamp(20px,6vw,96px);">
+<section data-screen-label="99 Work with me" style="background:#005198; color:#FFFFFF; padding:clamp(48px,9vw,120px) clamp(16px,6vw,96px);">
   <div style="max-width:1280px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,360px),1fr)); gap:clamp(32px,5vw,72px); align-items:end;">
-    <div style="display:flex; flex-direction:column; gap:18px;">
+    <div style="display:flex; flex-direction:column; gap:clamp(8px,1.6vw,18px);">
       <span style="font-family:'Space Mono','IBM Plex Mono',monospace; font-weight:700; font-size:12px; letter-spacing:0.16em; opacity:0.7;">WORK WITH ME</span>
       <h2 style="margin:0; font-family:'Bricolage Grotesque','Raleway',sans-serif; font-weight:800; font-size:clamp(36px,5vw,68px); line-height:0.98; letter-spacing:-0.035em; text-wrap:balance;">Need a brand that shows up everywhere<span style="color:#FBAD18;">?</span></h2>
       <p style="margin:0; font-size:18px; line-height:1.55; max-width:46ch; opacity:0.85;">Identity, event branding, websites and the rollout in between. From first sketch to the thing people take home.</p>
@@ -263,5 +284,16 @@
 </section>
 </main>
 </x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { vw: window.innerWidth };
+  componentDidMount() { this._rs = () => this.setState({ vw: window.innerWidth }); window.addEventListener('resize', this._rs); }
+  componentWillUnmount() { window.removeEventListener('resize', this._rs); }
+  renderVals() {
+    const mob = this.state.vw < 640;
+    return { isMobile: mob, isDesktop: !mob, descD: mob ? 'none' : 'block', anaOrder: mob ? 1 : 0, anaCols: mob ? 'minmax(0,1fr)' : 'minmax(0,1fr) minmax(0,1fr)', headCols: mob ? 'minmax(0,1fr)' : (this.state.vw < 1100 ? 'minmax(0,1fr) minmax(0,2fr)' : 'repeat(auto-fit, minmax(min(100%,300px),1fr))'), siteAR: mob ? '3 / 4' : '16 / 10' };
+  }
+}
+</script>
 </body>
 </html>
