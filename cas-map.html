@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<script src="https://unpkg.com/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" crossorigin="anonymous"></script>
+<style>html,body{margin:0;height:100%;background:transparent;overflow:hidden}svg{display:block;width:100%;height:100%}path.c{stroke:#FFFFFF;stroke-width:.6;cursor:pointer;transition:fill .25s ease}</style>
+</head><body><svg id="m"></svg>
+<script>
+const COL=['#009EDB','#F7A12A','#4B7B39','#EE4467','#E0A800','#19486A'];
+const BASE='#DCE3E8';
+function region(f){const [lon,lat]=d3.geoCentroid(f);
+  if(lon<-30) return lat>12?1:2;
+  if(lon<60 && lat>35) return 3;
+  if(lon<55 && lat<=35 && lon>-20) return 4;
+  return 5;}
+let sel=0,paths;
+function paint(){if(!paths)return;paths.attr('fill',d=>sel===0?COL[d.r]:(d.r===sel?COL[sel]:BASE)).attr('fill-opacity',d=>sel===0?0.45:1);}
+function setSel(i){sel=i;paint();}
+window.addEventListener('message',e=>{if(e.data&&e.data.casRegion!==undefined)setSel(e.data.casRegion);});
+fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json').then(r=>r.json()).then(t=>{
+  const feats=topojson.feature(t,t.objects.countries).features.filter(f=>f.properties.name!=='Antarctica');
+  feats.forEach(f=>f.r=region(f));
+  const svg=d3.select('#m');const W=innerWidth,H=innerHeight;svg.attr('viewBox',`0 0 ${W} ${H}`);
+  const proj=d3.geoNaturalEarth1().fitSize([W,H],{type:'FeatureCollection',features:feats});
+  const path=d3.geoPath(proj);
+  paths=svg.selectAll('path').data(feats).join('path').attr('class','c').attr('d',path)
+    .on('click',(e,d)=>{setSel(d.r);parent.postMessage({casRegionPick:d.r},'*');})
+    .on('mouseenter',function(){d3.select(this).attr('fill-opacity',.8)}).on('mouseleave',function(){d3.select(this).attr('fill-opacity',1)});
+  paint();
+});
+</script></body></html>

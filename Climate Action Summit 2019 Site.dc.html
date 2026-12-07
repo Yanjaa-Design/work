@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;display=swap" rel="stylesheet">
+<style>
+body { margin:0; background:#FFFFFF; }
+a { color:#0A0A0A; text-decoration:none; } a:hover { color:#009EDB; }
+.og-s::-webkit-scrollbar { display:none; }
+</style>
+</helmet>
+<div style="font-family:'Archivo',sans-serif; color:#0A0A0A; background:#FFFFFF; min-height:100vh; display:flex; flex-direction:column; -webkit-font-smoothing:antialiased;">
+
+<div style="background:#0A0A0A; color:#BDBDBD; font-size:11px; letter-spacing:0.02em;">
+  <div style="max-width:1280px; margin:0 auto; box-sizing:border-box; padding:0 clamp(16px,4vw,48px); display:flex; justify-content:space-between; align-items:center; gap:12px; height:32px;">
+    <span style="display:flex; align-items:center; gap:8px;"><span style="width:6px; height:6px; border-radius:50%; background:#009EDB;"></span>Welcome to the United Nations</span>
+    <span style="display:{{ langD }}; align-items:center; gap:16px;"><sc-for list="{{ langs }}" as="l" hint-placeholder-count="6"><span style="color:{{ l.ink }}; font-weight:{{ l.w }};">{{ l.t }}</span></sc-for></span>
+  </div>
+</div>
+
+<header style="position:sticky; top:0; z-index:20; background:rgba(255,255,255,0.9); backdrop-filter:saturate(1.4) blur(14px); border-bottom:1px solid #EAEAEA;">
+  <div style="max-width:1280px; margin:0 auto; box-sizing:border-box; padding:14px clamp(16px,4vw,48px); display:flex; align-items:center; gap:clamp(16px,3vw,44px);">
+    <button onClick="{{ goHome }}" aria-label="Home" style="flex:none; display:flex; align-items:center; gap:10px; border:0; padding:0; background:transparent; cursor:pointer;">
+      <span style="display:flex; align-items:center; height:40px; background:#4B7B39; color:#FFFFFF; padding:0 6px 0 6px; gap:3px;"><span style="display:flex; flex-direction:column; font-weight:800; font-stretch:62%; font-size:11px; line-height:0.95; text-align:left;"><span>CLIMATE</span><span>ACTION</span><span>SUMMIT</span></span><span style="width:15px; height:21px; background:#FFFFFF; clip-path:polygon(0 0,100% 50%,0 100%);"></span><span style="width:15px; height:21px; background:#FFFFFF; clip-path:polygon(0 0,100% 50%,0 100%);"></span></span>
+      <span style="width:34px; height:34px; border-radius:50%; background:conic-gradient(#E5243B 0 5.9%,#DDA63A 0 11.8%,#4C9F38 0 17.6%,#C5192D 0 23.5%,#FF3A21 0 29.4%,#26BDE2 0 35.3%,#FCC30B 0 41.2%,#A21942 0 47.1%,#FD6925 0 52.9%,#DD1367 0 58.8%,#FD9D24 0 64.7%,#BF8B2E 0 70.6%,#3F7E44 0 76.5%,#0A97D9 0 82.4%,#56C02B 0 88.2%,#00689D 0 94.1%,#19486A 0 100%); -webkit-mask:radial-gradient(circle, transparent 50%, #000 52%); mask:radial-gradient(circle, transparent 50%, #000 52%);"></span>
+    </button>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+    <nav style="display:flex; gap:clamp(16px,2.4vw,34px);">
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5"><button onClick="{{ n.go }}" style="border:0; background:transparent; padding:6px 0; cursor:pointer; font-family:'Archivo',sans-serif; font-weight:600; font-size:14px; white-space:nowrap; color:{{ n.c }}; box-shadow:inset 0 -2px 0 {{ n.line }};">{{ n.t }}</button></sc-for>
+    </nav>
+    <span style="flex:1;"></span>
+    <span aria-label="Search" style="flex:none; width:40px; height:40px; border-radius:50%; border:1px solid #E2E2E2; display:flex; align-items:center; justify-content:center;"><span style="width:12px; height:12px; border:2px solid #0A0A0A; border-radius:50%; position:relative; top:-1px; left:-1px; box-shadow:5px 5px 0 -4px #0A0A0A;"></span></span>
+    <span style="flex:none; white-space:nowrap; padding:11px 20px; border-radius:999px; background:#0A0A0A; color:#FFFFFF; font-weight:700; font-size:13px; letter-spacing:0.02em;">Act now →</span>
+    </sc-if>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}"><span style="flex:1;"></span><button onClick="{{ toggleMenu }}" style="width:44px; height:44px; border:0; border-radius:50%; background:#0A0A0A; color:#FFFFFF; font-size:16px;">{{ menuIcon }}</button></sc-if>
+  </div>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; flex-direction:column; padding:8px 20px 24px;"><sc-for list="{{ nav }}" as="n" hint-placeholder-count="5"><button onClick="{{ n.go }}" style="text-align:left; border:0; border-bottom:1px solid #EFEFEF; background:transparent; padding:16px 0; font-family:'Archivo',sans-serif; font-weight:700; font-size:22px; letter-spacing:-0.02em; color:{{ n.c }};">{{ n.t }}</button></sc-for><span style="margin-top:16px; align-self:flex-start; padding:12px 22px; border-radius:999px; background:#0A0A0A; color:#FFFFFF; font-weight:700; font-size:14px;">Act now →</span></div>
+  </sc-if>
+</header>
+
+<sc-if value="{{ pHome }}" hint-placeholder-val="{{ true }}">
+  <section style="position:relative; height:{{ heroH }}; background:#0A0A0A url('assets/cas/og/home-hero.jpg') center / cover; color:#FFFFFF; display:flex; align-items:flex-end;">
+    <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,10,10,0.15) 0%, rgba(10,10,10,0.35) 45%, rgba(10,10,10,0.88) 100%);"></div>
+    <div style="position:relative; max-width:1280px; width:100%; margin:0 auto; padding:0 clamp(16px,4vw,48px) clamp(32px,5vw,64px); box-sizing:border-box; display:flex; flex-direction:column; gap:clamp(16px,2vw,24px);">
+      <span style="font-size:12px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#BFE6F7;">UN Climate Action Summit · 23 Sept 2019 · New York</span>
+      <h1 style="margin:0; font-weight:800; font-size:clamp(48px,8.4vw,128px); line-height:0.9; letter-spacing:-0.045em; max-width:11ch;">A race we can win.</h1>
+      <p style="margin:0; max-width:46ch; font-size:clamp(15px,1.4vw,19px); line-height:1.5; color:#E4E4E4;">Leaders came with plans, not speeches. Here is what they committed to.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:4px;">
+        <button onClick="{{ goOut }}" style="border:0; cursor:pointer; padding:14px 24px; border-radius:999px; background:#FFFFFF; color:#0A0A0A; font-family:'Archivo',sans-serif; font-weight:700; font-size:14px;">See the outcomes →</button>
+        <span style="padding:14px 24px; border-radius:999px; border:1px solid rgba(255,255,255,0.5); color:#FFFFFF; font-weight:600; font-size:14px;">▶ Watch the opening</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-bottom:1px solid #EAEAEA;">
+    <div style="max-width:1280px; margin:0 auto; box-sizing:border-box; padding:0 clamp(16px,4vw,48px); display:grid; grid-template-columns:{{ cols3s }};">
+      <sc-for list="{{ stats }}" as="s" hint-placeholder-count="3"><div style="display:flex; flex-direction:column; gap:8px; padding:clamp(24px,3vw,40px) clamp(12px,2vw,28px) clamp(24px,3vw,40px) {{ s.pl }}; border-right:{{ s.rule }};"><span style="font-weight:800; font-size:clamp(44px,5.6vw,80px); line-height:0.9; letter-spacing:-0.05em; color:{{ s.c }};">{{ s.n }}</span><span style="font-size:14px; line-height:1.45; color:#555555; max-width:26ch;">{{ s.t }}</span></div></sc-for>
+    </div>
+  </section>
+
+  <section style="max-width:1280px; margin:0 auto; box-sizing:border-box; padding:clamp(56px,7vw,112px) clamp(16px,4vw,48px) clamp(32px,4vw,56px); width:100%; box-sizing:border-box; display:flex; flex-direction:column; gap:clamp(24px,3vw,40px);">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap;">
+      <div style="display:flex; flex-direction:column; gap:12px;"><span style="font-size:12px; font-weight:600; letter-spacing:0.14em; color:#009EDB;">01 — PRESS</span><h2 style="margin:0; font-weight:800; font-size:clamp(32px,4vw,56px); line-height:0.95; letter-spacing:-0.035em;">What was announced.</h2></div>
+      <span style="font-weight:600; font-size:14px; border-bottom:1.5px solid #0A0A0A; padding-bottom:2px;">All releases →</span>
+    </div>
+    <div style="display:flex; flex-direction:column; border-top:1px solid #0A0A0A;">
+      <sc-for list="{{ press }}" as="p" hint-placeholder-count="3"><a href="#" style="display:grid; grid-template-columns:{{ pressCols }}; gap:clamp(8px,2vw,32px); align-items:baseline; padding:clamp(18px,2.2vw,28px) 0; border-bottom:1px solid #E2E2E2; color:#0A0A0A; transition:padding .25s ease;" style-hover="padding-left:12px; color:#0A0A0A;"><span style="font-size:13px; color:#777777; white-space:nowrap;">{{ p.d }}</span><span style="display:flex; flex-direction:column; gap:6px;"><b style="font-size:clamp(18px,1.8vw,24px); font-weight:700; line-height:1.2; letter-spacing:-0.015em; text-wrap:pretty;">{{ p.t }}</b><span style="font-size:14px; line-height:1.55; color:#666666; max-width:68ch;">{{ p.x }}</span></span><span style="display:{{ arrowD }}; justify-self:end; font-size:20px; color:#009EDB;">→</span></a></sc-for>
+    </div>
+  </section>
+
+  <section style="max-width:1280px; margin:0 auto; box-sizing:border-box; padding:clamp(40px,5vw,72px) clamp(16px,4vw,48px); width:100%; box-sizing:border-box;">
+    <div style="display:flex; flex-direction:column; align-items:center; gap:clamp(20px,2.4vw,28px); text-align:center;">
+      <span style="font-size:12px; font-weight:600; letter-spacing:0.14em; color:#009EDB;">02 — INITIATIVES</span>
+      <h2 style="margin:0; max-width:18ch; font-weight:800; font-size:clamp(32px,4vw,56px); line-height:0.95; letter-spacing:-0.035em;">28 initiatives. Every region. One goal.</h2>
+      <p style="margin:0; max-width:52ch; font-size:clamp(15px,1.3vw,17px); line-height:1.6; color:#555555;">1.5°C needs every actor across society. Tap a region to see who is leading.</p>
+      <div style="display:grid; grid-template-columns:{{ cols2 }}; gap:clamp(20px,3vw,48px); align-items:center; width:100%; margin-top:8px; padding:clamp(16px,2.4vw,32px); border-radius:24px; background:#F6F7F8; box-sizing:border-box;">
+        <iframe id="cas-map" src="cas-map.html" title="Interactive world map of summit initiatives" style="display:block; width:100%; aspect-ratio:2 / 1.05; border:0; background:transparent;"></iframe>
+        <div style="display:flex; flex-direction:column; gap:14px; text-align:left;">
+          <span style="font-size:12px; letter-spacing:0.12em; color:#777777; font-weight:600;">{{ regionKicker }}</span>
+          <b style="font-weight:800; font-size:clamp(28px,3.2vw,44px); line-height:0.95; letter-spacing:-0.035em;">{{ regionName }}</b>
+          <div style="display:flex; flex-direction:column; border-top:1px solid #DADADA;"><sc-for list="{{ regionItems }}" as="it" hint-placeholder-count="3"><span style="display:flex; gap:10px; align-items:baseline; padding:10px 0; border-bottom:1px solid #DADADA; font-size:15px; line-height:1.4;"><span style="color:#009EDB;">→</span>{{ it }}</span></sc-for></div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;"><sc-for list="{{ regions }}" as="r" hint-placeholder-count="6"><button onClick="{{ r.pick }}" style="border:1px solid {{ r.chipLine }}; border-radius:999px; padding:7px 13px; background:{{ r.chipBg }}; color:{{ r.chipInk }}; font-family:'Archivo',sans-serif; font-size:12px; font-weight:600; white-space:nowrap; cursor:pointer;">{{ r.name }}</button></sc-for></div>
+        </div>
+      </div>
+      <span style="padding:14px 24px; border-radius:999px; background:#0A0A0A; color:#FFFFFF; font-weight:700; font-size:14px;">Open the Global Climate Action portal →</span>
+    </div>
+  </section>
+
+  <section style="background:#0A0A0A; color:#FFFFFF;">
+    <div style="max-width:1280px; margin:0 auto; box-sizing:border-box; padding:clamp(56px,7vw,112px) clamp(16px,4vw,48px); display:flex; flex-direction:column; gap:clamp(24px,3vw,40px);">
+      <div style="display:flex; flex-direction:column; gap:12px;"><span style="font-size:12px; font-weight:600; letter-spacing:0.14em; color:#009EDB;">03 — GO DEEPER</span><h2 style="margin:0; font-weight:800; font-size:clamp(32px,4vw,56px); line-height:0.95; letter-spacing:-0.035em; max-width:16ch;">Know it. Back it. Act on it.</h2></div>
+      <div style="display:grid; grid-template-columns:{{ cols3 }}; gap:clamp(12px,1.6vw,20px);">
+        <sc-for list="{{ reports }}" as="r" hint-placeholder-count="3"><a href="#" style="display:flex; flex-direction:column; justify-content:space-between; gap:40px; min-height:clamp(220px,22vw,300px); padding:clamp(22px,2.4vw,32px); border-radius:20px; background:#161616; color:#FFFFFF; border-top:4px solid {{ r.bg }}; transition:background .25s ease, transform .25s ease;" style-hover="background:#1F1F1F; transform:translateY(-4px); color:#FFFFFF;"><span style="display:flex; flex-direction:column; gap:22px;"><span style="font-size:13px; font-weight:600; color:{{ r.bg }};">{{ r.n }}</span>
+<sc-if value="{{ r.i1 }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 120 56" width="132" height="62" fill="none" stroke="{{ r.bg }}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:block; opacity:0.75;"><rect x="8" y="10" width="30" height="40" rx="3"/><path d="M14 20h18M14 27h18M14 34h11"/><path d="M50 48V34M62 48V24M74 48V30M86 48V14" stroke-width="5"/><path d="M46 50h50" opacity="0.5"/></svg></sc-if>
+<sc-if value="{{ r.i2 }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 120 56" width="132" height="62" fill="none" stroke="{{ r.bg }}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:block; opacity:0.75;"><path d="M10 34c0-8 6-14 14-14h6l26-12v40L30 36h-6c-8 0-14-6-14-2z"/><path d="M24 36l4 14h8l-3-13"/><path d="M68 18c5 3 5 17 0 20M78 12c9 6 9 26 0 32M88 6c13 9 13 35 0 44" opacity="0.7"/></svg></sc-if>
+<sc-if value="{{ r.i3 }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 120 56" width="132" height="62" fill="none" stroke="{{ r.bg }}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:block; opacity:0.75;"><path d="M6 46h108" opacity="0.4"/><path d="M6 44c14-2 22-4 32-8s16-4 24-10 14-8 22-14 14-6 24-8"/><circle cx="108" cy="4" r="3" fill="{{ r.bg }}" stroke="none"/><path d="M14 8v26M10 30a5 5 0 1 0 8 0" opacity="0.8"/></svg></sc-if>
+</span><span style="display:flex; flex-direction:column; gap:12px;"><b style="font-weight:800; font-size:clamp(30px,3vw,42px); line-height:0.95; letter-spacing:-0.035em;">{{ r.t1 }}</b><span style="font-size:14px; line-height:1.55; color:#A8A8A8; max-width:30ch;">{{ r.x }}</span><span style="font-weight:600; font-size:14px; color:#FFFFFF;">Read more →</span></span></a></sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1280px; margin:0 auto; box-sizing:border-box; padding:clamp(56px,7vw,112px) clamp(16px,4vw,48px) clamp(40px,5vw,72px); width:100%; box-sizing:border-box; display:flex; flex-direction:column; gap:clamp(24px,3vw,40px);">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap;">
+      <div style="display:flex; flex-direction:column; gap:12px;"><span style="font-size:12px; font-weight:600; letter-spacing:0.14em; color:#009EDB;">04 — NEWS</span><h2 style="margin:0; font-weight:800; font-size:clamp(32px,4vw,56px); line-height:0.95; letter-spacing:-0.035em;">Latest on climate.</h2></div>
+      <span style="font-weight:600; font-size:14px; border-bottom:1.5px solid #0A0A0A; padding-bottom:2px;">More news →</span>
+    </div>
+    <div style="display:grid; grid-template-columns:{{ cols3 }}; gap:clamp(24px,2.6vw,36px);">
+      <sc-for list="{{ news }}" as="n" hint-placeholder-count="3"><a href="#" style="display:flex; flex-direction:column; gap:16px; color:#0A0A0A;" style-hover="color:#0A0A0A; opacity:0.85;">
+          <span style="display:block; border-radius:16px; overflow:hidden;"><img src="{{ n.img }}" alt="" style="display:block; width:100%; aspect-ratio:4 / 3; object-fit:cover;"></span>
+          <span style="display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; font-size:12px; font-weight:600;"><span style="white-space:nowrap; display:flex; align-items:center; gap:6px; letter-spacing:0.04em; text-transform:uppercase;"><span style="width:8px; height:8px; border-radius:50%; background:{{ n.tagBg }};"></span>{{ n.tag }}</span><span style="color:#888888; font-weight:500; white-space:nowrap;">{{ n.d }} · {{ n.read }}</span></span>
+          <b style="font-size:clamp(19px,1.6vw,22px); font-weight:700; line-height:1.2; letter-spacing:-0.02em; text-wrap:pretty;">{{ n.t }}</b>
+          <span style="font-size:14px; line-height:1.55; color:#666666; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">{{ n.x }}</span>
+        </a></sc-for>
+    </div>
+  </section>
+
+  <section style="max-width:1280px; margin:0 auto; box-sizing:border-box; padding:0 clamp(16px,4vw,48px) clamp(56px,7vw,112px); width:100%; box-sizing:border-box; display:flex; flex-direction:column; gap:clamp(24px,3vw,40px);">
+    <div style="display:flex; flex-direction:column; gap:12px; padding-top:clamp(40px,5vw,72px); border-top:1px solid #EAEAEA;"><span style="font-size:12px; font-weight:600; letter-spacing:0.14em; color:#009EDB;">05 — EVENTS</span><h2 style="margin:0; font-weight:800; font-size:clamp(32px,4vw,56px); line-height:0.95; letter-spacing:-0.035em;">Where it goes next.</h2></div>
+    <div style="display:grid; grid-template-columns:{{ cols2 }}; gap:clamp(16px,2vw,24px);">
+      <sc-for list="{{ events }}" as="e" hint-placeholder-count="2"><a href="#" style="position:relative; display:flex; align-items:flex-end; min-height:clamp(280px,30vw,400px); border-radius:20px; overflow:hidden; color:#FFFFFF; background:#0A0A0A url('{{ e.img }}') center / cover;" style-hover="color:#FFFFFF;">
+          <span style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,0.82) 100%);"></span>
+          <span style="position:absolute; top:16px; left:16px; display:flex; flex-direction:column; align-items:center; min-width:56px; padding:8px 10px; border-radius:14px; background:#FFFFFF; color:#0A0A0A;"><span style="font-size:11px; font-weight:700; letter-spacing:0.08em; color:{{ e.c }};">{{ e.mon }}</span><span style="font-size:26px; font-weight:800; line-height:1; letter-spacing:-0.03em;">{{ e.day1 }}</span></span>
+          <span style="position:relative; display:flex; flex-direction:column; gap:6px; padding:clamp(18px,2.4vw,28px);">
+            <span style="font-size:13px; color:#D0D0D0;">{{ e.span }} · {{ e.where }}</span>
+            <b style="font-size:clamp(22px,2.2vw,30px); font-weight:800; line-height:1.05; letter-spacing:-0.03em;">{{ e.t }}</b>
+            <span style="font-size:14px; line-height:1.5; color:#D0D0D0; max-width:46ch;">{{ e.x }}</span>
+          </span>
+        </a></sc-for>
+    </div>
+  </section>
+</sc-if>
+
+<sc-if value="{{ pInner }}" hint-placeholder-val="{{ false }}">
+  <section style="position:relative; height:{{ innerHeroH }}; background:#0A0A0A url('{{ innerHero }}') center / cover; color:#FFFFFF; display:flex; align-items:flex-end;">
+    <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,10,10,0.1) 30%, rgba(10,10,10,0.8) 100%);"></div>
+    <div style="position:relative; max-width:1280px; width:100%; margin:0 auto; padding:0 clamp(16px,4vw,48px) clamp(24px,4vw,48px); box-sizing:border-box; display:flex; flex-direction:column; gap:10px;">
+      <span style="font-size:12px; font-weight:600; letter-spacing:0.14em; color:#BFE6F7;">ABOUT THE SUMMIT</span>
+      <h1 style="margin:0; font-weight:800; font-size:clamp(36px,5.6vw,80px); line-height:0.92; letter-spacing:-0.04em; max-width:16ch;">{{ innerTitle }}</h1>
+    </div>
+  </section>
+  <div style="max-width:1280px; margin:0 auto; box-sizing:border-box; padding:clamp(32px,5vw,72px) clamp(16px,4vw,48px); width:100%; box-sizing:border-box; display:grid; grid-template-columns:{{ sideCols }}; gap:clamp(24px,4vw,64px); align-items:start;">
+    <aside style="display:flex; flex-direction:column; position:{{ sidePos }}; top:96px; border-top:1px solid #0A0A0A;">
+      <sc-for list="{{ side }}" as="s" hint-placeholder-count="4">
+        <div style="display:flex; flex-direction:column; border-bottom:1px solid #E2E2E2;">
+          <button onClick="{{ s.go }}" style="display:flex; justify-content:space-between; align-items:center; gap:12px; text-align:left; border:0; background:transparent; padding:16px 0; cursor:pointer; font-family:'Archivo',sans-serif; font-weight:{{ s.w }}; font-size:15px; color:{{ s.c }};"><span>{{ s.t }}</span><span style="color:#009EDB;">{{ s.arrow }}</span></button>
+          <sc-if value="{{ s.showText }}" hint-placeholder-val="{{ false }}"><div style="padding:0 0 18px; font-size:14px; line-height:1.6; color:#555555;">Global emissions are at record levels and not yet peaking. The last four years were the hottest on record. Sea levels are rising and reefs are dying.</div></sc-if>
+          <sc-if value="{{ s.showSub }}" hint-placeholder-val="{{ false }}"><div style="display:flex; flex-direction:column; gap:2px; padding:0 0 14px;"><sc-for list="{{ teamSub }}" as="t" hint-placeholder-count="4"><span style="padding:7px 0 7px 14px; border-left:2px solid {{ t.line }}; font-weight:{{ t.w }}; font-size:13px; color:{{ t.c }};">{{ t.t }}</span></sc-for></div></sc-if>
+        </div>
+      </sc-for>
+    </aside>
+    <main style="min-width:0; display:flex; flex-direction:column; gap:24px;">
+      <sc-if value="{{ pAbout }}" hint-placeholder-val="{{ false }}">
+        <p style="margin:0; font-weight:700; font-size:clamp(22px,2.4vw,32px); line-height:1.2; letter-spacing:-0.025em; max-width:28ch; text-wrap:pretty;">Climate change is already disrupting economies and lives. The solutions exist now.</p>
+        <div style="display:flex; flex-direction:column; gap:16px; font-size:16px; line-height:1.7; color:#333333; max-width:66ch;">
+          <p style="margin:0;">Affordable, scalable solutions let us leapfrog to cleaner, more resilient economies. If we act now, we can cut carbon emissions within 12 years and hold warming to well below 2°C, and even 1.5°C, as the latest science asks.</p>
+          <p style="margin:0;">The Secretary-General is calling on leaders to come to New York on 23 September with <b style="color:#0A0A0A;">concrete, realistic plans to enhance their nationally determined contributions by 2020, cut emissions 45 per cent over the next decade, and reach net zero by 2050.</b></p>
+        </div>
+        <blockquote style="margin:16px 0; padding:0 0 0 clamp(18px,2vw,28px); border-left:4px solid #009EDB; display:flex; flex-direction:column; gap:14px;"><span style="font-weight:700; font-size:clamp(20px,2.2vw,30px); line-height:1.2; letter-spacing:-0.02em; max-width:30ch;">“I want to hear how we are going to stop the increase in emissions by 2020, and reach net zero by mid-century.”</span><span style="font-size:13px; color:#666666;"><b style="color:#0A0A0A;">António Guterres</b> · Secretary-General</span></blockquote>
+        <p style="margin:0; font-size:16px; line-height:1.7; color:#333333; max-width:66ch;">The Summit brings together governments, the private sector, civil society and local authorities to develop ambitious solutions across six areas, from renewable energy to resilient cities to finance.</p>
+      </sc-if>
+      <sc-if value="{{ pPort }}" hint-placeholder-val="{{ false }}">
+        <p style="margin:0; font-weight:700; font-size:clamp(22px,2.4vw,32px); line-height:1.2; letter-spacing:-0.025em; max-width:30ch; text-wrap:pretty;">Nine portfolios with the highest potential to curb emissions and build resilience.</p>
+        <img src="assets/cas/og/portfolios-illus.jpg" alt="Illustration of the action areas" style="display:block; width:100%; height:auto; border-radius:16px;">
+        <div style="display:grid; grid-template-columns:{{ cols2 }}; gap:clamp(10px,1.4vw,14px);">
+          <sc-for list="{{ ports }}" as="p" hint-placeholder-count="9"><a href="#" style="display:flex; flex-direction:column; gap:10px; padding:clamp(18px,2vw,24px); border-radius:16px; background:{{ p.bg }}; color:#0A0A0A; transition:transform .2s ease;" style-hover="transform:translateY(-3px); color:#0A0A0A;"><span style="font-size:12px; font-weight:600; color:#666666;">{{ p.n }}</span><b style="font-size:19px; font-weight:700; line-height:1.2; letter-spacing:-0.02em;">{{ p.t }}</b><span style="font-size:14px; line-height:1.55; color:#444444;">{{ p.x }}</span><span style="margin-top:auto; font-size:13px; font-weight:600;">Read more →</span></a></sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ pAdv }}" hint-placeholder-val="{{ false }}">
+        <p style="margin:0; font-weight:700; font-size:clamp(22px,2.4vw,32px); line-height:1.2; letter-spacing:-0.025em; max-width:28ch;">Voices that carry the message further.</p>
+        <div style="display:grid; grid-template-columns:{{ cols4 }}; gap:clamp(12px,1.6vw,20px);">
+          <sc-for list="{{ people }}" as="p" hint-placeholder-count="4"><div style="display:flex; flex-direction:column; gap:12px;"><img src="{{ p.img }}" alt="{{ p.n }}" style="display:block; width:100%; aspect-ratio:4 / 5; object-fit:cover; border-radius:16px; filter:grayscale(1); transition:filter .3s ease;" style-hover="filter:grayscale(0);"><span style="display:flex; flex-direction:column; gap:4px;"><b style="font-size:15px; font-weight:700; letter-spacing:-0.01em;">{{ p.nm }}</b><span style="font-size:13px; color:#666666; line-height:1.4;">{{ p.r }}</span></span></div></sc-for>
+        </div>
+      </sc-if>
+    </main>
+  </div>
+</sc-if>
+
+<sc-if value="{{ pNews }}" hint-placeholder-val="{{ false }}">
+  <section style="position:relative; height:{{ innerHeroH }}; background:#0A0A0A url('assets/cas/web/newsroom-hero.jpg') center / cover; color:#FFFFFF; display:flex; align-items:flex-end;">
+    <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,10,10,0.1) 30%, rgba(10,10,10,0.8) 100%);"></div>
+    <div style="position:relative; max-width:1280px; width:100%; margin:0 auto; padding:0 clamp(16px,4vw,48px) clamp(24px,4vw,48px); box-sizing:border-box; display:flex; flex-direction:column; gap:10px;">
+      <span style="font-size:12px; font-weight:600; letter-spacing:0.14em; color:#BFE6F7;">NEWS / MEDIA</span>
+      <h1 style="margin:0; font-weight:800; font-size:clamp(36px,5.6vw,80px); line-height:0.92; letter-spacing:-0.04em;">Newsroom.</h1>
+    </div>
+  </section>
+  <div style="max-width:1280px; margin:0 auto; box-sizing:border-box; padding:clamp(40px,5vw,80px) clamp(16px,4vw,48px); width:100%; box-sizing:border-box; display:flex; flex-direction:column; gap:clamp(48px,6vw,88px);">
+    <section style="display:flex; flex-direction:column; gap:clamp(20px,2.4vw,32px);">
+      <div style="display:flex; flex-direction:column; gap:12px;"><span style="font-size:12px; font-weight:600; letter-spacing:0.14em; color:#009EDB;">01 — PRESS RELEASES</span><h2 style="margin:0; font-weight:800; font-size:clamp(30px,3.6vw,48px); line-height:0.95; letter-spacing:-0.035em;">On the record.</h2></div>
+      <div style="display:flex; flex-direction:column; border-top:1px solid #0A0A0A;">
+        <sc-for list="{{ press6 }}" as="p" hint-placeholder-count="6"><a href="#" style="display:grid; grid-template-columns:{{ pressCols }}; gap:clamp(8px,2vw,32px); align-items:baseline; padding:clamp(16px,2vw,22px) 0; border-bottom:1px solid #E2E2E2; color:#0A0A0A; transition:padding .25s ease;" style-hover="padding-left:12px; color:#0A0A0A;"><span style="font-size:13px; color:#777777; white-space:nowrap;">{{ p.d }}</span><span style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;"><b style="font-size:clamp(17px,1.6vw,21px); font-weight:700; line-height:1.25; letter-spacing:-0.015em;">{{ p.t }}</b><sc-if value="{{ p.youth }}" hint-placeholder-val="{{ false }}"><span style="padding:3px 9px; border-radius:999px; background:#FCC30B; font-weight:700; font-size:11px; letter-spacing:0.04em;">FOCUS ON YOUTH</span></sc-if></span><span style="display:{{ arrowD }}; justify-self:end; font-size:20px; color:#009EDB;">→</span></a></sc-for>
+      </div>
+    </section>
+    <section style="display:grid; grid-template-columns:{{ cols2 }}; gap:clamp(28px,4vw,64px); align-items:start;">
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <div style="display:flex; flex-direction:column; gap:12px;"><span style="font-size:12px; font-weight:600; letter-spacing:0.14em; color:#009EDB;">02 — VIDEO</span><h2 style="margin:0; font-weight:800; font-size:clamp(30px,3.6vw,48px); line-height:0.95; letter-spacing:-0.035em;">Watch.</h2></div>
+        <a href="#" style="display:flex; flex-direction:column; gap:14px; color:#0A0A0A;" style-hover="color:#0A0A0A;"><span style="position:relative; display:block; border-radius:16px; overflow:hidden;"><img src="assets/cas/og/newsroom-vid.jpg" alt="UN Chief with youth in New Zealand" style="display:block; width:100%; aspect-ratio:16 / 9; object-fit:cover;"><span style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:64px; height:64px; border-radius:50%; background:rgba(255,255,255,0.95); display:flex; align-items:center; justify-content:center; font-size:20px; padding-left:4px; box-sizing:border-box;">▶</span><span style="position:absolute; left:12px; top:12px; padding:4px 10px; border-radius:999px; background:#FCC30B; font-weight:700; font-size:11px; letter-spacing:0.04em;">FOCUS ON YOUTH</span></span><span style="font-size:13px; color:#777777;">23 June 2019</span><b style="font-size:clamp(18px,1.7vw,22px); font-weight:700; line-height:1.25; letter-spacing:-0.015em;">UN Chief with youth in New Zealand: engaging youth in the Pacific on climate action</b></a>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <div style="display:flex; flex-direction:column; gap:12px;"><span style="font-size:12px; font-weight:600; letter-spacing:0.14em; color:#009EDB;">03 — SPEECHES</span><h2 style="margin:0; font-weight:800; font-size:clamp(30px,3.6vw,48px); line-height:0.95; letter-spacing:-0.035em;">In his words.</h2></div>
+        <blockquote style="margin:0; padding:clamp(22px,2.6vw,32px); border-radius:20px; background:#0A0A0A; color:#FFFFFF; display:flex; flex-direction:column; gap:16px;"><span style="font-weight:700; font-size:clamp(19px,1.9vw,24px); line-height:1.3; letter-spacing:-0.015em;">“I commit myself, and the entire United Nations, to this effort.”</span><span style="font-size:13px; color:#A8A8A8;"><b style="color:#FFFFFF;">António Guterres</b> · Secretary-General</span></blockquote>
+        <div style="display:flex; flex-direction:column; border-top:1px solid #0A0A0A;"><sc-for list="{{ speeches }}" as="s" hint-placeholder-count="3"><a href="#" style="display:flex; flex-direction:column; gap:4px; padding:14px 0; border-bottom:1px solid #E2E2E2; color:#0A0A0A;" style-hover="color:#009EDB;"><span style="font-size:12px; color:#777777;">{{ s.d }}</span><b style="font-size:15px; font-weight:600; line-height:1.35;">{{ s.t }}</b></a></sc-for></div>
+      </div>
+    </section>
+  </div>
+</sc-if>
+
+<sc-if value="{{ pX }}" hint-placeholder-val="{{ false }}">
+  <section style="position:relative; height:{{ innerHeroH }}; background:#0A0A0A url('{{ xHero }}') center / cover; color:#FFFFFF; display:flex; align-items:flex-end;">
+    <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,10,10,0.1) 30%, rgba(10,10,10,0.82) 100%);"></div>
+    <div style="position:relative; max-width:1280px; width:100%; margin:0 auto; box-sizing:border-box; padding:0 clamp(16px,4vw,48px) clamp(24px,4vw,48px); display:flex; flex-direction:column; gap:10px;">
+      <span style="font-size:12px; font-weight:600; letter-spacing:0.14em; color:#BFE6F7;">{{ xKicker }}</span>
+      <h1 style="margin:0; font-weight:800; font-size:clamp(36px,5.6vw,80px); line-height:0.92; letter-spacing:-0.04em; max-width:16ch;">{{ xTitle }}</h1>
+    </div>
+  </section>
+</sc-if>
+
+<sc-if value="{{ pOut }}" hint-placeholder-val="{{ false }}">
+  <div style="max-width:1280px; margin:0 auto; box-sizing:border-box; padding:clamp(40px,5vw,80px) clamp(16px,4vw,48px); width:100%; display:flex; flex-direction:column; gap:clamp(28px,3.4vw,48px);">
+    <div style="display:grid; grid-template-columns:{{ cols4 }}; border-top:1px solid #0A0A0A; border-bottom:1px solid #EAEAEA;">
+      <sc-for list="{{ outStats }}" as="s" hint-placeholder-count="4"><div style="display:flex; flex-direction:column; gap:8px; padding:clamp(20px,2.4vw,32px) clamp(12px,1.6vw,20px) clamp(20px,2.4vw,32px) 0;"><span style="font-weight:800; font-size:clamp(36px,4.4vw,64px); line-height:0.9; letter-spacing:-0.05em; color:{{ s.c }};">{{ s.n }}</span><span style="font-size:13px; line-height:1.45; color:#555555; max-width:24ch;">{{ s.t }}</span></div></sc-for>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px;"><span style="font-size:12px; font-weight:600; letter-spacing:0.14em; color:#009EDB;">01 — COMMITMENTS</span><h2 style="margin:0; font-weight:800; font-size:clamp(30px,3.6vw,48px); line-height:0.95; letter-spacing:-0.035em;">Filter by action area.</h2></div>
+    <div class="og-s" style="display:flex; gap:8px; overflow-x:auto; padding-bottom:4px;"><sc-for list="{{ areas }}" as="a" hint-placeholder-count="7"><button onClick="{{ a.pick }}" style="flex:none; border:1px solid {{ a.line }}; border-radius:999px; padding:9px 16px; background:{{ a.bg }}; color:{{ a.ink }}; font-family:'Archivo',sans-serif; font-size:13px; font-weight:600; white-space:nowrap; cursor:pointer;">{{ a.t }} <span style="opacity:0.6;">{{ a.count }}</span></button></sc-for></div>
+    <div style="display:flex; flex-direction:column; border-top:1px solid #0A0A0A;">
+      <sc-for list="{{ outList }}" as="o" hint-placeholder-count="4">
+        <div style="border-bottom:1px solid #E2E2E2;">
+          <button onClick="{{ o.toggle }}" style="width:100%; display:grid; grid-template-columns:{{ outCols }}; gap:clamp(8px,2vw,32px); align-items:center; text-align:left; border:0; background:transparent; padding:clamp(16px,2vw,24px) 0; cursor:pointer; font-family:'Archivo',sans-serif; color:#0A0A0A;">
+            <span style="display:{{ arrowD }}; align-items:center; gap:8px; font-size:12px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase;"><span style="width:8px; height:8px; border-radius:50%; background:{{ o.c }};"></span>{{ o.area }}</span>
+            <b style="font-size:clamp(17px,1.7vw,22px); font-weight:700; line-height:1.25; letter-spacing:-0.015em;">{{ o.t }}</b>
+            <span style="justify-self:end; width:36px; height:36px; border-radius:50%; border:1px solid #DADADA; display:flex; align-items:center; justify-content:center; font-size:18px; background:{{ o.btnBg }}; color:{{ o.btnInk }};">{{ o.icon }}</span>
+          </button>
+          <sc-if value="{{ o.open }}" hint-placeholder-val="{{ false }}"><div style="display:grid; grid-template-columns:{{ outCols }}; gap:clamp(8px,2vw,32px); padding:0 0 clamp(18px,2.2vw,28px);"><span style="display:{{ arrowD }};"></span><span style="display:flex; flex-direction:column; gap:12px; font-size:15px; line-height:1.6; color:#444444; max-width:62ch;">{{ o.x }}<span style="display:flex; flex-wrap:wrap; gap:6px;"><sc-for list="{{ o.who }}" as="w" hint-placeholder-count="2"><span style="padding:5px 11px; border-radius:999px; background:#F2F3F4; font-size:12px; font-weight:600; color:#333333;">{{ w }}</span></sc-for></span></span></div></sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ pEv }}" hint-placeholder-val="{{ false }}">
+  <div style="max-width:1280px; margin:0 auto; box-sizing:border-box; padding:clamp(40px,5vw,80px) clamp(16px,4vw,48px); width:100%; display:flex; flex-direction:column; gap:clamp(28px,3.4vw,48px);">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap;">
+      <div style="display:flex; flex-direction:column; gap:12px;"><span style="font-size:12px; font-weight:600; letter-spacing:0.14em; color:#009EDB;">01 — CALENDAR 2019</span><h2 style="margin:0; font-weight:800; font-size:clamp(30px,3.6vw,48px); line-height:0.95; letter-spacing:-0.035em;">The road to and from New York.</h2></div>
+      <div style="display:flex; gap:2px; padding:4px; border-radius:999px; background:#F2F3F4;"><sc-for list="{{ evTabs }}" as="t" hint-placeholder-count="4"><button onClick="{{ t.pick }}" style="border:0; border-radius:999px; padding:8px 14px; background:{{ t.bg }}; color:{{ t.ink }}; font-family:'Archivo',sans-serif; font-size:13px; font-weight:600; white-space:nowrap; cursor:pointer;">{{ t.t }}</button></sc-for></div>
+    </div>
+    <div style="display:grid; grid-template-columns:{{ evGrid }}; gap:clamp(20px,3vw,48px); align-items:start;">
+      <div style="display:flex; flex-direction:column; border-top:1px solid #0A0A0A;">
+        <sc-for list="{{ evList }}" as="e" hint-placeholder-count="5"><button onClick="{{ e.pick }}" style="display:grid; grid-template-columns:64px minmax(0,1fr) 24px; gap:16px; align-items:center; text-align:left; border:0; border-bottom:1px solid #E2E2E2; background:{{ e.rowBg }}; padding:20px 0; cursor:pointer; font-family:'Archivo',sans-serif; color:#0A0A0A; box-shadow:inset {{ e.bar }} 0 0 #0A0A0A; transition:box-shadow .2s ease;">
+          <span style="display:flex; flex-direction:column; align-items:flex-start; gap:4px; color:{{ e.tileInk }};"><span style="font-size:11px; font-weight:600; letter-spacing:0.12em; color:#777777;">{{ e.mon }}</span><span style="font-size:36px; font-weight:800; line-height:0.85; letter-spacing:-0.05em;">{{ e.day }}</span></span>
+          <span style="display:flex; flex-direction:column; gap:4px; min-width:0;"><b style="font-size:17px; font-weight:700; line-height:1.2; letter-spacing:-0.01em;">{{ e.t }}</b><span style="font-size:13px; color:#777777;">{{ e.where }} · {{ e.type }}</span></span>
+          <span style="color:#009EDB; font-size:18px;">{{ e.arrow }}</span>
+        </button></sc-for>
+      </div>
+      <div style="position:{{ sidePos }}; top:96px; display:flex; flex-direction:column; gap:20px; padding-left:{{ evPadL }}; border-left:{{ evRule }};">
+        <span style="font-size:12px; font-weight:600; letter-spacing:0.14em; color:#777777;">{{ evSel.mon }} 2019 — <span style="color:{{ evSel.c }};">{{ evSel.typeU }}</span></span>
+        <span style="font-weight:800; font-size:clamp(120px,14vw,200px); line-height:0.78; letter-spacing:-0.07em; color:#0A0A0A;">{{ evSel.day }}</span>
+        <b style="font-weight:800; font-size:clamp(26px,2.8vw,38px); line-height:0.98; letter-spacing:-0.035em; max-width:14ch;">{{ evSel.t }}</b>
+        <span style="font-size:15px; font-weight:600; color:#0A0A0A;">{{ evSel.when }} · {{ evSel.where }}</span>
+        <p style="margin:0; font-size:16px; line-height:1.6; color:#555555; max-width:38ch;">{{ evSel.x }}</p>
+        <span style="align-self:flex-start; font-weight:700; font-size:14px; border-bottom:1.5px solid #0A0A0A; padding-bottom:2px;">Add to calendar →</span>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ pRep }}" hint-placeholder-val="{{ false }}">
+  <div style="max-width:1280px; margin:0 auto; box-sizing:border-box; padding:clamp(40px,5vw,80px) clamp(16px,4vw,48px); width:100%; display:flex; flex-direction:column; gap:clamp(28px,3.4vw,48px);">
+    <div style="display:grid; grid-template-columns:{{ sideCols }}; gap:clamp(24px,4vw,64px); align-items:start;">
+      <aside style="display:flex; flex-direction:column; gap:16px; position:{{ sidePos }}; top:96px;">
+        <div style="display:flex; flex-direction:column; border-top:1px solid #0A0A0A;"><sc-for list="{{ chapters }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.pick }}" style="display:grid; grid-template-columns:28px minmax(0,1fr); gap:8px; text-align:left; border:0; border-bottom:1px solid #E2E2E2; background:transparent; padding:14px 0; cursor:pointer; font-family:'Archivo',sans-serif; color:{{ c.ink }};"><span style="font-size:12px; font-weight:600; color:{{ c.numC }}; padding-top:2px;">{{ c.n }}</span><span style="font-size:15px; font-weight:{{ c.w }}; line-height:1.3;">{{ c.t }}</span></button></sc-for></div>
+        <div style="height:4px; border-radius:2px; background:#EAEAEA; overflow:hidden;"><div style="height:100%; width:{{ repProgress }}; background:#009EDB; transition:width .4s ease;"></div></div>
+        <span style="align-self:flex-start; padding:12px 20px; border-radius:999px; background:#0A0A0A; color:#FFFFFF; font-weight:700; font-size:13px;">Download PDF ↓</span>
+      </aside>
+      <main style="min-width:0; display:flex; flex-direction:column; gap:24px;">
+        <span style="font-size:12px; font-weight:600; letter-spacing:0.14em; color:#009EDB;">{{ chap.kicker }}</span>
+        <h2 style="margin:0; font-weight:800; font-size:clamp(30px,3.8vw,52px); line-height:0.95; letter-spacing:-0.035em; max-width:18ch;">{{ chap.t }}</h2>
+        <p style="margin:0; font-weight:600; font-size:clamp(18px,1.8vw,23px); line-height:1.4; letter-spacing:-0.01em; max-width:44ch; color:#222222;">{{ chap.lead }}</p>
+        <div style="display:grid; grid-template-columns:{{ cols2 }}; gap:clamp(10px,1.4vw,14px);">
+          <sc-for list="{{ chap.points }}" as="p" hint-placeholder-count="4"><div style="display:flex; flex-direction:column; gap:10px; padding:clamp(18px,2vw,24px); border-radius:16px; background:#F6F7F8;"><span style="font-weight:800; font-size:clamp(28px,2.8vw,40px); line-height:0.9; letter-spacing:-0.04em; color:{{ p.c }};">{{ p.k }}</span><span style="font-size:14px; line-height:1.55; color:#444444;">{{ p.t }}</span></div></sc-for>
+        </div>
+        <div style="display:flex; justify-content:space-between; gap:12px; padding-top:20px; border-top:1px solid #EAEAEA;">
+          <button onClick="{{ chapPrev }}" style="border:1px solid #DADADA; border-radius:999px; padding:11px 18px; background:#FFFFFF; font-family:'Archivo',sans-serif; font-weight:600; font-size:13px; color:{{ chapPrevInk }}; cursor:pointer;">← Previous</button>
+          <button onClick="{{ chapNext }}" style="border:0; border-radius:999px; padding:11px 18px; background:#0A0A0A; color:#FFFFFF; font-family:'Archivo',sans-serif; font-weight:700; font-size:13px; cursor:pointer;">{{ chapNextLabel }}</button>
+        </div>
+      </main>
+    </div>
+  </div>
+</sc-if>
+
+<footer style="margin-top:auto; background:#0A0A0A; color:#FFFFFF;">
+  <div style="max-width:1280px; margin:0 auto; box-sizing:border-box; padding:clamp(48px,6vw,96px) clamp(16px,4vw,48px) 24px; display:flex; flex-direction:column; gap:clamp(32px,4vw,56px);">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap;">
+      <h2 style="margin:0; font-weight:800; font-size:clamp(36px,5.6vw,84px); line-height:0.9; letter-spacing:-0.045em; max-width:12ch;">The race is on. Bring a plan.</h2>
+      <span style="padding:16px 28px; border-radius:999px; background:#009EDB; color:#FFFFFF; font-weight:700; font-size:15px;">Make a commitment →</span>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-top:20px; border-top:1px solid #2A2A2A; font-size:12px; color:#8A8A8A;">
+      <span style="display:flex; align-items:center; gap:8px;"><span style="width:8px; height:8px; border-radius:50%; background:#009EDB;"></span>United Nations · Climate Action Summit 2019</span>
+      <span style="display:flex; flex-wrap:wrap; gap:16px;"><span>FAQ</span><span>Contact</span><span>Copyright</span><span>Fraud alert</span><span>Privacy</span><span>Terms</span></span>
+    </div>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { vw: window.innerWidth, page: 'home', menu: false, region: 0, area: 0, openO: 0, evTab: 0, ev: 2, chap: 0 };
+  componentDidMount() { this._rs = () => this.setState({ vw: window.innerWidth }); window.addEventListener('resize', this._rs); this._msg = (e) => { if (e.data && e.data.casRegionPick !== undefined) this.setState({ region: e.data.casRegionPick }); }; window.addEventListener('message', this._msg); }
+  componentWillUnmount() { window.removeEventListener('resize', this._rs); window.removeEventListener('message', this._msg); }
+  go(p) { this.setState({ page: p, menu: false }); window.scrollTo(0, 0); }
+  renderVals() {
+    const { vw, page, menu } = this.state;
+    const mob = vw < 860, tab = vw < 1000;
+    const navMap = [['About', 'about', ['about', 'portfolios', 'advocates']], ['Outcomes', 'outcomes', ['outcomes']], ['Events', 'events', ['events']], ['Newsroom', 'news', ['news']], ['Report', 'report', ['report']]];
+    const nav = navMap.map(([t, p, act]) => ({ t, c: act.includes(page) ? '#0A0A0A' : '#666666', line: act.includes(page) ? '#009EDB' : 'transparent', go: () => this.go(p) }));
+    const inner = ['about', 'portfolios', 'advocates'].includes(page);
+    const sideDef = [['Overview', 'about'], ['Action areas', 'portfolios'], ['Summit team', 'advocates'], ['2019 Programme', 'x']];
+    const side = sideDef.map(([t, p]) => { const on = p === page; return { t, c: on ? '#0A0A0A' : '#666666', w: on ? 700 : 500, arrow: on ? '●' : '→', bar: '0px', showText: on && p === 'about', showSub: on && p === 'advocates', go: () => p !== 'x' && this.go(p) }; });
+    const heroes = { about: 'assets/cas/og/about-hero.jpg', portfolios: 'assets/cas/og/portfolios-hero.jpg', advocates: 'assets/cas/og/advocates-hero.jpg' };
+    const titles = { about: 'UN Climate Action Summit 2019', portfolios: 'Action portfolios', advocates: 'Climate action advocates' };
+    const tc = s => s.toLowerCase().replace(/(^|\s|-)(\S)/g, (m, a, b) => a + b.toUpperCase());
+    const R = [
+      { name: 'Global', items: ['Climate Ambition Alliance: net zero 2050', 'Climate Investment Platform', 'Global Commission on Adaptation'] },
+      { name: 'North America', items: ['Cities committing to net-zero buildings', 'Investor alliances on climate risk'] },
+      { name: 'Latin America', items: ['Forest and land-use partnerships', 'Clean public transport for cities'] },
+      { name: 'Europe', items: ['Coal phase-out commitments', 'Carbon pricing coalitions'] },
+      { name: 'Africa', items: ['Renewable energy access', 'Resilience for smallholder farmers'] },
+      { name: 'Asia-Pacific', items: ['Small island resilience', 'Energy efficiency and sustainable cooling'] }
+    ];
+    const sel = this.state.region;
+    const AR = [['All', '#0A0A0A'], ['Finance', '#4B7B39'], ['Energy', '#009EDB'], ['Industry', '#E5243B'], ['Nature', '#56C02B'], ['Cities', '#FD9D24'], ['Resilience', '#19486A']];
+    const OUT = [
+      { a: 1, t: 'Net-Zero Asset Owner Alliance launched', x: 'Some of the world’s largest pension funds and insurers commit to carbon-neutral investment portfolios by 2050.', who: ['Pension funds', 'Insurers'] },
+      { a: 3, t: 'Business Ambition for 1.5°C', x: 'Companies commit to set science-based targets aligned with 1.5°C and net-zero emissions by 2050.', who: ['Private sector', 'UN Global Compact'] },
+      { a: 2, t: 'Countries move off coal', x: 'More governments join the alliance to phase out unabated coal power and stop new coal plants.', who: ['National governments'] },
+      { a: 4, t: 'Nature-based solutions manifesto', x: 'A call to protect and restore forests, oceans and land as one third of the climate solution.', who: ['Governments', 'Civil society'] },
+      { a: 5, t: 'Leadership for Urban Climate Investment', x: 'Cities and partners pledge to speed up finance for low-carbon, resilient urban infrastructure.', who: ['Cities', 'Development banks'] },
+      { a: 6, t: 'Call for Action on Adaptation and Resilience', x: 'Countries back early warning systems, climate-proofed infrastructure and support for smallholder farmers.', who: ['Countries', 'Global Commission on Adaptation'] },
+      { a: 2, t: 'Sustainable cooling and efficiency', x: 'A coalition to cut emissions from cooling, one of the fastest-growing sources of energy demand.', who: ['Governments', 'Industry'] },
+      { a: 1, t: 'Climate Investment Platform', x: 'A one-stop platform to scale clean energy investment in developing countries.', who: ['UNDP', 'IRENA', 'Green Climate Fund'] }
+    ];
+    const areaSel = this.state.area;
+    const outF = OUT.filter(o => areaSel === 0 || o.a === areaSel);
+    const EVS = [
+      { mon: 'MAR', day: '18', t: 'Africa Climate Week', where: 'Accra, Ghana', type: 'Regional week', when: 'Mar 18 – 22', g: 2, x: 'Governments, cities and business from across Africa shape regional input for the Summit.' },
+      { mon: 'JUN', day: '30', t: 'Abu Dhabi Climate Meeting', where: 'Abu Dhabi, UAE', type: 'Preparatory', when: 'Jun 30 – Jul 1', g: 1, x: 'Ministers and leaders test the Summit’s action portfolios before New York.' },
+      { mon: 'AUG', day: '19', t: 'Latin America & Caribbean Climate Week', where: 'Salvador, Brazil', type: 'Regional week', when: 'Aug 19 – 23', g: 2, x: 'The region brings its solutions on forests, energy and resilient cities.' },
+      { mon: 'SEP', day: '2', t: 'Asia Pacific Climate Week', where: 'Bangkok, Thailand', type: 'Regional week', when: 'Sep 2 – 6', g: 2, x: 'Energy transition, industry, cities, local action, resilience and adaptation.' },
+      { mon: 'SEP', day: '21', t: 'Youth Climate Summit', where: 'UN HQ, New York', type: 'Summit week', when: 'Sep 21', g: 1, x: 'Young leaders share solutions and meet decision makers two days before the Summit.' },
+      { mon: 'SEP', day: '23', t: 'Climate Action Summit', where: 'UN HQ, New York', type: 'Summit week', when: 'Sep 23', g: 1, x: 'Leaders bring concrete plans to raise ambition and reach net zero by 2050.' },
+      { mon: 'DEC', day: '2', t: 'COP25', where: 'Santiago de Chile', type: 'COP', when: 'Dec 2 – 13', g: 3, x: 'Governments turn Summit momentum into negotiated progress under the Paris Agreement.' }
+    ];
+    const evC = { 'Summit week': '#009EDB', 'Regional week': '#FD9D24', 'Preparatory': '#4B7B39', 'COP': '#E5243B' };
+    const evTab = this.state.evTab;
+    const evVis = EVS.map((e, i) => ({ ...e, i })).filter(e => evTab === 0 || e.g === evTab);
+    const evSelIdx = evVis.some(e => e.i === this.state.ev) ? this.state.ev : (evVis[0] ? evVis[0].i : 0);
+    const es = EVS[evSelIdx];
+    const CH = [
+      { t: 'Why ambition, why now', lead: 'The last five years were the hottest on record. Emissions are still rising. The window to hold 1.5°C is closing.', points: [['1.5°C', 'The limit science says we must hold to avoid the worst impacts.'], ['45%', 'Cut in emissions needed by 2030 to stay on track.'], ['2050', 'The year the world must reach net zero.'], ['2020', 'Deadline for stronger national climate plans.']] },
+      { t: 'What the Summit delivered', lead: 'Leaders came with plans. Countries, cities and companies stepped up across every sector.', points: [['77', 'Countries committed to net zero by 2050.'], ['70', 'Countries set to boost their national plans by 2020.'], ['87', 'Major companies set 1.5°C-aligned targets.'], ['$2.4T', 'In assets pledged to net-zero portfolios.']] },
+      { t: 'Nine action portfolios', lead: 'From finance to youth, each portfolio paired a coalition with a concrete plan.', points: [['9', 'Action areas led by pairs of countries.'], ['28', 'Initiatives on the Global Climate Action portal.'], ['6', 'Transformational areas, youth across all of them.'], ['1', 'Shared goal: net zero by 2050.']] },
+      { t: 'The way forward to COP26', lead: 'Momentum must turn into delivery. The next test is 2020.', points: [['COP25', 'Santiago: carry Summit plans into negotiations.'], ['2020', 'New and stronger national plans due.'], ['COP26', 'Glasgow: raise the bar again.'], ['Every year', 'Track and report progress publicly.']] }
+    ];
+    const ci = this.state.chap, chPc = ['#009EDB', '#E5243B', '#4B7B39', '#FD9D24'];
+    const xMeta = { outcomes: ['OUTCOMES', 'What leaders committed to.', 'assets/cas/web/news-summit.jpg'], events: ['EVENTS', 'Events 2019.', 'assets/cas/web/event-bangkok.jpg'], report: ['SECRETARY-GENERAL’S REPORT', 'Report on the Summit.', 'assets/cas/web/event-cop25.jpg'] }[page];
+    return {
+      pX: !!xMeta, xKicker: xMeta ? xMeta[0] : '', xTitle: xMeta ? xMeta[1] : '', xHero: xMeta ? xMeta[2] : '',
+      pOut: page === 'outcomes', pEv: page === 'events', pRep: page === 'report',
+      outStats: [['77', 'countries to net zero by 2050', '#0A0A0A'], ['70', 'countries to boost plans by 2020', '#0A0A0A'], ['87', 'companies with 1.5°C targets', '#0A0A0A'], ['$2.4T', 'in net-zero asset pledges', '#009EDB']].map(([n, t, c]) => ({ n, t, c })),
+      areas: AR.map(([t, c], i) => ({ t, count: i === 0 ? OUT.length : OUT.filter(o => o.a === i).length, bg: i === areaSel ? '#0A0A0A' : '#FFFFFF', ink: i === areaSel ? '#FFFFFF' : '#0A0A0A', line: i === areaSel ? '#0A0A0A' : '#DADADA', pick: () => this.setState({ area: i, openO: 0 }) })),
+      outCols: mob ? 'minmax(0,1fr) 36px' : '160px minmax(0,1fr) 36px',
+      outList: outF.map((o, i) => { const open = this.state.openO === i; return { ...o, area: AR[o.a][0], c: AR[o.a][1], open, icon: open ? '−' : '+', btnBg: open ? '#0A0A0A' : '#FFFFFF', btnInk: open ? '#FFFFFF' : '#0A0A0A', toggle: () => this.setState({ openO: open ? -1 : i }) }; }),
+      evTabs: ['All', 'Summit', 'Regional', 'COP'].map((t, i) => ({ t, bg: i === evTab ? '#0A0A0A' : 'transparent', ink: i === evTab ? '#FFFFFF' : '#555555', pick: () => this.setState({ evTab: i }) })),
+      evPadL: mob ? '0' : 'clamp(24px,3vw,48px)', evRule: mob ? '0' : '1px solid #0A0A0A', evGrid: mob ? 'minmax(0,1fr)' : 'minmax(0,1.3fr) minmax(0,1fr)',
+      evList: evVis.map(e => { const on = e.i === evSelIdx; return { ...e, rowBg: 'transparent', tileInk: on ? '#0A0A0A' : '#BBBBBB', monC: evC[e.type], arrow: on ? '●' : '→', bar: '0px', pick: () => this.setState({ ev: e.i }) }; }),
+      evSel: { ...es, c: evC[es.type], typeU: es.type.toUpperCase() },
+      chapters: CH.map((c, i) => ({ t: c.t, n: String(i + 1).padStart(2, '0'), ink: i === ci ? '#0A0A0A' : '#777777', numC: i === ci ? '#009EDB' : '#AAAAAA', w: i === ci ? 700 : 500, pick: () => this.setState({ chap: i }) })),
+      chap: { ...CH[ci], kicker: 'CHAPTER ' + String(ci + 1).padStart(2, '0') + ' / 04', points: CH[ci].points.map(([k, t], j) => ({ k, t, c: j === 0 ? chPc[ci] : '#0A0A0A' })) },
+      repProgress: ((ci + 1) / CH.length * 100) + '%',
+      chapPrev: () => this.setState({ chap: Math.max(0, ci - 1) }), chapPrevInk: ci === 0 ? '#BBBBBB' : '#0A0A0A',
+      chapNext: () => this.setState({ chap: (ci + 1) % CH.length }), chapNextLabel: ci === CH.length - 1 ? 'Back to start ↺' : 'Next chapter →',
+      isMobile: mob, isDesktop: !mob, menuOpen: mob && menu, menuIcon: menu ? '✕' : '☰', toggleMenu: () => this.setState({ menu: !menu }),
+      langD: mob ? 'none' : 'flex',
+      langs: ['العربية', '中文', 'English', 'Français', 'Русский', 'Español'].map(t => ({ t, ink: t === 'English' ? '#FFFFFF' : '#8A8A8A', w: t === 'English' ? 700 : 400 })),
+      nav, goHome: () => this.go('home'), goOut: () => this.go('outcomes'),
+      regions: R.map((r, i) => ({ name: r.name, chipBg: i === sel ? '#0A0A0A' : '#FFFFFF', chipInk: i === sel ? '#FFFFFF' : '#0A0A0A', chipLine: i === sel ? '#0A0A0A' : '#DADADA', pick: () => { this.setState({ region: i }); const f = document.getElementById('cas-map'); if (f && f.contentWindow) f.contentWindow.postMessage({ casRegion: i }, '*'); } })),
+      regionName: R[sel].name, regionKicker: 'REGION ' + String(sel + 1).padStart(2, '0') + ' / 06', regionItems: R[sel].items,
+      pHome: page === 'home', pInner: inner, pNews: page === 'news', pAbout: page === 'about', pPort: page === 'portfolios', pAdv: page === 'advocates',
+      heroH: mob ? '560px' : (tab ? '600px' : '680px'), innerHeroH: mob ? '300px' : '420px', innerHero: heroes[page] || '', innerTitle: titles[page] || '',
+      cols2: mob ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))', cols3: mob ? 'minmax(0,1fr)' : (tab ? 'repeat(2,minmax(0,1fr))' : 'repeat(3,minmax(0,1fr))'), cols4: mob ? 'repeat(2,minmax(0,1fr))' : 'repeat(4,minmax(0,1fr))',
+      cols3s: 'repeat(3,minmax(0,1fr))', pressCols: mob ? 'minmax(0,1fr)' : '160px minmax(0,1fr) 40px', arrowD: mob ? 'none' : 'block',
+      sideCols: mob ? 'minmax(0,1fr)' : 'minmax(200px,260px) minmax(0,1fr)', sidePos: mob ? 'static' : 'sticky',
+      side, teamSub: ['Steering Committee', 'Climate Science Advisory Group', 'Ambition Advisory Group', 'Climate Action Advocates'].map((t, i) => ({ t, line: i === 3 ? '#009EDB' : '#E2E2E2', c: i === 3 ? '#0A0A0A' : '#666666', w: i === 3 ? 700 : 500 })),
+      stats: [
+        { n: '77', t: 'countries committed to net zero by 2050', c: '#0A0A0A' },
+        { n: '70', t: 'countries set to raise their climate plans by 2020', c: '#0A0A0A' },
+        { n: '28', t: 'initiatives across every sector', c: '#009EDB' }
+      ].map((s, i) => ({ ...s, rule: i < 2 ? '1px solid #EAEAEA' : '0', pl: i > 0 ? 'clamp(16px,2.4vw,32px)' : '0' })),
+      press: [
+        { d: 'Sep 23, 2019', t: 'Climate Action Summit opening press release', x: 'UN Summit delivers new pathways and practical actions to shift global response into higher gear.' },
+        { d: 'Sep 23, 2019', t: 'Climate Action Summit closing press release', x: 'A major step up in national ambition and private sector action on the pathway to 2020.' },
+        { d: 'Sep 23, 2019', t: 'In the face of worsening climate crisis, UN Summit delivers new pathways', x: 'Leaders from government, business and civil society announce far-reaching steps.' }
+      ],
+      reports: [
+        { i1: true, n: '01', t1: 'Climate reports', x: 'Key reports on climate action and the impacts we face.', bg: '#1BB0DE' },
+        { i2: true, n: '02', t1: 'Take action', x: 'Join the movement and show your support for urgent climate action.', bg: '#EE4467' },
+        { i3: true, n: '03', t1: 'The science', x: 'Key findings from the IPCC and the New Climate Economy reports.', bg: '#F7A12A' }
+      ],
+      news: [
+        { img: 'assets/cas/web/news-pacific.jpg', tag: 'Adaptation', tagBg: '#4B7B39', read: '3 min', d: 'Oct 4, 2019', t: 'UN commits to help Pacific island agriculture adapt and survive climate crisis', x: 'FAO pledged to work with the people of the Pacific to improve nutrition and mitigate the worst effects of climate change.' },
+        { img: 'assets/cas/web/news-brief.jpg', tag: 'Daily brief', tagBg: '#009EDB', read: '2 min', d: 'Oct 4, 2019', t: 'Daily Brief: UN chief remembers former Assembly President', x: 'Guterres addresses climate emergency in op-ed; UN envoy highlights golden opportunity for the Great Lakes region.' },
+        { img: 'assets/cas/web/news-summit.jpg', tag: 'Summit', tagBg: '#E5243B', read: '4 min', d: 'Oct 4, 2019', t: 'In the face of worsening climate crisis, UN Summit delivers new pathways', x: 'Leaders from government, business and civil society announce far-reaching steps to confront climate change.' }
+      ],
+      events: [
+        { img: 'assets/cas/web/event-cop25.jpg', mon: 'DEC', day1: '2', span: 'Dec 2 – 14, 2019', c: '#009EDB', where: 'Santiago de Chile', t: 'COP25', x: 'Governments, business and civil society push for more ambitious action.' },
+        { img: 'assets/cas/web/event-bangkok.jpg', mon: 'SEP', day1: '2', span: 'Sep 2 – 6, 2019', c: '#E5243B', where: 'Bangkok, Thailand', t: 'Asia Pacific Climate Week', x: 'Energy transition, cities, local action, resilience and adaptation.' }
+      ],
+      ports: [
+        ['Finance', 'Mobilizing public and private finance to decarbonize priority sectors and advance resilience.', '#E8F3E3'],
+        ['Energy Transition', 'Accelerating the shift from fossil fuels to renewables, with big gains in efficiency.', '#E3F2F9'],
+        ['Industry Transition', 'Transforming oil and gas, steel, cement, chemicals and IT.', '#FBEAEE'],
+        ['Nature-Based Solutions', 'Cutting emissions and growing sinks across forests, farming, oceans and food.', '#FCF4DC'],
+        ['Infrastructure, Cities and Local Action', 'Low-emission buildings, mass transport and urban infrastructure.', '#FCEBD7'],
+        ['Resilience and Adaptation', 'Managing the impacts of climate change, globally.', '#E2E9F2'],
+        ['Mitigation Strategy', 'Momentum for ambitious NDCs and long-term strategies.', '#F4F4F4'],
+        ['Youth and Public Mobilization', 'Young people represented across all six transformational areas.', '#F4F4F4'],
+        ['Social and Political Drivers', 'Cleaner air, decent jobs, and protection for workers and vulnerable groups.', '#F4F4F4']
+      ].map(([t, x, bg], i) => ({ t, x, bg, n: String(i + 1).padStart(2, '0') })),
+      people: [
+        { img: 'assets/cas/og/advocates-p1.jpg', n: 'LEONARDO DICAPRIO', r: 'UN Messenger of Peace' },
+        { img: 'assets/cas/og/advocates-p2.jpg', n: 'PETER THOMSON', r: 'Special Envoy on Oceans' },
+        { img: 'assets/cas/og/advocates-p3.jpg', n: 'GISELE BÜNDCHEN', r: 'UNEP Goodwill Ambassador' },
+        { img: 'assets/cas/og/advocates-p4.jpg', n: 'ADRIAN GRENIER', r: 'UNEP Goodwill Ambassador' }
+      ].map((p, i) => ({ ...p, nm: ['Leonardo DiCaprio', 'Peter Thomson', 'Gisele Bündchen', 'Adrian Grenier'][i] })),
+      press6: [
+        { d: 'Sep 23, 2019', t: 'Winners of the 2019 UN Global Climate Action Awards announced' },
+        { d: 'Sep 23, 2019', t: 'Summit delivers major step up in national ambition and private sector action' },
+        { d: 'Sep 23, 2019', t: 'In the face of worsening climate crisis, UN Summit delivers new pathways' },
+        { d: 'Sep 23, 2019', t: 'Summit yields plans to finance green, livable cities and transport' },
+        { d: 'Sep 23, 2019', t: 'Summit to provide solutions for energy efficiency and sustainable cooling' },
+        { d: 'Sep 21, 2019', t: 'Youth leaders vow continued pressure on governments and business', youth: true }
+      ],
+      speeches: [
+        { d: 'Aug 1, 2019', t: 'Remarks at the press encounter' },
+        { d: 'May 15, 2019', t: 'Closing of the High-Level Political Dialogue, Pacific Islands Forum' },
+        { d: 'Sep 21, 2019', t: 'High-Level Meeting on Climate and Sustainable Development' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

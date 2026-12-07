@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body { margin:0; background:#F4F5EF; }
+a { color:#0E1A12; text-decoration:none; } a:hover { color:#3E7D3A; }
+.cs::-webkit-scrollbar { display:none; }
+</style>
+</helmet>
+<main style="font-family:'Archivo',sans-serif; color:#0E1A12; background:#F4F5EF; overflow-x:hidden;">
+
+<header style="position:sticky; top:0; z-index:30; background:rgba(244,245,239,0.88); backdrop-filter:blur(14px); border-bottom:1px solid rgba(14,26,18,0.08);">
+  <div style="max-width:1440px; margin:0 auto; padding:12px clamp(16px,4vw,48px); display:flex; align-items:center; justify-content:space-between; gap:20px;">
+    <a href="#top" style="display:flex; align-items:center; gap:10px;">
+      <span style="display:flex; flex-direction:column; font-weight:800; font-stretch:62%; line-height:0.84; font-size:15px; letter-spacing:0.01em;"><span>CLIMATE</span><span>ACTION</span><span style="font-size:10.5px; font-weight:700;">SUMMIT 2019</span></span>
+      <span style="display:flex; height:22px; width:52px; background:#3E7D3A; align-items:center; justify-content:flex-end; padding-right:3px; box-sizing:border-box;"><span style="width:13px; height:16px; background:#FFFFFF; clip-path:polygon(0 0,100% 50%,0 100%);"></span><span style="width:13px; height:16px; background:#FFFFFF; clip-path:polygon(0 0,100% 50%,0 100%);"></span></span>
+      <span style="width:22px; height:22px; border-radius:50%; background:conic-gradient(#E5243B 0 5.9%,#DDA63A 0 11.8%,#4C9F38 0 17.6%,#C5192D 0 23.5%,#FF3A21 0 29.4%,#26BDE2 0 35.3%,#FCC30B 0 41.2%,#A21942 0 47.1%,#FD6925 0 52.9%,#DD1367 0 58.8%,#FD9D24 0 64.7%,#BF8B2E 0 70.6%,#3F7E44 0 76.5%,#0A97D9 0 82.4%,#56C02B 0 88.2%,#00689D 0 94.1%,#19486A 0 100%); -webkit-mask:radial-gradient(circle, transparent 48%, #000 50%); mask:radial-gradient(circle, transparent 48%, #000 50%);"></span>
+    </a>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+    <nav style="display:flex; align-items:center; gap:clamp(16px,2.4vw,32px); font-weight:600; font-size:14px;">
+      <a href="#portfolios">Action areas</a><a href="#agenda">Agenda</a><a href="#news">Newsroom</a><a href="#voices">Voices</a>
+      <span style="display:flex; gap:2px; padding:3px; border-radius:999px; background:rgba(14,26,18,0.06); font-family:'IBM Plex Mono',monospace; font-size:11px;"><span style="padding:5px 9px; border-radius:999px; background:#0E1A12; color:#FFFFFF;">EN</span><span style="padding:5px 9px;">FR</span><span style="padding:5px 9px;">ES</span><span style="padding:5px 9px;">ع</span></span>
+      <a href="#act" style="padding:10px 18px; border-radius:999px; background:#E5243B; color:#FFFFFF; font-weight:700;">Act now ▸▸</a>
+    </nav>
+    </sc-if>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ toggleMenu }}" aria-label="Menu" style="width:44px; height:44px; border:0; border-radius:12px; background:#0E1A12; color:#FFFFFF; font-size:18px; cursor:pointer;">{{ menuIcon }}</button>
+    </sc-if>
+  </div>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; flex-direction:column; padding:8px 16px 20px; gap:4px; font-weight:800; font-stretch:62%; font-size:34px; line-height:1.1;">
+      <a href="#portfolios" onClick="{{ closeMenu }}">Action areas</a><a href="#agenda" onClick="{{ closeMenu }}">Agenda</a><a href="#news" onClick="{{ closeMenu }}">Newsroom</a><a href="#voices" onClick="{{ closeMenu }}">Voices</a>
+      <a href="#act" onClick="{{ closeMenu }}" style="margin-top:10px; align-self:flex-start; padding:12px 20px; border-radius:999px; background:#E5243B; color:#FFFFFF; font-family:'Archivo',sans-serif; font-stretch:100%; font-size:15px; font-weight:700;">Act now ▸▸</a>
+    </div>
+  </sc-if>
+</header>
+
+<section id="top" data-screen-label="01 Hero" style="position:relative; min-height:{{ heroH }}; overflow:hidden; background:#0E1A12; clip-path:polygon(0 0,100% 0,100% 84%,0 100%);">
+  <img src="assets/cas/photo-a.jpg" alt="The Climate Action Summit stage in the UN General Assembly Hall" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:60% 40%;">
+  <div style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(8,16,10,0.92) 0%, rgba(8,16,10,0.6) 45%, rgba(8,16,10,0.1) 100%);"></div>
+  <div style="position:relative; min-height:{{ heroH }}; max-width:1440px; margin:0 auto; padding:clamp(28px,6vw,80px) clamp(16px,4vw,48px) clamp(90px,12vw,170px); box-sizing:border-box; display:flex; flex-direction:column; justify-content:flex-end; gap:clamp(16px,2.4vw,28px); color:#FFFFFF;">
+    <span style="align-self:flex-start; display:flex; align-items:center; gap:8px; padding:7px 12px; border-radius:999px; background:rgba(255,255,255,0.12); backdrop-filter:blur(8px); font-family:'IBM Plex Mono',monospace; font-size:clamp(10px,1vw,12px); letter-spacing:0.06em;"><span style="width:7px; height:7px; border-radius:50%; background:#E5243B;"></span>23 SEPT 2019 · GENERAL ASSEMBLY HALL · NEW YORK</span>
+    <h1 style="margin:0; max-width:11ch; font-weight:900; font-stretch:62%; font-size:clamp(56px,8vw,150px); line-height:0.84; letter-spacing:-0.01em; text-transform:uppercase;">The race to net zero <span style="color:#7CC56B;">starts here.</span></h1>
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
+      <a href="#act" style="padding:14px 22px; border-radius:999px; background:#FFFFFF; color:#0E1A12; font-weight:700; font-size:15px;">Bring a plan, not a speech</a>
+      <a href="#agenda" style="padding:14px 22px; border-radius:999px; border:1px solid rgba(255,255,255,0.4); color:#FFFFFF; font-weight:600; font-size:15px;">See the agenda</a>
+    </div>
+  </div>
+  <div style="position:absolute; right:clamp(16px,6vw,96px); bottom:clamp(40px,7vw,110px); display:flex; gap:clamp(6px,1vw,12px);">
+    <span style="width:clamp(18px,2.4vw,34px); height:clamp(22px,2.8vw,40px); background:#2E9E48; clip-path:polygon(0 0,100% 50%,0 100%);"></span><span style="width:clamp(18px,2.4vw,34px); height:clamp(22px,2.8vw,40px); background:#2E9E48; clip-path:polygon(0 0,100% 50%,0 100%);"></span>
+    <span style="width:clamp(18px,2.4vw,34px); height:clamp(22px,2.8vw,40px); background:#E5243B; clip-path:polygon(0 0,100% 50%,0 100%);"></span><span style="width:clamp(18px,2.4vw,34px); height:clamp(22px,2.8vw,40px); background:#E5243B; clip-path:polygon(0 0,100% 50%,0 100%);"></span>
+    <span style="width:clamp(18px,2.4vw,34px); height:clamp(22px,2.8vw,40px); background:#0A97D9; clip-path:polygon(0 0,100% 50%,0 100%);"></span><span style="width:clamp(18px,2.4vw,34px); height:clamp(22px,2.8vw,40px); background:#0A97D9; clip-path:polygon(0 0,100% 50%,0 100%);"></span>
+  </div>
+</section>
+
+<section data-screen-label="02 Targets" style="margin-top:clamp(-40px,-4vw,-20px); position:relative; z-index:2; padding:0 clamp(16px,4vw,48px);">
+  <div style="max-width:1440px; margin:0 auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(8px,1.4vw,16px);">
+    <div style="background:#FFFFFF; border-radius:clamp(14px,2vw,24px); padding:clamp(14px,2.4vw,32px); display:flex; flex-direction:column; gap:6px; box-shadow:0 20px 50px rgba(14,26,18,0.08);"><span style="font-weight:900; font-stretch:62%; font-size:clamp(40px,7vw,104px); line-height:0.85; color:#E5243B;">−45%</span><span style="font-size:clamp(11px,1.2vw,15px); line-height:1.3; color:#3D4A40;">emissions by 2030</span></div>
+    <div style="background:#3E7D3A; color:#FFFFFF; border-radius:clamp(14px,2vw,24px); padding:clamp(14px,2.4vw,32px); display:flex; flex-direction:column; gap:6px;"><span style="font-weight:900; font-stretch:62%; font-size:clamp(40px,7vw,104px); line-height:0.85;">2050</span><span style="font-size:clamp(11px,1.2vw,15px); line-height:1.3; color:#D8EBD3;">net zero, worldwide</span></div>
+    <div style="background:#0E1A12; color:#FFFFFF; border-radius:clamp(14px,2vw,24px); padding:clamp(14px,2.4vw,32px); display:flex; flex-direction:column; gap:6px;"><span style="font-weight:900; font-stretch:62%; font-size:clamp(40px,7vw,104px); line-height:0.85; color:#26BDE2;">1.5°C</span><span style="font-size:clamp(11px,1.2vw,15px); line-height:1.3; color:#B9C4BB;">the line we hold</span></div>
+  </div>
+</section>
+
+<section id="portfolios" data-screen-label="03 Action areas" style="padding:clamp(56px,9vw,130px) clamp(16px,4vw,48px) clamp(40px,6vw,80px);">
+  <div style="max-width:1440px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(20px,3vw,40px);">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap;">
+      <h2 style="margin:0; font-weight:900; font-stretch:62%; font-size:clamp(44px,6.4vw,96px); line-height:0.86; text-transform:uppercase;">Nine areas.<br><span style="color:#3E7D3A;">One deadline.</span></h2>
+      <p style="margin:0; max-width:36ch; font-size:clamp(14px,1.3vw,17px); line-height:1.5; color:#3D4A40;">Each area brings governments, business and civil society to the same table with plans that cut emissions now.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:{{ bentoCols }}; grid-auto-rows:{{ bentoRow }}; gap:clamp(8px,1.2vw,14px);">
+      <sc-for list="{{ areas }}" as="a" hint-placeholder-count="9">
+        <button onClick="{{ a.pick }}" style="position:relative; grid-column:{{ a.span }}; overflow:hidden; border:0; border-radius:clamp(14px,1.6vw,22px); padding:0; cursor:pointer; text-align:left; background:{{ a.bg }}; color:{{ a.ink }}; font-family:'Archivo',sans-serif; outline:{{ a.ring }}; outline-offset:3px; transition:transform .3s ease;" style-hover="transform:translateY(-3px);">
+          <sc-if value="{{ a.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ a.img }}" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:{{ a.pos }}; transform:scale({{ a.sc }}); transform-origin:{{ a.org }};"><span style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,16,10,0) 30%, rgba(8,16,10,0.85) 100%);"></span></sc-if>
+          <span style="position:absolute; left:clamp(12px,1.6vw,22px); right:clamp(12px,1.6vw,22px); bottom:clamp(12px,1.6vw,22px); top:clamp(12px,1.6vw,22px); display:flex; flex-direction:column; justify-content:space-between; gap:8px;">
+            <span style="display:flex; justify-content:space-between; align-items:center; font-family:'IBM Plex Mono',monospace; font-size:clamp(10px,1vw,12px);"><span>{{ a.n }}</span><span style="width:clamp(26px,2.6vw,34px); height:clamp(26px,2.6vw,34px); border-radius:50%; background:{{ a.dot }}; display:flex; align-items:center; justify-content:center; font-size:12px; color:#FFFFFF;">▸▸</span></span>
+            <span style="display:flex; flex-direction:column; gap:6px;"><span style="font-weight:800; font-stretch:62%; font-size:clamp(22px,2.6vw,38px); line-height:0.92; text-transform:uppercase;">{{ a.name }}</span><span style="display:{{ a.lineD }}; font-size:clamp(12px,1.1vw,14px); line-height:1.35; opacity:0.86; max-width:34ch;">{{ a.line }}</span></span>
+          </span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="display:flex; align-items:center; gap:clamp(12px,2vw,24px); padding:clamp(14px,2vw,22px) clamp(16px,2.4vw,28px); border-radius:999px; background:#0E1A12; color:#FFFFFF;">
+      <span style="flex:none; width:12px; height:12px; border-radius:50%; background:{{ selDot }};"></span>
+      <span style="flex:1; min-width:0; font-size:clamp(13px,1.3vw,16px); line-height:1.35;"><b style="font-weight:800;">{{ selName }}.</b> {{ selLine }}</span>
+      <a href="#act" style="flex:none; color:#7CC56B; font-weight:700; font-size:14px;">Commit ▸</a>
+    </div>
+  </div>
+</section>
+
+<section id="agenda" data-screen-label="04 Agenda" style="padding:clamp(48px,7vw,100px) clamp(16px,4vw,48px); background:#0E1A12; color:#FFFFFF;">
+  <div style="max-width:1440px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(22px,3vw,40px);">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap;">
+      <h2 style="margin:0; font-weight:900; font-stretch:62%; font-size:clamp(44px,6.4vw,96px); line-height:0.86; text-transform:uppercase;">Road to <span style="color:#26BDE2;">New York</span></h2>
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#9FB0A3;">SEPT → DEC 2019</span>
+    </div>
+    <div class="cs" style="display:grid; grid-auto-flow:{{ agFlow }}; grid-auto-columns:{{ agCol }}; gap:clamp(8px,1.2vw,14px); overflow-x:auto; scrollbar-width:none; scroll-snap-type:x mandatory;">
+      <sc-for list="{{ agenda }}" as="e" hint-placeholder-count="5">
+        <div style="position:relative; scroll-snap-align:start; min-height:{{ agH }}; border-radius:clamp(14px,1.6vw,22px); padding:clamp(16px,2vw,24px); background:{{ e.bg }}; color:{{ e.ink }}; display:flex; flex-direction:column; justify-content:space-between; gap:18px; overflow:hidden;">
+          <span style="display:flex; justify-content:space-between; gap:8px; font-family:'IBM Plex Mono',monospace; font-size:11px;"><span>{{ e.where }}</span><span>{{ e.tag }}</span></span>
+          <span style="display:flex; flex-direction:column; gap:8px;"><span style="font-weight:900; font-stretch:62%; font-size:clamp(46px,5.4vw,80px); line-height:0.82;">{{ e.d }}</span><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.08em;">{{ e.m }}</span><span style="font-weight:700; font-size:clamp(15px,1.4vw,18px); line-height:1.2;">{{ e.t }}</span></span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="news" data-screen-label="05 Newsroom" style="padding:clamp(56px,8vw,120px) clamp(16px,4vw,48px);">
+  <div style="max-width:1440px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(18px,2.6vw,32px);">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap;">
+      <h2 style="margin:0; font-weight:900; font-stretch:62%; font-size:clamp(44px,6.4vw,96px); line-height:0.86; text-transform:uppercase;">Newsroom</h2>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><button onClick="{{ f.pick }}" style="border:1px solid rgba(14,26,18,0.16); background:{{ f.bg }}; color:{{ f.ink }}; padding:9px 16px; border-radius:999px; font-family:'Archivo',sans-serif; font-weight:600; font-size:13px; cursor:pointer;">{{ f.label }}</button></sc-for>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns:{{ newsCols }}; gap:clamp(8px,1.2vw,14px);">
+      <sc-for list="{{ news }}" as="n" hint-placeholder-count="6">
+        <a href="#news" style="display:flex; flex-direction:column; justify-content:space-between; gap:22px; min-height:{{ newsH }}; padding:clamp(16px,2vw,24px); border-radius:clamp(14px,1.6vw,22px); background:#FFFFFF; transition:background .25s ease;" style-hover="background:#E7F0E2;">
+          <span style="display:flex; justify-content:space-between; gap:8px; align-items:center;"><span style="padding:5px 10px; border-radius:999px; background:{{ n.tagBg }}; color:#FFFFFF; font-family:'IBM Plex Mono',monospace; font-size:10.5px;">{{ n.tag }}</span><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#5D6A60;">{{ n.date }}</span></span>
+          <span style="font-weight:700; font-size:clamp(16px,1.5vw,20px); line-height:1.2; letter-spacing:-0.01em; text-wrap:pretty;">{{ n.title }}</span>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="voices" data-screen-label="06 Voices" style="padding:0 clamp(16px,4vw,48px) clamp(56px,8vw,120px);">
+  <div style="max-width:1440px; margin:0 auto; position:relative; overflow:hidden; border-radius:clamp(18px,2.4vw,32px); background:#0A5DA8; color:#FFFFFF; display:grid; grid-template-columns:{{ voiceCols }};">
+    <div style="padding:clamp(24px,5vw,72px); display:flex; flex-direction:column; justify-content:space-between; gap:24px;">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#BFE3F6;">CLIMATE ACTION ADVOCATES</span>
+      <p style="margin:0; font-weight:800; font-stretch:62%; font-size:clamp(34px,4.6vw,72px); line-height:0.95; text-transform:uppercase; text-wrap:balance;">“Every one of us must make a difference, otherwise it will be too late.”</p>
+      <span style="display:flex; flex-direction:column; gap:2px;"><b style="font-size:17px;">Jane Goodall</b><span style="font-size:14px; color:#BFE3F6;">Ethologist, UN Messenger of Peace</span></span>
+    </div>
+    <div style="position:relative; min-height:{{ voiceImgH }}; clip-path:polygon(22% 0,100% 0,100% 100%,0 100%);"><img src="assets/cas/banner-youth-voice.jpg" alt="Youth delegate speaking at the summit" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:70% 62%;"></div>
+  </div>
+</section>
+
+<section id="act" data-screen-label="07 Act" style="padding:0 clamp(16px,4vw,48px) clamp(56px,8vw,120px);">
+  <div style="max-width:1440px; margin:0 auto; display:grid; grid-template-columns:{{ actCols }}; gap:clamp(8px,1.2vw,14px);">
+    <div style="border-radius:clamp(18px,2.4vw,32px); padding:clamp(24px,4vw,56px); background:#3E7D3A; color:#FFFFFF; display:flex; flex-direction:column; gap:18px;">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#D8EBD3;">BY INVITATION · 22 SEPT · CONFERENCE ROOM 2</span>
+      <h2 style="margin:0; font-weight:900; font-stretch:62%; font-size:clamp(38px,4.6vw,68px); line-height:0.9; text-transform:uppercase;">Gender-responsive climate action</h2>
+      <p style="margin:0; font-size:clamp(14px,1.3vw,17px); line-height:1.5; color:#E7F2E3; max-width:44ch;">Hosted by the Special Envoy, Luis Alfonso de Alba. 10.00 to 11.30. Register by 6 September.</p>
+      <a href="#act" style="align-self:flex-start; margin-top:auto; padding:14px 22px; border-radius:999px; background:#FFFFFF; color:#0E1A12; font-weight:700; font-size:15px;">Register now</a>
+    </div>
+    <div style="border-radius:clamp(18px,2.4vw,32px); padding:clamp(24px,4vw,56px); background:#FFFFFF; display:flex; flex-direction:column; gap:18px;">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#5D6A60;">STAY IN THE LOOP</span>
+      <h2 style="margin:0; font-weight:900; font-stretch:62%; font-size:clamp(38px,4.6vw,68px); line-height:0.9; text-transform:uppercase;">Plans, not speeches.</h2>
+      <div style="display:flex; gap:8px; margin-top:auto; padding:6px; border-radius:999px; background:#F4F5EF; border:1px solid rgba(14,26,18,0.1);"><span style="flex:1; min-width:0; padding:10px 14px; font-size:15px; color:#7A857C;">you@email.org</span><span style="padding:12px 20px; border-radius:999px; background:#0E1A12; color:#FFFFFF; font-weight:700; font-size:14px;">Subscribe</span></div>
+    </div>
+  </div>
+</section>
+
+<footer style="background:#0E1A12; color:#B9C4BB; padding:clamp(28px,4vw,48px) clamp(16px,4vw,48px);">
+  <div style="max-width:1440px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; font-size:13px;">
+    <span style="display:flex; align-items:center; gap:10px; color:#FFFFFF; font-weight:800; font-stretch:62%; font-size:20px; text-transform:uppercase;">United Nations<span style="width:18px; height:18px; border-radius:50%; background:conic-gradient(#E5243B 0 5.9%,#DDA63A 0 11.8%,#4C9F38 0 17.6%,#C5192D 0 23.5%,#FF3A21 0 29.4%,#26BDE2 0 35.3%,#FCC30B 0 41.2%,#A21942 0 47.1%,#FD6925 0 52.9%,#DD1367 0 58.8%,#FD9D24 0 64.7%,#BF8B2E 0 70.6%,#3F7E44 0 76.5%,#0A97D9 0 82.4%,#56C02B 0 88.2%,#00689D 0 94.1%,#19486A 0 100%); -webkit-mask:radial-gradient(circle, transparent 48%, #000 50%); mask:radial-gradient(circle, transparent 48%, #000 50%);"></span></span>
+    <span style="display:flex; flex-wrap:wrap; gap:16px;"><span>Contact</span><span>Privacy</span><span>Terms</span><span>Fraud alert</span></span>
+  </div>
+</footer>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { vw: window.innerWidth, sel: 0, filter: 'All', menu: false };
+  componentDidMount() { this._rs = () => this.setState({ vw: window.innerWidth }); window.addEventListener('resize', this._rs); }
+  componentWillUnmount() { window.removeEventListener('resize', this._rs); }
+  renderVals() {
+    const { vw, sel, filter, menu } = this.state;
+    const mob = vw < 640, tab = vw < 1024;
+    const A = [
+      { name: 'Energy Transition', line: 'Off fossil fuels. Onto renewables and efficiency.', img: 'assets/cas/banner-energy.jpg', pos: '50% 88%', sc: 2.2, org: '18% 88%', dot: '#FCC30B' },
+      { name: 'Finance', line: 'Public and private money behind every priority sector.', bg: '#19486A', ink: '#FFFFFF', dot: '#26BDE2' },
+      { name: 'Industry Transition', line: 'Oil and gas, steel, cement, chemicals and tech.', img: 'assets/cas/banner-industry.jpg', pos: '50% 70%', sc: 2.6, org: '88% 70%', dot: '#FD6925' },
+      { name: 'Nature-Based Solutions', line: 'Forests, oceans and food systems as carbon sinks.', img: 'assets/cas/banner-main.jpg', pos: '50% 94%', sc: 2.2, org: '16% 94%', dot: '#4C9F38' },
+      { name: 'Cities + Local Action', line: 'Low-emission buildings, transit and safer cities.', bg: '#FCC30B', ink: '#0E1A12', dot: '#0E1A12' },
+      { name: 'Resilience + Adaptation', line: 'Protecting people already living the impacts.', img: 'assets/cas/banner-resilience.jpg', pos: '50% 48%', sc: 2.4, org: '86% 48%', dot: '#26BDE2' },
+      { name: 'Mitigation Strategy', line: 'Momentum for bolder national plans under Paris.', bg: '#E5243B', ink: '#FFFFFF', dot: '#0E1A12' },
+      { name: 'Youth + Public Mobilization', line: 'Young people inside every action area.', img: 'assets/cas/banner-youth-voice.jpg', pos: '50% 46%', sc: 1.7, org: '82% 46%', dot: '#DD1367' },
+      { name: 'Social + Political Drivers', line: 'Clean air, decent jobs, protected workers.', bg: '#FFFFFF', ink: '#0E1A12', dot: '#3E7D3A' }
+    ];
+    const spans = mob ? ['span 2','span 1','span 1','span 2','span 1','span 1','span 1','span 1','span 2'] : ['span 2','span 1','span 1','span 1','span 1','span 2','span 1','span 2','span 1'];
+    const areas = A.map((a, i) => ({ ...a, n: String(i + 1).padStart(2, '0'), hasImg: !!a.img, bg: a.bg || '#0E1A12', ink: a.ink || '#FFFFFF', span: spans[i], lineD: mob ? 'none' : 'block', ring: i === sel ? '3px solid #3E7D3A' : 'none', pick: () => this.setState({ sel: i }) }));
+    const N = [
+      { tag: 'Press', date: '23 Sep 2019', title: 'Summit delivers major step up in national ambition and private sector action' },
+      { tag: 'Press', date: '23 Sep 2019', title: 'Winners of the 2019 UN Global Climate Action Awards announced' },
+      { tag: 'Youth', date: '21 Sep 2019', title: 'Youth leaders vow continued pressure on governments and business' },
+      { tag: 'Press', date: '23 Sep 2019', title: 'Summit yields plans to finance green, livable cities and transport' },
+      { tag: 'Youth', date: '23 Jun 2019', title: '“It’s time we took a seat at your table”: Guterres calls on youth to keep leading' },
+      { tag: 'Speeches', date: '15 May 2019', title: 'Remarks at the closing of the Pacific Islands High-Level Political Dialogue' }
+    ];
+    const tagBg = { Press: '#0A5DA8', Youth: '#DD1367', Speeches: '#3E7D3A' };
+    const news = N.filter(n => filter === 'All' || n.tag === filter).map(n => ({ ...n, tagBg: tagBg[n.tag] }));
+    const filters = ['All', 'Press', 'Youth', 'Speeches'].map(f => ({ label: f, bg: f === filter ? '#0E1A12' : 'transparent', ink: f === filter ? '#FFFFFF' : '#0E1A12', pick: () => this.setState({ filter: f }) }));
+    const agenda = [
+      { d: '2–6', m: 'SEPTEMBER', t: 'Asia-Pacific Climate Week', where: 'BANGKOK', tag: 'REGIONAL', bg: '#1C2B20', ink: '#FFFFFF' },
+      { d: '21', m: 'SEPTEMBER', t: 'Youth Climate Summit', where: 'UN HQ', tag: 'YOUTH', bg: '#3E7D3A', ink: '#FFFFFF' },
+      { d: '22', m: 'SEPTEMBER', t: 'Gender-responsive climate action', where: 'ROOM 2', tag: 'SESSION', bg: '#0A5DA8', ink: '#FFFFFF' },
+      { d: '23', m: 'SEPTEMBER', t: 'Climate Action Summit', where: 'GA HALL', tag: 'SUMMIT', bg: '#FFFFFF', ink: '#0E1A12' },
+      { d: '2–13', m: 'DECEMBER', t: 'COP25', where: 'SANTIAGO', tag: 'NEXT', bg: '#1C2B20', ink: '#FFFFFF' }
+    ];
+    const s = A[sel];
+    return {
+      isMobile: mob, isDesktop: !mob, menuOpen: mob && menu, menuIcon: menu ? '✕' : '☰',
+      toggleMenu: () => this.setState({ menu: !menu }), closeMenu: () => this.setState({ menu: false }),
+      heroH: mob ? '78vh' : 'max(560px, min(92vh, 900px))',
+      areas, bentoCols: mob ? 'repeat(2,minmax(0,1fr))' : 'repeat(4,minmax(0,1fr))', bentoRow: mob ? '150px' : (tab ? '190px' : '240px'),
+      selName: s.name, selLine: s.line, selDot: s.dot,
+      agenda, agFlow: mob ? 'column' : 'column', agCol: mob ? '72%' : 'minmax(0,1fr)', agH: mob ? '210px' : '280px',
+      news, filters, newsCols: mob ? 'minmax(0,1fr)' : (tab ? 'repeat(2,minmax(0,1fr))' : 'repeat(3,minmax(0,1fr))'), newsH: mob ? '0px' : '170px',
+      voiceCols: mob ? 'minmax(0,1fr)' : 'minmax(0,1.3fr) minmax(0,1fr)', voiceImgH: mob ? '220px' : '460px',
+      actCols: mob ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))'
+    };
+  }
+}
+</script>
+</body>
+</html>

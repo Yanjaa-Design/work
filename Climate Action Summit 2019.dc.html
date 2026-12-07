@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Caveat:wght@700&amp;display=swap" rel="stylesheet">
+<style>
+body { margin:0; background:#FFFFFF; }
+a { color:#009EDB; } a:hover { color:#111111; }
+.cs::-webkit-scrollbar { height:6px; } .cs::-webkit-scrollbar-thumb { background:#DDDDDD; border-radius:3px; }
+</style>
+</helmet>
+<main style="font-family:'Archivo',sans-serif; color:#111111; background:#FFFFFF; overflow-x:hidden;">
+
+<nav style="position:sticky; top:0; z-index:20; background:rgba(244,245,239,0.88); backdrop-filter:blur(12px); border-bottom:1px solid rgba(17,17,17,0.08);">
+  <div style="max-width:1320px; margin:0 auto; padding:14px clamp(16px,5vw,64px); display:flex; justify-content:space-between; align-items:center; gap:16px;">
+    <a href="Portfolio Home.dc.html" style="color:#111111; text-decoration:none; font-weight:600; font-size:15px;">← All work</a>
+    <span style="display:flex; gap:16px; font-family:'IBM Plex Mono',monospace; font-size:12px; color:#666666; white-space:nowrap;"><sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}"><a href="UN OCHA Website.dc.html" style="color:#666666;">UN OCHA web</a><a href="Inside Yemen Case Study.dc.html" style="color:#666666;">Inside Yemen</a></sc-if><span style="color:#111111;">Climate Action</span></span>
+  </div>
+</nav>
+
+<section data-screen-label="00 Hero" style="padding:clamp(28px,6vw,88px) clamp(16px,5vw,64px) clamp(32px,5vw,72px);">
+  <div style="max-width:1320px; margin:0 auto; display:grid; grid-template-columns:{{ heroCols }}; gap:clamp(16px,4vw,64px); align-items:center;">
+    <div style="display:flex; flex-direction:column; gap:clamp(12px,2vw,24px); min-width:0;">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:clamp(10px,1vw,12px); color:#666666;">UNITED NATIONS · NEW YORK · 2019</span>
+      <h1 style="margin:0; font-weight:800;  font-size:clamp(41px,6.55vw,103px); line-height:1; letter-spacing:-0.035em;">One system.<br><span style="color:#009EDB;">Every surface.</span></h1>
+      <p style="margin:0; max-width:40ch; font-size:clamp(14px,1.4vw,19px); line-height:1.5; color:#444444;">The UN Climate Action Summit 2019, convened by the Secretary-General. One diagonal rule carried 34+ printed pieces, a backdrop and a full website proposal.</p>
+    </div>
+    <figure style="margin:0; position:relative; border-radius:clamp(14px,2vw,24px); overflow:hidden; aspect-ratio:{{ heroAR }}; box-shadow:0 30px 70px rgba(17,17,17,0.22);">
+      <img src="assets/cas/photo-b.jpg" alt="Climate Action Summit banners behind the dais at UN Headquarters" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 42%;">
+      <figcaption style="position:absolute; left:12px; bottom:12px; padding:6px 10px; border-radius:999px; background:rgba(17,17,17,0.78); color:#FFFFFF; font-family:'IBM Plex Mono',monospace; font-size:11px;">UN HQ · SEPT 2019</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section data-screen-label="01 Role" style="border-top:1px solid rgba(17,17,17,0.1); border-bottom:1px solid rgba(17,17,17,0.1);">
+  <div style="max-width:1320px; margin:0 auto; padding:clamp(16px,2.6vw,32px) clamp(16px,5vw,64px); display:grid; grid-template-columns:repeat(auto-fit, minmax(min(160px,calc(50% - 8px)),1fr)); gap:clamp(12px,2vw,24px);">
+    <div style="display:flex; flex-direction:column; gap:4px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#666666;">MY ROLE</span><span style="font-size:clamp(14px,1.4vw,17px); font-weight:600;">In-house production designer</span></div>
+    <div style="display:flex; flex-direction:column; gap:4px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#666666;">CLIENT</span><span style="font-size:clamp(14px,1.4vw,17px); font-weight:600;">UN Climate Action Summit</span></div>
+    <div style="display:flex; flex-direction:column; gap:4px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#666666;">WHERE</span><span style="font-size:clamp(14px,1.4vw,17px); font-weight:600;">UN HQ, September 2019</span></div>
+    <div style="display:flex; flex-direction:column; gap:4px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#666666;">OUTPUT</span><span style="font-size:clamp(14px,1.4vw,17px); font-weight:600;">Banners, backdrop, invite, site</span></div>
+  </div>
+</section>
+
+<section data-screen-label="02 Brief" style="padding:clamp(44px,8vw,120px) clamp(16px,5vw,64px);">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(18px,3vw,40px);">
+    <div style="display:grid; grid-template-columns:{{ headCols }}; gap:clamp(10px,2vw,24px) clamp(24px,5vw,72px); align-items:end;">
+      <div style="display:flex; flex-direction:column; gap:10px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#666666;">01 · The brief</span><h2 style="margin:0; font-weight:800;  font-size:clamp(31px,4.21vw,62px); line-height:1; letter-spacing:-0.035em;">One date.<br>No reprints.</h2></div>
+      <p style="margin: 0; font-size: clamp(14px,1.5vw,18px); line-height: 1.5; color: #444444; text-wrap: pretty; max-width: 702px;">A summit in the General Assembly Hall, a youth summit alongside it, nine action areas. Every piece had to read as one family and land on time.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:clamp(16px,2.4vw,28px);">
+      <div style="display:flex; flex-direction:column; gap:12px; max-width:720px;">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.08em; color:#666666;">SEPTEMBER 2019</span>
+        <div style="display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px;"><div style="display:flex; flex-direction:column; align-items:center; gap:8px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#999999;">T</span><span style="width:clamp(40px,5vw,64px); height:clamp(40px,5vw,64px); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:500; font-stretch:62%; font-size:clamp(22px,2.8vw,36px); background:transparent; color:#BBBBBB;">19</span></div><div style="display:flex; flex-direction:column; align-items:center; gap:8px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#999999;">F</span><span style="width:clamp(40px,5vw,64px); height:clamp(40px,5vw,64px); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:500; font-stretch:62%; font-size:clamp(22px,2.8vw,36px); background:transparent; color:#BBBBBB;">20</span></div><div style="display:flex; flex-direction:column; align-items:center; gap:8px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#111111;">S</span><span style="width:clamp(40px,5vw,64px); height:clamp(40px,5vw,64px); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:900; font-stretch:62%; font-size:clamp(22px,2.8vw,36px); background:#009EDB; color:#FFFFFF;">21</span></div><div style="display:flex; flex-direction:column; align-items:center; gap:8px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#111111;">S</span><span style="width:clamp(40px,5vw,64px); height:clamp(40px,5vw,64px); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:900; font-stretch:62%; font-size:clamp(22px,2.8vw,36px); background:#0A5DA8; color:#FFFFFF;">22</span></div><div style="display:flex; flex-direction:column; align-items:center; gap:8px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#111111;">M</span><span style="width:clamp(40px,5vw,64px); height:clamp(40px,5vw,64px); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:900; font-stretch:62%; font-size:clamp(22px,2.8vw,36px); background:#E5243B; color:#FFFFFF;">23</span></div><div style="display:flex; flex-direction:column; align-items:center; gap:8px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#999999;">T</span><span style="width:clamp(40px,5vw,64px); height:clamp(40px,5vw,64px); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:500; font-stretch:62%; font-size:clamp(22px,2.8vw,36px); background:transparent; color:#BBBBBB;">24</span></div><div style="display:flex; flex-direction:column; align-items:center; gap:8px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#999999;">W</span><span style="width:clamp(40px,5vw,64px); height:clamp(40px,5vw,64px); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:500; font-stretch:62%; font-size:clamp(22px,2.8vw,36px); background:transparent; color:#BBBBBB;">25</span></div></div>
+      </div>
+      <div style="display:grid; grid-template-columns:{{ evCols }}; gap:12px clamp(16px,3vw,40px);">
+        <div style="display:flex; align-items:baseline; gap:10px; min-width:0;"><span style="flex:none; width:8px; height:8px; border-radius:50%; background:#009EDB; transform:translateY(-2px);"></span><span style="display:flex; flex-direction:column; gap:2px;"><b style="font-size:clamp(14px,1.4vw,17px); line-height:1.2;">21 · Youth Climate Summit</b><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#666666;">UN HQ</span></span></div>
+        <div style="display:flex; align-items:baseline; gap:10px; min-width:0;"><span style="flex:none; width:8px; height:8px; border-radius:50%; background:#0A5DA8; transform:translateY(-2px);"></span><span style="display:flex; flex-direction:column; gap:2px;"><b style="font-size:clamp(14px,1.4vw,17px); line-height:1.2;">22 · Gender-responsive climate action</b><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#666666;">CONFERENCE ROOM 2</span></span></div>
+        <div style="display:flex; align-items:baseline; gap:10px; min-width:0;"><span style="flex:none; width:8px; height:8px; border-radius:50%; background:#E5243B; transform:translateY(-2px);"></span><span style="display:flex; flex-direction:column; gap:2px;"><b style="font-size:clamp(14px,1.4vw,17px); line-height:1.2;">23 · Climate Action Summit</b><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#666666;">GENERAL ASSEMBLY HALL</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="01b Logic" style="padding:0 clamp(16px,5vw,64px) clamp(44px,8vw,120px);">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(20px,3vw,40px);">
+    <p style="margin:0; padding-top:clamp(24px,4vw,48px); border-top:1px solid rgba(17,17,17,0.12); max-width:24ch; font-weight:800;  font-size:clamp(27px,3.43vw,50px); line-height:1; letter-spacing:-0.035em;">Nobody asked for a system. <span style="color: #009EDB;"><br>I said we could do better, then built it in‑house.</span></p>
+    <div style="display:grid; grid-template-columns:{{ logicCols }}; gap:clamp(16px,2.4vw,32px); align-items:start;">
+      <div style="display:flex; flex-direction:column; gap:12px; min-width:0;"><div style="height:{{ logicVisH }}; border-radius:16px; overflow:hidden; position:relative; background:#F3F3F3; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:18px; padding:20px; box-sizing:border-box;">
+          <img src="assets/cas/ppt-image1.png" alt="Climate Action Summit lockup" style="display:block; width:88%; height:auto;">
+          <span style="display:flex; gap:6px;"><span style="width:26px; height:26px; border-radius:50%; background:#4B7B39;"></span><span style="width:26px; height:26px; border-radius:50%; background:#009EDB;"></span><span style="width:26px; height:26px; border-radius:50%; background:#231F20;"></span><span style="width:26px; height:26px; border-radius:50%; background:conic-gradient(#E5243B 0 5.9%,#DDA63A 0 11.8%,#4C9F38 0 17.6%,#C5192D 0 23.5%,#FF3A21 0 29.4%,#26BDE2 0 35.3%,#FCC30B 0 41.2%,#A21942 0 47.1%,#FD6925 0 52.9%,#DD1367 0 58.8%,#FD9D24 0 64.7%,#BF8B2E 0 70.6%,#3F7E44 0 76.5%,#0A97D9 0 82.4%,#56C02B 0 88.2%,#00689D 0 94.1%,#19486A 0 100%);"></span></span>
+          <span style="position:absolute; left:12px; top:10px; font-family:'IBM Plex Mono',monospace; font-size:10px; color:#999999;">BRAND GUIDE.PDF</span>
+        </div><span style="display:flex; align-items:baseline; gap:10px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#666666;">01</span><span style="font-weight:600; font-size:16px; color:#111111;">Given</span></span><span style="font-size:13px; line-height:1.45; color:#666666;">A lockup and SDG colors. Nothing else.</span></div>
+      <div style="display:flex; flex-direction:column; gap:12px; min-width:0;"><div style="height:{{ logicVisH }}; border-radius:16px; overflow:hidden; position:relative; background:#FFFFFF; background:#F3F3F3; display:flex; align-items:center; justify-content:center; gap:14px;">
+          <div style="position:relative; height:84%; aspect-ratio:695 / 1800; background:#FFFFFF; border:1.5px dashed #999999; box-sizing:border-box; overflow:hidden;">
+            <span style="position:absolute; left:22%; right:22%; top:6%; height:16%; border:1.5px dashed #999999; font-family:'IBM Plex Mono',monospace; font-size:8px; color:#666666; display:flex; align-items:center; justify-content:center;">LOCKUP</span>
+            <span style="position:absolute; inset:0; background:#DDDDDD; clip-path:polygon(100% 30%,100% 82%,2% 52%);"></span>
+            <span style="position:absolute; inset:0; background:#BBBBBB; clip-path:polygon(-12% 60%,-12% 112%,86% 86%);"></span>
+            <span style="position:absolute; left:46%; top:45%; display:flex; gap:2px;"><span style="width:9px; height:10px; background:#2E9E48; clip-path:polygon(0 0,100% 50%,0 100%);"></span><span style="width:9px; height:10px; background:#2E9E48; clip-path:polygon(0 0,100% 50%,0 100%);"></span></span>
+            <span style="position:absolute; left:30%; top:61%; display:flex; gap:2px;"><span style="width:9px; height:10px; background:#E5243B; clip-path:polygon(0 0,100% 50%,0 100%);"></span><span style="width:9px; height:10px; background:#E5243B; clip-path:polygon(0 0,100% 50%,0 100%);"></span></span>
+          </div>
+          <span style="font-size:22px; color:#666666;">→</span>
+          <img src="assets/cas/banner-energy.jpg" alt="Template filled as the energy banner" style="display:block; height:84%; width:auto; box-shadow:0 8px 18px rgba(17,17,17,0.15);">
+        </div><span style="display:flex; align-items:baseline; gap:10px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#666666;">02</span><span style="font-weight:600; font-size:16px; color:#111111;">Systemized</span></span><span style="font-size:13px; line-height:1.45; color:#666666;">One template. Swap the photo, get a new theme.</span></div>
+      <div style="display:flex; flex-direction:column; gap:12px; min-width:0;"><div style="height:{{ logicVisH }}; border-radius:16px; overflow:hidden; position:relative; background:#FFFFFF; background:transparent; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); gap:6px;">
+          <a href="#cas-system" style="position:relative; display:block; overflow:hidden; border-radius:8px; background:#F3F3F3;"><img src="assets/cas/banner-main.jpg" alt="BANNERS" loading="lazy" style="position:absolute; inset: 6px 6px 22px 6px; width:calc(100% - 12px); height:calc(100% - 28px); object-fit:contain;"><span style="position:absolute; left:6px; bottom:6px; padding:3px 7px; border-radius:999px; background:rgba(17,17,17,0.78); color:#FFFFFF; font-family:'IBM Plex Mono',monospace; font-size:9px;">BANNERS</span></a><a href="#cas-routes" style="position:relative; display:block; overflow:hidden; border-radius:8px; background:#F3F3F3;"><img src="assets/cas/youth-route-2.jpg" alt="YOUTH" loading="lazy" style="position:absolute; inset: 6px 6px 22px 6px; width:calc(100% - 12px); height:calc(100% - 28px); object-fit:contain;"><span style="position:absolute; left:6px; bottom:6px; padding:3px 7px; border-radius:999px; background:rgba(17,17,17,0.78); color:#FFFFFF; font-family:'IBM Plex Mono',monospace; font-size:9px;">YOUTH</span></a><a href="#cas-hall" style="position:relative; display:block; overflow:hidden; border-radius:8px; background:#F3F3F3;"><img src="assets/cas/backdrop-pattern.jpg" alt="BACKDROP" loading="lazy" style="position:absolute; inset: 6px 6px 22px 6px; width:calc(100% - 12px); height:calc(100% - 28px); object-fit:contain;"><span style="position:absolute; left:6px; bottom:6px; padding:3px 7px; border-radius:999px; background:rgba(17,17,17,0.78); color:#FFFFFF; font-family:'IBM Plex Mono',monospace; font-size:9px;">BACKDROP</span></a>
+          <a href="#cas-live" style="position:relative; display:block; overflow:hidden; border-radius:8px; background:#F3F3F3;"><img src="assets/cas/invitation.jpg" alt="INVITE" loading="lazy" style="position:absolute; inset: 6px 6px 22px 6px; width:calc(100% - 12px); height:calc(100% - 28px); object-fit:contain;"><span style="position:absolute; left:6px; bottom:6px; padding:3px 7px; border-radius:999px; background:rgba(17,17,17,0.78); color:#FFFFFF; font-family:'IBM Plex Mono',monospace; font-size:9px;">INVITE</span></a><a href="#cas-live" style="position:relative; display:block; overflow:hidden; border-radius:8px; background:#F3F3F3;"><img src="assets/cas/web-home.jpg" alt="WEB" loading="lazy" style="position:absolute; inset: 6px 6px 22px 6px; width:calc(100% - 12px); height:calc(100% - 28px); object-fit:contain;"><span style="position:absolute; left:6px; bottom:6px; padding:3px 7px; border-radius:999px; background:rgba(17,17,17,0.78); color:#FFFFFF; font-family:'IBM Plex Mono',monospace; font-size:9px;">WEB</span></a><a href="#cas-deck" style="position:relative; display:block; overflow:hidden; border-radius:8px; background:#F3F3F3;"><img src="assets/cas/deck-wind.jpg" alt="DECK" loading="lazy" style="position:absolute; inset: 6px 6px 22px 6px; width:calc(100% - 12px); height:calc(100% - 28px); object-fit:contain;"><span style="position:absolute; left:6px; bottom:6px; padding:3px 7px; border-radius:999px; background:rgba(17,17,17,0.78); color:#FFFFFF; font-family:'IBM Plex Mono',monospace; font-size:9px;">DECK</span></a>
+        </div><span style="display:flex; align-items:baseline; gap:10px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#666666;">03</span><span style="font-weight:600; font-size:16px; color:#111111;">Shipped</span></span><span style="font-size:13px; line-height:1.45; color:#666666;">Eight asset types, all made in-house.</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="02b Brand kit" style="padding:0 clamp(16px,5vw,64px) clamp(44px,8vw,120px);">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(24px,3.4vw,48px);">
+    <div style="display:flex; flex-direction:column; gap:10px; max-width:760px;">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#666666;">02 · Brand kit</span>
+      <h2 style="margin:0; font-weight:800;  font-size:clamp(31px,4.21vw,62px); line-height:1; letter-spacing:-0.035em;">Given a logo. <span style="color:#009EDB;">Built a kit.</span></h2>
+      <p style="margin:0; font-size:clamp(14px,1.5vw,18px); line-height:1.5; color:#444444; text-wrap:pretty;">All I had was the lockup. Every asset came out of it, one step at a time.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:{{ kitCols }}; gap:clamp(24px,3vw,40px) clamp(16px,2.4vw,32px); align-items:start;">
+      <div style="display:flex; flex-direction:column; gap:12px; min-width:0;">
+        <span style="display:flex; align-items:baseline; gap:8px;"><b style="font-weight:900; font-stretch:62%; font-size:22px; color:#4B7B39;">01</b><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#666666;">THE LOCKUP</span></span>
+        <div style="height:{{ kitVisH }}; display:flex; align-items:flex-end; justify-content:flex-start;"><span style="display:flex; flex-direction:column; align-items:flex-start; gap:6px;"><span style="display:flex; flex-direction:column; font-weight:800; font-stretch:62%; line-height:0.84; font-size:clamp(30px,3vw,44px);"><span>CLIMATE</span><span>ACTION</span><span style="font-size:0.46em; font-weight:700;">SUMMIT 2019</span></span><span style="display:flex; align-items:center; gap:6px;"><span style="display:flex; align-items:center; justify-content:flex-end; gap:2px; width:clamp(52px,5vw,68px); height:clamp(18px,1.8vw,24px); padding-right:3px; box-sizing:border-box; background:#4B7B39;"><span style="flex:none; width:clamp(11px,1.1vw,15px); height:calc(clamp(11px,1.1vw,15px) * 1.15); background:#FFFFFF; clip-path:polygon(0 0,100% 50%,0 100%);"></span><span style="flex:none; width:clamp(11px,1.1vw,15px); height:calc(clamp(11px,1.1vw,15px) * 1.15); background:#FFFFFF; clip-path:polygon(0 0,100% 50%,0 100%);"></span></span><span style="width:clamp(18px,1.8vw,24px); height:clamp(18px,1.8vw,24px); border-radius:50%; background:conic-gradient(#E5243B 0 5.9%,#DDA63A 0 11.8%,#4C9F38 0 17.6%,#C5192D 0 23.5%,#FF3A21 0 29.4%,#26BDE2 0 35.3%,#FCC30B 0 41.2%,#A21942 0 47.1%,#FD6925 0 52.9%,#DD1367 0 58.8%,#FD9D24 0 64.7%,#BF8B2E 0 70.6%,#3F7E44 0 76.5%,#0A97D9 0 82.4%,#56C02B 0 88.2%,#00689D 0 94.1%,#19486A 0 100%); -webkit-mask:radial-gradient(circle, transparent 48%, #000 50%); mask:radial-gradient(circle, transparent 48%, #000 50%);"></span></span></span></div>
+        <span style="font-size:clamp(12px,1.2vw,14px); line-height:1.4; color:#444444; max-width:26ch;">Given. Green block, two arrows, the SDG ring.</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px; min-width:0;">
+        <span style="display:flex; align-items:baseline; gap:8px;"><b style="font-weight:900; font-stretch:62%; font-size:22px; color:#E5243B;">02</b><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#666666;">THE CHEVRON</span></span>
+        <div style="height:{{ kitVisH }}; display:flex; align-items:flex-end; justify-content:flex-start;"><span style="display:flex; align-items:center; gap:3px; padding-bottom:12px;"><span style="flex:none; width:clamp(18px,1.8vw,26px); height:calc(clamp(18px,1.8vw,26px) * 1.15); background:#2E9E48; clip-path:polygon(0 0,100% 50%,0 100%);"></span><span style="flex:none; width:clamp(18px,1.8vw,26px); height:calc(clamp(18px,1.8vw,26px) * 1.15); background:#2E9E48; clip-path:polygon(0 0,100% 50%,0 100%);"></span><span style="width:8px;"></span><span style="flex:none; width:clamp(18px,1.8vw,26px); height:calc(clamp(18px,1.8vw,26px) * 1.15); background:#E5243B; clip-path:polygon(0 0,100% 50%,0 100%);"></span><span style="flex:none; width:clamp(18px,1.8vw,26px); height:calc(clamp(18px,1.8vw,26px) * 1.15); background:#E5243B; clip-path:polygon(0 0,100% 50%,0 100%);"></span><span style="width:8px;"></span><span style="flex:none; width:clamp(18px,1.8vw,26px); height:calc(clamp(18px,1.8vw,26px) * 1.15); background:#0A5DA8; clip-path:polygon(0 0,100% 50%,0 100%);"></span><span style="flex:none; width:clamp(18px,1.8vw,26px); height:calc(clamp(18px,1.8vw,26px) * 1.15); background:#1E88C9; clip-path:polygon(0 0,100% 50%,0 100%);"></span></span></div>
+        <span style="font-size:clamp(12px,1.2vw,14px); line-height:1.4; color:#444444; max-width:26ch;">Pulled the arrows out. Recolored from the ring.</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px; min-width:0;">
+        <span style="display:flex; align-items:baseline; gap:8px;"><b style="font-weight:900; font-stretch:62%; font-size:22px; color:#E08A00;">03</b><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#666666;">THE CUT</span></span>
+        <div style="height:{{ kitVisH }}; display:flex; align-items:flex-end; justify-content:flex-start;"><span style="position:relative; display:block; width:100%; max-width:130px; height:80%;"><span style="position:absolute; inset:0; background:#4B7B39; clip-path:polygon(100% 10%,100% 90%,12% 50%);"></span><span style="position:absolute; inset:0; background:#2E9E48; clip-path:polygon(-12% 58%,-12% 138%,76% 98%);"></span></span></div>
+        <span style="font-size:clamp(12px,1.2vw,14px); line-height:1.4; color:#444444; max-width:26ch;">The arrow’s angle, blown up to frame photos.</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px; min-width:0;">
+        <span style="display:flex; align-items:baseline; gap:8px;"><b style="font-weight:900; font-stretch:62%; font-size:22px; color:#DD1367;">04</b><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#666666;">THE BANNER</span></span>
+        <div style="height:{{ kitVisH }}; display:flex; align-items:flex-end; justify-content:flex-start;"><img src="assets/cas/banner-energy.jpg" alt="Finished energy banner" style="display:block; height:100%; width:auto; box-shadow:0 10px 24px rgba(17,17,17,0.18);"></div>
+        <span style="font-size:clamp(12px,1.2vw,14px); line-height:1.4; color:#444444; max-width:26ch;">Put together. The rule for every surface.</span>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns:{{ kitCols2 }}; gap:clamp(24px,3vw,40px) clamp(24px,4vw,64px); align-items:start;">
+      <div style="display:flex; flex-direction:column; gap:12px; min-width:0;">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#666666;">TYPE</span>
+        <span style="font-weight:800; font-stretch:62%; font-size:clamp(44px,4.6vw,68px); line-height:0.85;">AaBb</span>
+        <span style="font-size:clamp(12px,1.2vw,14px); line-height:1.4; color:#444444;">Condensed caps for headlines. Humanist sans for reading.</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px; min-width:0;">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#666666;">COLOR · SDG ONLY AS ACCENTS</span>
+        <div style="display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:clamp(6px,1vw,12px); max-width:560px;"><div style="display:flex; flex-direction:column; gap:6px; min-width:0;"><span style="aspect-ratio:1; border-radius:10px; background:#4B7B39; border:0;"></span><b style="font-size:clamp(11px,1.1vw,13px);">Summit</b><span style="font-family:'IBM Plex Mono',monospace; font-size:clamp(8px,0.9vw,10px); color:#666666;">#4B7B39</span></div><div style="display:flex; flex-direction:column; gap:6px; min-width:0;"><span style="aspect-ratio:1; border-radius:10px; background:#009EDB; border:0;"></span><b style="font-size:clamp(11px,1.1vw,13px);">UN blue</b><span style="font-family:'IBM Plex Mono',monospace; font-size:clamp(8px,0.9vw,10px); color:#666666;">#009EDB</span></div><div style="display:flex; flex-direction:column; gap:6px; min-width:0;"><span style="aspect-ratio:1; border-radius:10px; background:#231F20; border:0;"></span><b style="font-size:clamp(11px,1.1vw,13px);">Ink</b><span style="font-family:'IBM Plex Mono',monospace; font-size:clamp(8px,0.9vw,10px); color:#666666;">#231F20</span></div><div style="display:flex; flex-direction:column; gap:6px; min-width:0;"><span style="aspect-ratio:1; border-radius:10px; background:#2E9E48; border:0;"></span><b style="font-size:clamp(11px,1.1vw,13px);">Go</b><span style="font-family:'IBM Plex Mono',monospace; font-size:clamp(8px,0.9vw,10px); color:#666666;">#2E9E48</span></div><div style="display:flex; flex-direction:column; gap:6px; min-width:0;"><span style="aspect-ratio:1; border-radius:10px; background:#E5243B; border:0;"></span><b style="font-size:clamp(11px,1.1vw,13px);">Urgent</b><span style="font-family:'IBM Plex Mono',monospace; font-size:clamp(8px,0.9vw,10px); color:#666666;">#E5243B</span></div><div style="display:flex; flex-direction:column; gap:6px; min-width:0;"><span style="aspect-ratio:1; border-radius:10px; background:#FFFFFF; border:1px solid #E8E8E8;"></span><b style="font-size:clamp(11px,1.1vw,13px);">Paper</b><span style="font-family:'IBM Plex Mono',monospace; font-size:clamp(8px,0.9vw,10px); color:#666666;">#FFFFFF</span></div></div>
+        <span style="height:8px; max-width:560px; border-radius:4px; background:linear-gradient(90deg,#E5243B 0 5.9%,#DDA63A 0 11.8%,#4C9F38 0 17.6%,#C5192D 0 23.5%,#FF3A21 0 29.4%,#26BDE2 0 35.3%,#FCC30B 0 41.2%,#A21942 0 47.1%,#FD6925 0 52.9%,#DD1367 0 58.8%,#FD9D24 0 64.7%,#BF8B2E 0 70.6%,#3F7E44 0 76.5%,#0A97D9 0 82.4%,#56C02B 0 88.2%,#00689D 0 94.1%,#19486A 0 100%);"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cas-system" data-screen-label="03 System" style="padding:clamp(44px,8vw,120px) clamp(16px,5vw,64px); background:#111111; color:#FFFFFF;">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(20px,3.4vw,48px);">
+    <div style="display:grid; grid-template-columns:{{ headCols }}; gap:clamp(10px,2vw,24px) clamp(24px,5vw,72px); align-items:end;">
+      <div style="display:flex; flex-direction:column; gap:10px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#9A9A9A;">03 · The system</span><h2 style="margin:0; font-weight:800;  font-size:clamp(31px,4.21vw,62px); line-height:1; letter-spacing:-0.035em;">Same rule.<br><span style="color:#4DC3F0;">New photo.</span></h2></div>
+      <p style="margin:0; font-size:clamp(14px,1.5vw,18px); line-height:1.5; color:#B5B5B5; text-wrap:pretty;">Lockup on white. A diagonal cut. Two photos. Four chevron pairs in SDG colors. Change only the photography and you get a new theme.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:{{ anaCols }}; gap:clamp(16px,4vw,64px); align-items:center;">
+      <div style="position:relative; display:flex; justify-content:center; align-items:flex-end; height:{{ fanH }}; min-width:0;">
+        <div style="position:relative; z-index:1; flex:none; display:flex; flex-direction:column; align-items:center; height:86%; aspect-ratio:695 / 1880; width:auto; transform:translateX(14%) rotate(-5deg);">
+          <span style="flex:none; width:calc(100% + 6px); height:6px; border-radius:3px; background:linear-gradient(180deg,#D7DBD5,#8E958C);"></span>
+          <img src="assets/cas/banner-main.jpg" alt="Main roll-up banner" style="flex:1; min-height:0; width:100%; object-fit:cover; display:block; box-shadow:0 16px 40px rgba(0,0,0,0.45);">
+          <span style="flex:none; width:calc(100% + 18px); height:14px; border-radius:3px 3px 6px 6px; background:linear-gradient(180deg,#E3E6E1 0%,#A9AFA6 55%,#6E746B 100%);"></span>
+          <span style="flex:none; display:flex; justify-content:space-between; width:calc(100% + 30px);"><span style="width:22px; height:4px; border-radius:2px; background:#5E645C;"></span><span style="width:22px; height:4px; border-radius:2px; background:#5E645C;"></span></span>
+          <span style="flex:none; width:calc(100% + 24px); height:10px; margin-top:2px; border-radius:50%; background:radial-gradient(ellipse at center, rgba(0,0,0,0.6), transparent 70%);"></span>
+        </div>
+        <div style="position:relative; z-index:2; flex:none; display:flex; flex-direction:column; align-items:center; height:100%; aspect-ratio:695 / 1880; width:auto; transform:none;">
+          <span style="flex:none; width:calc(100% + 6px); height:6px; border-radius:3px; background:linear-gradient(180deg,#D7DBD5,#8E958C);"></span>
+          <img src="assets/cas/banner-energy.jpg" alt="Energy roll-up banner with a Mongolian ger and solar panel" style="flex:1; min-height:0; width:100%; object-fit:cover; display:block; box-shadow:0 16px 40px rgba(0,0,0,0.45);">
+          <span style="flex:none; width:calc(100% + 18px); height:14px; border-radius:3px 3px 6px 6px; background:linear-gradient(180deg,#E3E6E1 0%,#A9AFA6 55%,#6E746B 100%);"></span>
+          <span style="flex:none; display:flex; justify-content:space-between; width:calc(100% + 30px);"><span style="width:22px; height:4px; border-radius:2px; background:#5E645C;"></span><span style="width:22px; height:4px; border-radius:2px; background:#5E645C;"></span></span>
+          <span style="flex:none; width:calc(100% + 24px); height:10px; margin-top:2px; border-radius:50%; background:radial-gradient(ellipse at center, rgba(0,0,0,0.6), transparent 70%);"></span>
+        </div>
+        <div style="position:relative; z-index:1; flex:none; display:flex; flex-direction:column; align-items:center; height:86%; aspect-ratio:695 / 1880; width:auto; transform:translateX(-14%) rotate(5deg);">
+          <span style="flex:none; width:calc(100% + 6px); height:6px; border-radius:3px; background:linear-gradient(180deg,#D7DBD5,#8E958C);"></span>
+          <img src="assets/cas/banner-youth.jpg" alt="Youth Climate Summit roll-up banner" style="flex:1; min-height:0; width:100%; object-fit:cover; display:block; box-shadow:0 16px 40px rgba(0,0,0,0.45);">
+          <span style="flex:none; width:calc(100% + 18px); height:14px; border-radius:3px 3px 6px 6px; background:linear-gradient(180deg,#E3E6E1 0%,#A9AFA6 55%,#6E746B 100%);"></span>
+          <span style="flex:none; display:flex; justify-content:space-between; width:calc(100% + 30px);"><span style="width:22px; height:4px; border-radius:2px; background:#5E645C;"></span><span style="width:22px; height:4px; border-radius:2px; background:#5E645C;"></span></span>
+          <span style="flex:none; width:calc(100% + 24px); height:10px; margin-top:2px; border-radius:50%; background:radial-gradient(ellipse at center, rgba(0,0,0,0.6), transparent 70%);"></span>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column;">
+        <sc-for list="{{ rules }}" as="r" hint-placeholder-count="4">
+          <div style="display:grid; grid-template-columns:clamp(40px,5vw,64px) minmax(0,1fr); gap:clamp(10px,1.6vw,18px); align-items:center; padding:clamp(10px,1.6vw,18px) 0; border-top:1px solid rgba(255,255,255,0.12);">
+            <span style="font-weight:900; font-stretch:62%; font-size:clamp(34px,4vw,56px); line-height:0.8; color:{{ r.c }};">{{ r.n }}</span>
+            <span style="display:flex; flex-direction:column; gap:4px;"><b style="font-size:clamp(15px,1.6vw,20px);">{{ r.t }}</b><span style="display:{{ descD }}; font-size:15px; line-height:1.45; color:#B5B5B5;">{{ r.d }}</span></span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <span style="display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#9A9A9A;"><span>11 THEMES PITCHED · 8 SHOWN · 33″ × 86″</span><span>swipe →</span></span>
+      <div class="cs" style="display:flex; gap:clamp(36px,4vw,56px); overflow-x:auto; padding:0 24px 10px; scroll-snap-type:x mandatory;">
+        <sc-for list="{{ family }}" as="b" hint-placeholder-count="8">
+          <figure style="margin:0; flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:14px; scroll-snap-align:start; padding-top:8px;">
+            <div style="display:flex; flex-direction:column; align-items:center; width:{{ famW }};">
+              <span style="width:calc(100% + 6px); height:6px; border-radius:3px; background:linear-gradient(180deg,#D7DBD5,#8E958C);"></span>
+              <img src="{{ b.src }}" alt="{{ b.theme }} banner" loading="lazy" style="display:block; height:{{ famH }}; width:100%; object-fit:cover; box-shadow:0 10px 30px rgba(0,0,0,0.45);">
+              <span style="width:calc(100% + 18px); height:14px; border-radius:3px 3px 6px 6px; background:linear-gradient(180deg,#E3E6E1 0%,#A9AFA6 55%,#6E746B 100%);"></span>
+              <span style="display:flex; justify-content:space-between; width:calc(100% + 30px);"><span style="width:22px; height:4px; border-radius:2px; background:#5E645C;"></span><span style="width:22px; height:4px; border-radius:2px; background:#5E645C;"></span></span>
+              <span style="width:calc(100% + 24px); height:10px; margin-top:2px; border-radius:50%; background:radial-gradient(ellipse at center, rgba(0,0,0,0.55), transparent 70%);"></span>
+            </div>
+            <figcaption style="display:flex; flex-direction:column; align-items:center; gap:3px; text-align:center;"><span style="font-weight:800; font-stretch:62%; font-size:17px;  color:#FFFFFF;">{{ b.theme }}</span><span style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:#9A9A9A;">{{ b.t }}</span></figcaption>
+          </figure>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cas-routes" data-screen-label="04 Routes" style="position:relative; padding:clamp(44px,7vw,110px) clamp(16px,5vw,64px); background:#111111; color:#FFFFFF; overflow:hidden;">
+  <div style="max-width:1320px; margin:0 auto; display:grid; grid-template-columns:{{ routeCols }}; gap:clamp(20px,4vw,64px); align-items:center;">
+    <div style="display:flex; flex-direction:column; gap:clamp(10px,1.6vw,16px);">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#D9D9D9;">04 · Youth Climate Summit</span>
+      <h2 style="margin:0; font-weight:800;  font-size:clamp(31px,4.21vw,62px); line-height:1; letter-spacing:-0.035em;">Three routes.<br><span style="color:#FCC30B;">One rule.</span></h2>
+      <p style="margin:0; font-size:clamp(14px,1.4vw,17px); line-height:1.5; color:#E6E6E6; max-width:36ch;">Five routes pitched, three printed. The lockup flips to green and faces carry the theme. Tap a route.</p>
+      <div style="display:flex; flex-direction:column; gap:6px; margin-top:clamp(4px,1vw,10px);">
+        <sc-for list="{{ routes }}" as="r" hint-placeholder-count="3">
+          <button onClick="{{ r.pick }}" style="display:grid; grid-template-columns:44px minmax(0,1fr); gap:12px; align-items:center; text-align:left; padding:10px 14px; border-radius:14px; border:0; cursor:pointer; background:{{ r.rowBg }}; color:#FFFFFF; font-family:'Archivo',sans-serif; transition:background .25s ease;">
+            <span style="font-weight:900; font-stretch:62%; font-size:34px; line-height:0.8; color:{{ r.numC }};">{{ r.n }}</span>
+            <span style="display:flex; flex-direction:column; gap:2px;"><b style="font-size:16px;">{{ r.t }}</b><span style="font-size:13px; line-height:1.35; color:#D9D9D9;">{{ r.d }}</span></span>
+          </button>
+        </sc-for>
+      </div>
+      <span style="font-family:'Caveat',cursive; font-weight:700; font-size:clamp(24px,2.4vw,30px); color:#FCC30B; transform:rotate(-3deg); transform-origin:left center; display:inline-block; margin-top:6px;">all three got printed ↗</span>
+    </div>
+    <div style="position:relative; display:flex; justify-content:center; align-items:flex-end; gap:clamp(14px,2.4vw,32px); height:{{ routeH }};">
+      <sc-for list="{{ routes }}" as="r" hint-placeholder-count="3">
+        <button onClick="{{ r.pick }}" aria-label="{{ r.t }}" style="flex:none; height:{{ r.h }}; aspect-ratio:349 / 980; width:auto; display:flex; flex-direction:column; align-items:center; padding:0; border:0; background:transparent; cursor:pointer; opacity:{{ r.op }}; transition:height .45s cubic-bezier(.2,.8,.2,1), opacity .3s ease;">
+          <span style="flex:none; width:calc(100% + 6px); height:6px; border-radius:3px; background:linear-gradient(180deg,#E3E6E1,#8E958C);"></span>
+          <img src="{{ r.src }}" alt="Youth Climate Summit banner, route {{ r.n }}" style="flex:1; min-height:0; width:100%; object-fit:cover; display:block; box-shadow:0 20px 50px rgba(0,0,0,0.45);">
+          <span style="flex:none; width:calc(100% + 18px); height:14px; border-radius:3px 3px 6px 6px; background:linear-gradient(180deg,#E3E6E1 0%,#A9AFA6 55%,#6E746B 100%);"></span>
+          <span style="flex:none; display:flex; justify-content:space-between; width:calc(100% + 30px);"><span style="width:22px; height:4px; border-radius:2px; background:#3A3F38;"></span><span style="width:22px; height:4px; border-radius:2px; background:#3A3F38;"></span></span>
+          <span style="flex:none; width:calc(100% + 24px); height:12px; margin-top:2px; border-radius:50%; background:radial-gradient(ellipse at center, rgba(0,0,0,0.45), transparent 70%);"></span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="cas-hall" data-screen-label="05 In the hall" style="padding:clamp(44px,8vw,120px) clamp(16px,5vw,64px);">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(16px,2.6vw,32px);">
+    <div style="display:grid; grid-template-columns:{{ headCols }}; gap:clamp(10px,2vw,24px) clamp(24px,5vw,72px); align-items:end;">
+      <div style="display:flex; flex-direction:column; gap:10px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#666666;">05 · In the hall</span><h2 style="margin:0; font-weight:800;  font-size:clamp(31px,4.21vw,62px); line-height:1; letter-spacing:-0.035em;">34 pieces.<br><span style="color:#0A5DA8;">Zero reprints.</span></h2></div>
+      <div style="display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(6px,1vw,12px);">
+        <sc-for list="{{ run }}" as="r" hint-placeholder-count="4"><div style="display:flex; flex-direction:column; gap:4px;"><span style="font-weight:900; font-stretch:62%; font-size:clamp(32px,4vw,56px); line-height:0.85; color:{{ r.c }};">{{ r.n }}</span><span style="font-family:'IBM Plex Mono',monospace; font-size:clamp(9px,1vw,11px); color:#666666;">{{ r.t }}</span></div></sc-for>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns:{{ hallCols }}; gap:clamp(8px,1.4vw,16px);">
+      <figure style="margin:0; position:relative; border-radius:clamp(14px,2vw,24px); overflow:hidden; aspect-ratio:{{ gaAR }}; grid-column:{{ gaSpan }};"><img src="assets/cas/photo-a.jpg" alt="Summit stage in the General Assembly Hall" loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;"><figcaption style="position:absolute; left:12px; bottom:12px; padding:6px 10px; border-radius:999px; background:rgba(17,17,17,0.75); color:#FFFFFF; font-family:'IBM Plex Mono',monospace; font-size:11px;">GA HALL · 23 SEPT</figcaption></figure>
+      <div style="order:{{ confOrder }}; display:grid; grid-template-rows:{{ hallRows }}; grid-template-columns:{{ hallSub }}; gap:clamp(8px,1.4vw,16px);">
+        
+        <figure style="margin:0; position:relative; border-radius:clamp(14px,2vw,24px); overflow:hidden; min-height:{{ confH }};"><img src="assets/cas/photo-b.jpg" alt="Thematic banners behind the dais in a UN conference room" loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 42%;"><figcaption style="position:absolute; left:12px; bottom:12px; padding:6px 10px; border-radius:999px; background:rgba(17,17,17,0.75); color:#FFFFFF; font-family:'IBM Plex Mono',monospace; font-size:11px;">THEMATIC SET · LIVE</figcaption></figure>
+      </div>
+    <figure style="margin:0; position:relative; border-radius:clamp(14px,2vw,24px); overflow:hidden; min-height:{{ outsideH }};"><img src="assets/cas/outside-hall.jpg" alt="Yanjaa beside the main banner outside the General Assembly Hall" loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 72%;"><figcaption style="position:absolute; left:12px; bottom:12px; padding:6px 10px; border-radius:999px; background:rgba(17,17,17,0.75); color:#FFFFFF; font-family:'IBM Plex Mono',monospace; font-size:11px;">OUTSIDE THE HALL · MAIN ×18</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="cas-live" data-screen-label="06 Digital" style="padding:clamp(44px,8vw,120px) clamp(16px,5vw,64px); background:#F3F3F3;">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(18px,2.6vw,32px);">
+    <div style="display:grid; grid-template-columns:{{ headCols }}; gap:clamp(10px,2vw,24px) clamp(24px,5vw,72px); align-items:end;">
+      <div style="display:flex; flex-direction:column; gap:10px;"><span style="display:flex; gap:10px; align-items:center; font-family:'IBM Plex Mono',monospace; font-size:12px; color:#666666;">06 · Digital <span style="padding:4px 9px; border-radius:999px; background:#E5243B; color:#FFFFFF; font-size:10.5px;">PROPOSED, 2019</span></span><h2 style="margin:0; font-weight:800;  font-size:clamp(31px,4.21vw,62px); line-height:1; letter-spacing:-0.035em;">A site that never shipped.</h2></div>
+      <p style="margin:0; font-size:clamp(14px,1.5vw,18px); line-height:1.5; color:#444444; text-wrap:pretty;">Leadership backed it and it came close to build. Rebuilt live from the original comps, plus a reimagined take. Switch between them.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:14px; margin-bottom:clamp(12px,2vw,24px);">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#666666;">BEFORE / AFTER · SCROLL EACH</span>
+      <div style="display:grid; grid-template-columns:{{ baCols }}; gap:clamp(14px,2vw,28px); padding-right:clamp(40px,6vw,96px);">
+        <figure style="margin:0; display:flex; flex-direction:column; gap:10px; min-width:0;">
+          <div style="border-radius:12px; overflow:hidden; background:#FFFFFF; box-shadow:0 20px 50px rgba(17,17,17,0.14);"><div style="display:flex; align-items:center; gap:6px; padding:9px 12px; background:#E8E8E8;"><span style="width:9px; height:9px; border-radius:50%; background:#C8C8C8;"></span><span style="width:9px; height:9px; border-radius:50%; background:#C8C8C8;"></span><span style="width:9px; height:9px; border-radius:50%; background:#C8C8C8;"></span></div><div class="cs" style="height:{{ baH }}; overflow-y:auto;"><img src="assets/cas/web/before-unorg.jpg" alt="The 2019 Climate Action Summit page on un.org as it shipped" style="display:block; width:100%; height:auto;"></div></div>
+          <figcaption style="display:flex; justify-content:space-between; gap:10px; font-size:14px;"><b>Before</b><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#666666;">UN.ORG · AS SHIPPED</span></figcaption>
+        </figure>
+        <figure style="margin:0; display:flex; flex-direction:column; gap:10px; min-width:0;">
+          <div style="border-radius:12px; overflow:hidden; background:#FFFFFF; box-shadow:0 20px 50px rgba(17,17,17,0.14);"><div style="display:flex; align-items:center; gap:6px; padding:9px 12px; background:#E8E8E8;"><span style="width:9px; height:9px; border-radius:50%; background:#C8C8C8;"></span><span style="width:9px; height:9px; border-radius:50%; background:#C8C8C8;"></span><span style="width:9px; height:9px; border-radius:50%; background:#C8C8C8;"></span></div><div class="cs" style="height:{{ baH }}; overflow-y:auto; background:#FFFFFF;"><img src="assets/cas/site-after.png" alt="Proposed Climate Action Summit website, full page" style="display:block; width:100%; height:auto;"></div></div>
+          <figcaption style="display:flex; justify-content:space-between; gap:10px; font-size:14px;"><b style="color:#009EDB;">After</b><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#666666;">MY PROPOSAL · LIVE</span></figcaption>
+        </figure>
+      </div>
+    </div>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+    <div style="position:relative; padding:0 clamp(40px,6vw,96px) clamp(40px,5vw,72px) 0;">
+    <div style="min-width:0; border-radius:14px; overflow:hidden; background:#FFFFFF; box-shadow:0 40px 90px rgba(17,17,17,0.18);">
+      <div style="display:flex; align-items:center; gap:6px; padding:10px 14px; background:#E8E8E8;"><span style="width:10px; height:10px; border-radius:50%; background:#C8C8C8;"></span><span style="width:10px; height:10px; border-radius:50%; background:#C8C8C8;"></span><span style="width:10px; height:10px; border-radius:50%; background:#C8C8C8;"></span><span style="margin-left:12px; display:flex; gap:2px; padding:3px; border-radius:999px; background:#FFFFFF;"><sc-for list="{{ siteTabs }}" as="t" hint-placeholder-count="2"><button onClick="{{ t.pick }}" style="border:0; cursor:pointer; padding:5px 12px; border-radius:999px; background:{{ t.bg }}; color:{{ t.ink }}; font-family:'IBM Plex Mono',monospace; font-size:11.5px;">{{ t.t }}</button></sc-for></span><a href="{{ siteSrc }}" style="margin-left:auto; font-family:'IBM Plex Mono',monospace; font-size:12px;">Open full ↗</a></div>
+      <div data-cas-browser="1" style="position:relative; width:100%; aspect-ratio:{{ browserAR }}; overflow:hidden; background:#FFFFFF;"><iframe src="{{ siteSrc }}" title="Climate Action Summit website" style="position:absolute; left:0; top:0; width:{{ siteW }}; height:{{ siteHt }}; border:0; transform:scale({{ siteScale }}); transform-origin:0 0; background:#FFFFFF;"></iframe></div>
+    </div>
+    <figure style="position:absolute; right:clamp(16px,3vw,48px); bottom:0; z-index:2; margin:0; display:flex; flex-direction:column; align-items:center; gap:10px;">
+      <div style="padding: 9px; border-radius: 40px; background: #111111; box-shadow: 0 40px 90px rgba(17,17,17,0.22);">
+        <div style="position: relative; width: {{ phIn }}; height: {{ phInH }}; border-radius: 31px; overflow: hidden; background: #FFFFFF;">
+          <iframe src="{{ siteSrc }}" title="Climate Action Summit website on mobile" style="position:absolute; left:0; top:0; width:375px; height:780px; border:0; transform:scale({{ phScale }}); transform-origin:0 0;"></iframe>
+        </div>
+      </div>
+      <figcaption style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#666666;">MOBILE · SCROLL IT</figcaption>
+    </figure>
+    </div>
+    </sc-if>
+    
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <a href="Climate Action Summit Website.dc.html" style="display:flex; flex-direction:column; gap:10px; padding:18px; border-radius:18px; background:#111111; color:#FFFFFF; text-decoration:none;">
+      <span style="font-weight:900; font-stretch:62%; font-size:34px; line-height:0.95; letter-spacing:-0.01em;">The race to net zero <span style="color:#4DC3F0;">starts here.</span></span>
+      <span style="font-size:13px; color:#B5B5B5;">Live concept. Best viewed on a laptop.</span>
+      <span style="align-self:flex-start; padding:10px 16px; border-radius:999px; background:#FFFFFF; color:#111111; font-weight:700; font-size:14px;">Open the site ↗</span>
+    </a>
+    </sc-if>
+    
+  </div>
+</section>
+
+<section id="cas-agenda" data-screen-label="06b Agenda" style="padding:clamp(44px,8vw,120px) clamp(16px,5vw,64px);">
+  <div style="max-width:1320px; margin:0 auto; display:grid; grid-template-columns:{{ agCols }}; gap:clamp(20px,4vw,72px); align-items:center;">
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#666666;">07 · Weekend agenda</span>
+      <h2 style="margin:0; font-weight:800;  font-size:clamp(31px,4.21vw,62px); line-height:1; letter-spacing:-0.035em;">Tap a day.<br><span style="color:#0A5DA8;">New for 2019.</span></h2>
+      <p style="margin:0; font-size:clamp(14px,1.5vw,18px); line-height:1.5; color:#444444; max-width:40ch;">Agendas went out as flat PDFs. I made ours interactive, by hand, in the same system. Rebuilt here so you can try it.</p>
+    </div>
+    <div style="justify-self:center; width:min(100%,340px); border-radius:40px; padding:10px; background:#111111; box-shadow:0 30px 70px rgba(17,17,17,0.25);">
+      <div style="border-radius:31px; overflow:hidden; background:#FFFFFF; display:flex; flex-direction:column;">
+        <div style="padding:22px 18px 12px; display:flex; flex-direction:column; gap:12px;">
+          <img src="assets/cas/ppt-image1.png" alt="Climate Action Summit" style="display:block; width:100%; height:auto;">
+          <span style="font-weight:900; font-stretch:62%; font-size:30px; line-height:0.95; letter-spacing:-0.01em;">Summit weekend</span>
+          <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px;">
+            <sc-for list="{{ days }}" as="d" hint-placeholder-count="3"><button onClick="{{ d.pick }}" style="border:0; cursor:pointer; border-radius:12px; padding:8px 0; background:{{ d.bg }}; color:{{ d.ink }}; font-family:'Archivo',sans-serif; display:flex; flex-direction:column; align-items:center; gap:2px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:10px;">{{ d.wd }}</span><b style="font-weight:900; font-stretch:62%; font-size:26px; line-height:0.9;">{{ d.n }}</b></button></sc-for>
+          </div>
+        </div>
+        <div style="padding:6px 18px 22px; display:flex; flex-direction:column; gap:8px; min-height:230px;">
+          <sc-for list="{{ dayItems }}" as="it" hint-placeholder-count="2">
+            <div style="display:grid; grid-template-columns:4px minmax(0,1fr); gap:10px; padding:10px 12px; border-radius:12px; background:#FFFFFF;"><span style="border-radius:2px; background:{{ it.c }};"></span><span style="display:flex; flex-direction:column; gap:3px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:#666666;">{{ it.time }}</span><b style="font-size:15px; line-height:1.2;">{{ it.t }}</b><span style="font-size:12px; color:#444444;">{{ it.where }}</span></span></div>
+          </sc-for>
+          <span style="margin-top:auto; align-self:flex-start; padding:9px 14px; border-radius:999px; background:#009EDB; color:#FFFFFF; font-weight:700; font-size:13px;">Add to calendar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cas-deck" data-screen-label="06c Deck" style="padding:clamp(44px,8vw,120px) clamp(16px,5vw,64px); background:#111111; color:#FFFFFF;">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(18px,3vw,36px);">
+    <div style="display:grid; grid-template-columns:{{ headCols }}; gap:clamp(10px,2vw,24px) clamp(24px,5vw,72px); align-items:end;">
+      <div style="display:flex; flex-direction:column; gap:10px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#9A9A9A;">08 · Outcome deck</span><h2 style="margin:0; font-weight:800;  font-size:clamp(31px,4.21vw,62px); line-height:1; letter-spacing:-0.035em;">After the summit, <span style="color:#4DC3F0;">the follow-up.</span></h2></div>
+      <p style="margin:0; font-size:clamp(14px,1.5vw,18px); line-height:1.5; color:#B5B5B5;">A PowerPoint master so the team could report commitments themselves. Nine layouts, same cut, same chevrons. Swipe through.</p>
+    </div>
+    <div class="cs" style="display:flex; gap:clamp(10px,1.6vw,20px); overflow-x:auto; padding-bottom:10px; scroll-snap-type:x mandatory;">
+      <div style="flex:0 0 {{ slideW }}; aspect-ratio:16 / 9; position:relative; overflow:hidden; background:#FFFFFF; color:#231F20; border-radius:8px; scroll-snap-align:start;">
+        <img src="assets/cas/deck-wind.jpg" alt="" style="position:absolute; right:0; top:0; width:46%; height:100%; object-fit:cover; clip-path:polygon(38% 0,100% 0,100% 100%,0 100%);">
+        <div style="position:absolute; left:6%; top:12%; width:52%; display:flex; flex-direction:column; gap:6%; height:76%;"><img src="assets/cas/ppt-image1.png" alt="Climate Action Summit lockup" style="display:block; width:100%; height:auto;"><span style="font-weight:900; font-stretch:62%; font-size:clamp(18px,2.4vw,34px); line-height:0.95; letter-spacing:-0.01em;">Commitments and follow-up</span><span style="margin-top:auto; font-family:'IBM Plex Mono',monospace; font-size:clamp(8px,0.9vw,11px); color:#666666;">10/30/2019</span></div>
+      </div>
+      <div style="flex:0 0 {{ slideW }}; aspect-ratio:16 / 9; position:relative; overflow:hidden; background:#FFFFFF; color:#231F20; border-radius:8px; scroll-snap-align:start; padding:5% 6%; box-sizing:border-box; display:flex; flex-direction:column; gap:7%;">
+        <span style="font-weight:900; font-stretch:62%; font-size:clamp(16px,2vw,28px); line-height:1; ">Categories</span>
+        <div style="flex:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2%;"><div style="background:#4B7B39; color:#FFFFFF; padding:8%; display:flex; flex-direction:column; justify-content:space-between; clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%);"><b style="font-weight:900; font-stretch:62%; font-size:clamp(18px,2.2vw,30px);">01</b><span style="font-weight:700; font-size:clamp(7px,0.85vw,12px); line-height:1.15; padding-right:16%; overflow-wrap:anywhere; hyphens:auto;">POLICY PRESCRIPTION / CALL FOR ACTION</span></div><div style="background:#009EDB; color:#FFFFFF; padding:8%; display:flex; flex-direction:column; justify-content:space-between; clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%);"><b style="font-weight:900; font-stretch:62%; font-size:clamp(18px,2.2vw,30px);">02</b><span style="font-weight:700; font-size:clamp(7px,0.85vw,12px); line-height:1.15; padding-right:16%; overflow-wrap:anywhere; hyphens:auto;">CONCRETE SUPPORT TO DEVELOPING COUNTRIES</span></div><div style="background:#E5243B; color:#FFFFFF; padding:8%; display:flex; flex-direction:column; justify-content:space-between; clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%);"><b style="font-weight:900; font-stretch:62%; font-size:clamp(18px,2.2vw,30px);">03</b><span style="font-weight:700; font-size:clamp(7px,0.85vw,12px); line-height:1.15; padding-right:16%; overflow-wrap:anywhere; hyphens:auto;">TRANSFORM­ATIONAL ROADMAP</span></div></div>
+      </div>
+      <div style="flex:0 0 {{ slideW }}; aspect-ratio:16 / 9; position:relative; overflow:hidden; background:#FFFFFF; color:#231F20; border-radius:8px; scroll-snap-align:start;">
+        <img src="assets/cas/deck-sunset.jpg" alt="" style="position:absolute; left:0; top:0; width:18%; height:100%; object-fit:cover;">
+        <div style="position:absolute; left:24%; right:6%; top:10%; bottom:10%; display:flex; flex-direction:column; gap:5%;">
+          <span style="font-family:'IBM Plex Mono',monospace; font-size:clamp(7px,0.8vw,10px); color:#009EDB;">UNFCCC</span>
+          <span style="font-weight:900; font-stretch:62%; font-size:clamp(15px,1.9vw,26px); line-height:0.95; letter-spacing:-0.01em;">Climate Ambition Alliance: net zero 2050</span>
+          <span style="display:flex; align-items:baseline; gap:8px;"><b style="font-weight:900; font-stretch:62%; font-size:clamp(28px,3.6vw,52px); line-height:0.85; color:#4B7B39;">280</b><span style="font-size:clamp(8px,1vw,13px); line-height:1.3;">coalition members working toward net-zero CO2 by 2050</span></span>
+          <span style="margin-top:auto; display:flex; gap:4px;"><span style="width:12px; height:14px; background:#2E9E48; clip-path:polygon(0 0,100% 50%,0 100%);"></span><span style="width:12px; height:14px; background:#E5243B; clip-path:polygon(0 0,100% 50%,0 100%);"></span><span style="width:12px; height:14px; background:#0A5DA8; clip-path:polygon(0 0,100% 50%,0 100%);"></span></span>
+        </div>
+      </div>
+      <div style="flex:0 0 {{ slideW }}; aspect-ratio:16 / 9; position:relative; overflow:hidden; background:#FFFFFF; color:#231F20; border-radius:8px; scroll-snap-align:start; background:#4B7B39; color:#FFFFFF;">
+  <span style="position:absolute; inset:0; background:#2E9E48; clip-path:polygon(100% 20%,100% 100%,30% 100%);"></span>
+  <div style="position:absolute; left:6%; top:14%; display:flex; flex-direction:column; gap:10px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:clamp(7px,0.8vw,10px); color:#D9F0D2;">SECTION 02</span><span style="font-weight:900; font-stretch:62%; font-size:clamp(26px,3.6vw,52px); line-height:0.95; ">Energy<br>transition</span></div>
+  <span style="position:absolute; right:8%; bottom:12%; display:flex; gap:6px;"><span style="width:22px; height:25px; background:#FFFFFF; clip-path:polygon(0 0,100% 50%,0 100%);"></span><span style="width:22px; height:25px; background:#FFFFFF; clip-path:polygon(0 0,100% 50%,0 100%);"></span></span>
+</div>
+      <div style="flex:0 0 {{ slideW }}; aspect-ratio:16 / 9; position:relative; overflow:hidden; background:#FFFFFF; color:#231F20; border-radius:8px; scroll-snap-align:start; padding:5% 6%; box-sizing:border-box; display:flex; flex-direction:column; gap:6%;">
+  <span style="font-weight:900; font-stretch:62%; font-size:clamp(16px,2vw,28px); line-height:0.95; ">Agenda</span>
+  <div style="display:flex; flex-direction:column;"><span style="display:grid; grid-template-columns:14% 1fr; align-items:center; padding:2.4% 0; border-top:1px solid #E6E6E6;"><b style="font-weight:900; font-stretch:62%; font-size:clamp(14px,1.8vw,24px); color:#4B7B39;">01</b><span style="font-weight:600; font-size:clamp(9px,1.1vw,15px);">Opening and context</span></span><span style="display:grid; grid-template-columns:14% 1fr; align-items:center; padding:2.4% 0; border-top:1px solid #E6E6E6;"><b style="font-weight:900; font-stretch:62%; font-size:clamp(14px,1.8vw,24px); color:#009EDB;">02</b><span style="font-weight:600; font-size:clamp(9px,1.1vw,15px);">Commitments by action area</span></span><span style="display:grid; grid-template-columns:14% 1fr; align-items:center; padding:2.4% 0; border-top:1px solid #E6E6E6;"><b style="font-weight:900; font-stretch:62%; font-size:clamp(14px,1.8vw,24px); color:#E5243B;">03</b><span style="font-weight:600; font-size:clamp(9px,1.1vw,15px);">Financing and partners</span></span><span style="display:grid; grid-template-columns:14% 1fr; align-items:center; padding:2.4% 0; border-top:1px solid #E6E6E6;"><b style="font-weight:900; font-stretch:62%; font-size:clamp(14px,1.8vw,24px); color:#E08A00;">04</b><span style="font-weight:600; font-size:clamp(9px,1.1vw,15px);">Next steps to COP25</span></span></div>
+  <span style="position:absolute; left:6%; right:6%; bottom:6%; display:flex; justify-content:space-between; align-items:center;"><span style="font-family:'IBM Plex Mono',monospace; font-size:clamp(7px,0.8vw,10px); color:#666666; white-space:nowrap;">CAS 2019</span><span style="display:flex; gap:3px;"><span style="width:9px; height:10px; background:#2E9E48; clip-path:polygon(0 0,100% 50%,0 100%);"></span><span style="width:9px; height:10px; background:#E5243B; clip-path:polygon(0 0,100% 50%,0 100%);"></span><span style="width:9px; height:10px; background:#0A5DA8; clip-path:polygon(0 0,100% 50%,0 100%);"></span></span></span>
+</div>
+      <div style="flex:0 0 {{ slideW }}; aspect-ratio:16 / 9; position:relative; overflow:hidden; background:#FFFFFF; color:#231F20; border-radius:8px; scroll-snap-align:start; padding:5% 6%; box-sizing:border-box; display:flex; flex-direction:column; gap:6%;">
+  <span style="font-weight:900; font-stretch:62%; font-size:clamp(16px,2vw,28px); line-height:0.95; ">By the numbers</span>
+  <div style="flex:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4%; align-content:start;"><span style="display:flex; flex-direction:column; gap:6%; padding-top:6%; border-top:3px solid #4B7B39;"><b style="font-weight:900; font-stretch:62%; font-size:clamp(30px,4vw,58px); line-height:0.85; color:#4B7B39;">77</b><span style="font-size:clamp(8px,0.95vw,13px); line-height:1.3;">countries committed to net zero by 2050</span></span><span style="display:flex; flex-direction:column; gap:6%; padding-top:6%; border-top:3px solid #009EDB;"><b style="font-weight:900; font-stretch:62%; font-size:clamp(30px,4vw,58px); line-height:0.85; color:#009EDB;">70</b><span style="font-size:clamp(8px,0.95vw,13px); line-height:1.3;">countries to boost their plans by 2020</span></span><span style="display:flex; flex-direction:column; gap:6%; padding-top:6%; border-top:3px solid #E5243B;"><b style="font-weight:900; font-stretch:62%; font-size:clamp(30px,4vw,58px); line-height:0.85; color:#E5243B;">9</b><span style="font-size:clamp(8px,0.95vw,13px); line-height:1.3;">action areas reporting</span></span></div>
+  <span style="position:absolute; left:6%; right:6%; bottom:6%; display:flex; justify-content:space-between; align-items:center;"><span style="font-family:'IBM Plex Mono',monospace; font-size:clamp(7px,0.8vw,10px); color:#666666; white-space:nowrap;">CAS 2019</span><span style="display:flex; gap:3px;"><span style="width:9px; height:10px; background:#2E9E48; clip-path:polygon(0 0,100% 50%,0 100%);"></span><span style="width:9px; height:10px; background:#E5243B; clip-path:polygon(0 0,100% 50%,0 100%);"></span><span style="width:9px; height:10px; background:#0A5DA8; clip-path:polygon(0 0,100% 50%,0 100%);"></span></span></span>
+</div>
+      <div style="flex:0 0 {{ slideW }}; aspect-ratio:16 / 9; position:relative; overflow:hidden; background:#FFFFFF; color:#231F20; border-radius:8px; scroll-snap-align:start; ">
+  <img src="assets/cas/photo-a.jpg" alt="" style="position:absolute; left:0; top:0; width:56%; height:100%; object-fit:cover; clip-path:polygon(0 0,100% 0,72% 100%,0 100%);">
+  <div style="position:absolute; left:58%; right:6%; top:14%; display:flex; flex-direction:column; gap:10%;"><span style="font-family:'IBM Plex Mono',monospace; font-size:clamp(7px,0.8vw,10px); color:#009EDB;">IN THE HALL</span><span style="font-weight:900; font-stretch:62%; font-size:clamp(14px,1.8vw,24px); line-height:0.95; ">Leaders came with plans, not speeches.</span><span style="font-size:clamp(8px,0.95vw,13px); line-height:1.4; color:#444444;">Use this layout for a story, a case or a country spotlight.</span></div>
+</div>
+      <div style="flex:0 0 {{ slideW }}; aspect-ratio:16 / 9; position:relative; overflow:hidden; background:#FFFFFF; color:#231F20; border-radius:8px; scroll-snap-align:start; background:#1F2A1E; color:#FFFFFF; box-shadow:inset 0 0 0 1px rgba(255,255,255,0.12);">
+  <span style="position:absolute; left:6%; top:12%; display:flex; gap:4px;"><span style="width:16px; height:18px; background:#2E9E48; clip-path:polygon(0 0,100% 50%,0 100%);"></span><span style="width:16px; height:18px; background:#2E9E48; clip-path:polygon(0 0,100% 50%,0 100%);"></span></span>
+  <div style="position:absolute; left:6%; right:10%; top:30%; display:flex; flex-direction:column; gap:8%;"><span style="font-weight:900; font-stretch:62%; font-size:clamp(16px,2.2vw,32px); line-height:0.95; ">“The best time to act was yesterday. The second best is now.”</span><span style="font-family:'IBM Plex Mono',monospace; font-size:clamp(7px,0.8vw,10px); color:#BBBBBB;">QUOTE · NAME, TITLE</span></div>
+</div>
+      <div style="flex:0 0 {{ slideW }}; aspect-ratio:16 / 9; position:relative; overflow:hidden; background:#FFFFFF; color:#231F20; border-radius:8px; scroll-snap-align:start; ">
+  <img src="assets/cas/outside-hall.jpg" alt="" style="position:absolute; right:0; top:0; width:46%; height:100%; object-fit:cover; object-position:50% 70%; clip-path:polygon(38% 0,100% 0,100% 100%,0 100%);">
+  <div style="position:absolute; left:6%; top:14%; width:50%; display:flex; flex-direction:column; gap:8%;"><span style="font-weight:900; font-stretch:62%; font-size:clamp(24px,3.4vw,48px); line-height:0.95; ">Thank you</span><span style="font-size:clamp(8px,0.95vw,13px); line-height:1.4; color:#444444;">un.org/climatechange</span></div>
+  <img src="assets/cas/ppt-image1.png" alt="Climate Action Summit lockup" style="position:absolute; left:6%; bottom:10%; width:40%; height:auto;">
+</div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="99 Close" style="padding:clamp(56px,8vw,120px) clamp(16px,5vw,64px); background:#009EDB; color:#FFFFFF;">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:24px;">
+    <p style="margin:0; max-width:16ch; font-weight:800;  font-size:clamp(31px,4.37vw,66px); line-height:1; letter-spacing:-0.035em;">Design that helps a room find <span style="font-family:'Caveat',cursive; font-weight:700; font-stretch:100%; text-transform:none; color:#FCC30B;">each other.</span></p>
+    <span style="display:flex; gap:12px; flex-wrap:wrap;"><a href="Inside Yemen Case Study.dc.html" style="padding:12px 20px; border-radius:999px; border:1px solid rgba(255,255,255,0.4); color:#FFFFFF; font-weight:600; text-decoration:none;">← Inside Yemen</a><a href="Portfolio Home.dc.html" style="padding:12px 20px; border-radius:999px; background:#FFFFFF; color:#111111; font-weight:700; text-decoration:none;">All work</a></span>
+  </div>
+</section>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { vw: window.innerWidth, route: 1, day: 2, site: 0 };
+  componentDidMount() { this._bro = new ResizeObserver(() => { const el = document.querySelector('[data-cas-browser]'); const w = el && el.clientWidth; if (w && w !== this.state.bw) this.setState({ bw: w }); }); this._bt = setInterval(() => { const el = document.querySelector('[data-cas-browser]'); if (el) { clearInterval(this._bt); this._bro.observe(el); } }, 200); this._rs = () => this.setState({ vw: window.innerWidth }); window.addEventListener('resize', this._rs); }
+  componentWillUnmount() { window.removeEventListener('resize', this._rs); }
+  renderVals() {
+    const vw = this.state.vw, mob = vw < 640, tab = vw < 1100;
+    return {
+      isMobile: mob, isDesktop: !mob, descD: mob ? 'none' : 'block',
+      heroCols: mob ? 'minmax(0,1fr)' : 'minmax(0,1.1fr) minmax(0,1fr)', heroAR: mob ? '4 / 3' : '1024 / 760',
+      headCols: mob ? 'minmax(0,1fr)' : 'minmax(0,1fr) minmax(0,2fr)', phIn: tab ? '140px' : '200px', phInH: tab ? '291px' : '416px', phScale: tab ? (140 / 375).toFixed(4) : (200 / 375).toFixed(4), browserAR: mob ? '4 / 5' : '16 / 10', siteW: mob ? '100%' : '1440px', siteHt: mob ? '100%' : '900px', siteScale: mob ? 1 : ((Math.min(vw - 2 * Math.min(64, Math.max(16, vw * 0.05)), 1320) - Math.min(96, Math.max(40, vw * 0.06))) / 1440).toFixed(4), baCols: mob ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))', baH: mob ? '420px' : '560px',
+      siteSrc: this.state.site === 0 ? 'Climate Action Summit 2019 Site.dc.html' : 'Climate Action Summit Website.dc.html',
+      siteTabs: ['2019 · as proposed', 'Reimagined'].map((t, i) => ({ t, bg: i === this.state.site ? '#111111' : 'transparent', ink: i === this.state.site ? '#FFFFFF' : '#666666', pick: () => this.setState({ site: i }) })),
+      evCols: mob ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))', logicCols: mob ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))', logicVisH: mob ? '200px' : '240px', agCols: mob ? 'minmax(0,1fr)' : 'minmax(0,1.2fr) minmax(0,1fr)', slideW: mob ? '86%' : 'min(46%, 560px)',
+      assetsList: [['Banners ×34','#cas-system','#009EDB'],['Youth routes','#cas-routes','#DD1367'],['Backdrop','#cas-hall','#231F20'],['Email invite','#cas-live','#009EDB'],['Weekend agenda','#cas-agenda','#0A5DA8'],['Web proposal','#cas-live','#E5243B'],['Outcome deck','#cas-deck','#FCC30B'],['Event signage','#cas-hall','#231F20']].map(a => ({ t: a[0], href: a[1], bg: a[2], ink: a[2] === '#FCC30B' ? '#231F20' : '#FFFFFF' })),
+      days: [['SAT','21'],['SUN','22'],['MON','23']].map((d, i) => ({ wd: d[0], n: d[1], bg: i === this.state.day ? '#111111' : '#FFFFFF', ink: i === this.state.day ? '#FFFFFF' : '#111111', pick: () => this.setState({ day: i }) })),
+      dayItems: [
+        [{ time: 'ALL DAY', t: 'Youth Climate Summit', where: 'UN Headquarters', c: '#009EDB' }],
+        [{ time: '10.00 – 11.30', t: 'Solutions for gender-responsive climate action', where: 'Conference Room 2 · by invitation', c: '#0A5DA8' }],
+        [{ time: 'MORNING', t: 'Climate Action Summit opens', where: 'General Assembly Hall', c: '#E5243B' }, { time: 'ALL DAY', t: 'Nine action areas present plans', where: 'GA Hall + conference rooms', c: '#FCC30B' }]
+      ][this.state.day], kitCols: mob ? 'repeat(2,minmax(0,1fr))' : 'repeat(4,minmax(0,1fr))', kitCols2: mob ? 'minmax(0,1fr)' : 'minmax(0,1fr) minmax(0,3fr)', kitVisH: mob ? '110px' : '140px',
+      anaCols: mob ? 'minmax(0,1fr)' : 'minmax(0,1.2fr) minmax(0,1fr)', fanH: mob ? '300px' : (tab ? '340px' : '540px'),
+      rules: [
+        { n: '1', t: 'Lockup on white', d: 'UN emblem, condensed wordmark, the green chevron block and the SDG ring.', c: '#4DC3F0' },
+        { n: '2', t: 'The diagonal cut', d: 'One angle, every format. It reads as forward motion from across the hall.', c: '#FFFFFF' },
+        { n: '3', t: 'Two photos', d: 'Top tells the theme. Bottom grounds it in land or water.', c: '#26BDE2' },
+        { n: '4', t: 'Four chevron pairs', d: 'Green, red and two blues. Fast-forward, in SDG colors.', c: '#E5243B' }
+      ],
+      family: [
+        { src: 'assets/cas/banner-main.jpg', theme: 'Main', t: 'WIND + WETLAND · ×18' },
+        { src: 'assets/cas/banner-ga-hall.jpg', theme: 'GA Hall', t: 'ENTRANCE · ×2' },
+        { src: 'assets/cas/banner-energy.jpg', theme: 'Energy', t: 'SOLAR GER + WIND' },
+        { src: 'assets/cas/banner-industry.jpg', theme: 'Industry', t: 'PORTS + GREEN' },
+        { src: 'assets/cas/banner-resilience.jpg', theme: 'Resilience', t: 'PLANTING + WIND FARMS' },
+        { src: 'assets/cas/banner-innovation.jpg', theme: 'Innovation', t: 'CODE + NEW GROWTH' },
+        { src: 'assets/cas/banner-youth.jpg', theme: 'Youth Summit', t: 'GREEN LOCKUP · ×3' },
+        { src: 'assets/cas/banner-youth-voice.jpg', theme: 'Youth Voice', t: 'DELEGATES + SDGS' }
+      ], famH: mob ? '200px' : '290px', famW: mob ? '77px' : '112px',
+      routeCols: mob ? 'minmax(0,1fr)' : 'minmax(0,1fr) minmax(0,1.5fr)', routeH: mob ? '320px' : (tab ? '440px' : '540px'),
+      routes: [
+        { n: '1', t: 'In the room', d: 'Delegates mid-debate. Youth as participants.', src: 'assets/cas/youth-route-1.jpg' },
+        { n: '2', t: 'Taking the mic', d: 'One voice up front, the SDGs behind her.', src: 'assets/cas/youth-route-2.jpg' },
+        { n: '3', t: 'Learn it, live it', d: 'From the classroom to the coastline.', src: 'assets/cas/youth-route-3.jpg' }
+      ].map((r, i) => { const on = i === this.state.route; return { ...r, h: on ? '100%' : '82%', op: on ? 1 : 0.62, rowBg: on ? 'rgba(17,17,17,0.35)' : 'transparent', numC: on ? '#FCC30B' : 'rgba(255,255,255,0.45)', pick: () => this.setState({ route: i }) }; }),
+      run: [ { n: '18', t: 'MAIN', c: '#009EDB' }, { n: '2', t: 'GA HALL', c: '#0A5DA8' }, { n: '3', t: 'YOUTH', c: '#DD1367' }, { n: '11', t: 'THEMATIC', c: '#C98A00' } ],
+      hallCols: mob ? 'repeat(3,minmax(0,1fr))' : 'minmax(0,1fr) minmax(0,1.6fr) minmax(0,0.75fr)', outsideH: mob ? '280px' : '0px',
+      hallRows: mob ? 'auto' : 'minmax(0,1fr)', hallSub: 'minmax(0,1fr)', gaAR: mob ? 'auto' : '3 / 2', gaSpan: 'auto', confOrder: '-1', confH: mob ? '280px' : '140px',
+      digCols: mob ? 'minmax(0,1fr)' : 'minmax(0,1fr) minmax(0,1.6fr)',
+      comps: ['assets/cas/web-home.jpg', 'assets/cas/web-about.jpg', 'assets/cas/web-portfolios.jpg', 'assets/cas/web-advocates.jpg', 'assets/cas/web-newsroom.jpg'],
+      compH: mob ? '220px' : '320px'
+    };
+  }
+}
+</script>
+</body>
+</html>
