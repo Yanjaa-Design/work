@@ -16,13 +16,14 @@
 </helmet>
 <main style="font-family:'Instrument Sans',sans-serif; color:#111111; background:#F4F3EF; min-height:100vh;">
 
-  <header style="position:sticky; top:0; z-index:10; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:clamp(12px,2vw,18px) clamp(16px,5vw,64px); background:rgba(244,243,239,0.88); backdrop-filter:blur(10px);">
-    <a href="#top" style="font-weight:600; font-size:16px; letter-spacing:-0.01em;">Yanjaa</a>
+  <header style="position:sticky; top:0; z-index:10; padding:clamp(12px,2vw,18px) clamp(16px,5vw,64px); background:rgba(244,243,239,0.88); backdrop-filter:blur(10px);"><div style="max-width:1280px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:16px;">
+    <a href="#top" style="display:flex; align-items:baseline; gap:6px; font-weight:600; font-size:16px; letter-spacing:-0.01em;"><span>Yanjaa</span><span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; font-size:15px; color:#8A887F;">means art</span></a>
     <nav style="display:flex; gap:clamp(14px,2.5vw,28px); font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase;">
       <a href="#work">Work</a>
       <a href="About.dc.html">About</a>
       <a href="mailto:yanjaa.design@gmail.com">Contact</a>
     </nav>
+  </div>
   </header>
 
   <section id="top" data-screen-label="01 Intro" style="max-width:1280px; margin:0 auto; padding:clamp(28px,9vw,128px) clamp(16px,5vw,64px) clamp(28px,6vw,80px); display:flex; flex-direction:column; gap:clamp(14px,2.6vw,28px);">
@@ -56,7 +57,7 @@
               <div style="position:relative; aspect-ratio:4 / 3; border-radius:clamp(12px,1.6vw,18px); overflow:hidden; container-type:inline-size; background:{{ p.bg }}; display:flex; align-items:center; justify-content:center;">
                 <sc-if value="{{ p.isLockup }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex; flex-direction:column; align-items:flex-start;"><span style="display:flex; align-items:center; gap:8px; line-height:1;"><span style="font-family:'Caveat',cursive; font-weight:700; font-size:28cqw; color:#F0793F; transform:rotate(-3deg); display:inline-block;">Hi</span><span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:11cqw; color:#DC3F1B;">×</span><span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:21cqw; letter-spacing:-0.03em; color:#4DB1FF;">AI</span></span></span></sc-if>
                 <sc-if value="{{ p.isPhone }}" hint-placeholder-val="{{ false }}"><div style="position:absolute; right:14%; bottom:0; width:32%; border-radius:7cqw 7cqw 0 0; padding:1.9cqw 1.9cqw 0; background:#111111;"><div style="aspect-ratio:9 / 15; border-radius:5.4cqw 5.4cqw 0 0; overflow:hidden;"><div role="img" aria-label="{{ p.title }}" style="width:100%; height:100%; background-image:{{ p.bgImg }}; background-size:100% auto; background-position:50% 0; background-repeat:no-repeat;"></div></div></div></sc-if>
-                <sc-if value="{{ p.isBanners }}" hint-placeholder-val="{{ false }}"><div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 50% 100%, #4E9A47 0%, #2F6B2C 70%);"><img src="assets/cas/banner-main.jpg" alt="" style="position: absolute; height: 96%; aspect-ratio: 695 / 1880; object-fit: cover; display: block; transform: rotate(-5deg); box-shadow: 0 2cqw 5cqw rgba(0,0,0,0.35); left: 30%; top: 20%"><div style="position:absolute; right:10%; bottom:0; z-index:2; width:30%; border-radius:7cqw 7cqw 0 0; padding:1.8cqw 1.8cqw 0; background:#111111; box-shadow:0 2cqw 6cqw rgba(0,0,0,0.4);"><div style="aspect-ratio:9 / 15; border-radius:5.2cqw 5.2cqw 0 0; overflow:hidden; background:#FFFFFF; display:flex; flex-direction:column; font-family:'Archivo',sans-serif;"><div style="display:flex; justify-content:space-between; align-items:center; padding:2.2cqw 2.4cqw;"><span style="background:#4B7B39; color:#FFFFFF; font-weight:800; font-size:1.3cqw; line-height:1; padding:0.6cqw 0.8cqw;">CLIMATE ACTION</span><span style="width:4.2cqw; height:4.2cqw; border-radius:50%; background:#0A0A0A;"></span></div><div style="position:relative; flex:1; background:#0A0A0A url('assets/cas/og/home-hero.jpg') center / cover; display:flex; flex-direction:column; justify-content:flex-end; gap:1.4cqw; padding:2.6cqw;"><span style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,10,10,0) 30%, rgba(10,10,10,0.85) 100%);"></span><span style="position:relative; color:#BFE6F7; font-size:1.1cqw; font-weight:600; letter-spacing:0.1em;">23 SEPT 2019 · NEW YORK</span><span style="position:relative; color:#FFFFFF; font-weight:800; font-size:4.4cqw; line-height:0.9; letter-spacing:-0.04em;">A race we can win.</span><span style="position:relative; align-self:flex-start; margin-top:0.8cqw; padding:1cqw 1.8cqw; border-radius:999px; background:#FFFFFF; color:#0A0A0A; font-weight:700; font-size:1.3cqw;">See the outcomes →</span></div></div></div></div></sc-if>
+                <sc-if value="{{ p.isBanners }}" hint-placeholder-val="{{ false }}"><div style="position:absolute; inset:0; overflow:hidden; background:radial-gradient(120% 90% at 50% 100%, #4E9A47 0%, #2F6B2C 70%);"><img src="assets/cas/banner-main.jpg" alt="" style="position:absolute; left:38%; top:24%; height:100%; aspect-ratio:695 / 1880; object-fit:cover; display:block; transform:rotate(-6deg); z-index:1; box-shadow:0 2cqw 5cqw rgba(0,0,0,0.35);"><img src="assets/cas/banner-energy.jpg" alt="" style="position:absolute; left:53%; top:16%; height:104%; aspect-ratio:695 / 1880; object-fit:cover; display:block; transform:rotate(0deg); z-index:3; box-shadow:0 2cqw 5cqw rgba(0,0,0,0.35);"><img src="assets/cas/banner-youth.jpg" alt="" style="position:absolute; left:68%; top:24%; height:100%; aspect-ratio:695 / 1880; object-fit:cover; display:block; transform:rotate(6deg); z-index:2; box-shadow:0 2cqw 5cqw rgba(0,0,0,0.35);"></div></sc-if>
                 <sc-if value="{{ p.isReport }}" hint-placeholder-val="{{ false }}"><div style="position:absolute; inset:0;"><div style="position:absolute; right:42%; bottom:13%; width:27%; aspect-ratio:210 / 297; border-radius:1px 3px 3px 1px; transform:perspective(900px) rotateY(-10deg); box-shadow:1.5px 0 0 #F7F6F2, 3px 1px 0 #E4E2DC, 4.5px 2px 0 #F7F6F2, 6px 3px 0 #D9D6CF, 10px 14px 24px rgba(17,17,17,0.22);"><img src="assets/cerf/20-cover.png" alt="CERF 2020 report, before" style="display:block; width:100%; height:100%; object-fit:cover; border-radius:1px 3px 3px 1px;"><span style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(0,0,0,0.3) 0%, rgba(255,255,255,0.22) 2.4%, rgba(0,0,0,0.12) 4.5%, rgba(0,0,0,0) 10%);"></span></div><div style="position:absolute; right:12%; bottom:8%; width:34%; aspect-ratio:210 / 297; border-radius:1px 3px 3px 1px; transform:perspective(900px) rotateY(-10deg); box-shadow:1.5px 0 0 #F7F6F2, 3px 1px 0 #E4E2DC, 4.5px 2px 0 #F7F6F2, 6px 3px 0 #D9D6CF, 16px 22px 36px rgba(17,17,17,0.3);"><img src="assets/cerf/23-cover.png" alt="CERF 2023 report, after" style="display:block; width:100%; height:100%; object-fit:cover; border-radius:1px 3px 3px 1px;"><span style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(0,0,0,0.3) 0%, rgba(255,255,255,0.22) 2.4%, rgba(0,0,0,0.12) 4.5%, rgba(0,0,0,0) 10%);"></span></div></div></sc-if>
                 <sc-if value="{{ p.isMark }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="{{ p.title }}" style="width:{{ p.w }}; height:70%; background-image:{{ p.bgImg }}; background-size:contain; background-position:center; background-repeat:no-repeat;"></div></sc-if>
                 <sc-if value="{{ desk }}" hint-placeholder-val="{{ true }}"><span style="position:absolute; left:18px; bottom:16px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.14em; color:{{ p.ink }};">{{ p.kicker }}</span></sc-if>
@@ -79,6 +80,7 @@
     <div style="max-width:1280px; margin:0 auto; padding:clamp(40px,9vw,120px) clamp(16px,5vw,64px); display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,320px),1fr)); gap:40px 64px; align-items:end;">
       <div style="display:flex; flex-direction:column; gap:20px;">
         <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:#A3A29B;">ABOUT</span>
+        <span style="align-self:flex-start; display:flex; align-items:baseline; gap:10px; font-size:clamp(22px,2.4vw,30px); line-height:1; letter-spacing:-0.02em;"><span style="padding:4px 14px 6px; border:2px solid #F4B819; border-radius:50%; transform:rotate(-4deg); font-weight:600; color:#F4F3EF;">Yanjaa</span><span style="font-family:'Instrument Serif',serif; font-style:italic; color:#F4B819;">means art.</span></span>
         <h2 style="margin:0; font-weight:600; font-size:clamp(32px,4vw,56px); line-height:1; letter-spacing:-0.04em; text-wrap:balance;">Have a brand, an event or a site to build? <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#F4B819;">Let's talk.</span></h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:20px;">
@@ -86,7 +88,28 @@
         <div style="display:flex; flex-wrap:wrap; gap:12px 24px; font-family:'IBM Plex Mono',monospace; font-size:13px;">
           <a href="mailto:yanjaa.design@gmail.com" style="color:#F4F3EF;">yanjaa.design@gmail.com ↗</a>
           <a href="https://www.linkedin.com/in/yanjaadesign/" target="_blank" style="color:#F4F3EF;">LinkedIn ↗</a>
+          <a href="About.dc.html" style="color:#F4B819;">The long version →</a>
           </div>
+      </div>
+    </div>
+    <div data-screen-label="03b Vouched" style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,5vw,64px) clamp(48px,9vw,120px); display:flex; flex-direction:column; gap:clamp(20px,3vw,32px);">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; padding-top:clamp(28px,4vw,48px); border-top:1px solid #2A2A28;">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:#A3A29B;">IN THEIR WORDS</span>
+        <a href="https://www.linkedin.com/in/yanjaadesign/details/recommendations/" target="_blank" style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#A3A29B;">7 recommendations on LinkedIn ↗</a>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,260px),1fr)); gap:clamp(20px,3vw,40px); padding-top:clamp(8px,1.6vw,16px);">
+        <figure style="margin:0; display:flex; flex-direction:column; gap:14px; padding-top:16px; border-top:2px solid #F0793F;">
+          <blockquote style="margin:0; font-size:17px; line-height:1.45; color:#F4F3EF; text-wrap:pretty;">“…making her designs not only visually appealing but also user-centric and practical.”</blockquote>
+          <figcaption style="display:flex; flex-direction:column; gap:2px; font-size:13px;"><b style="font-weight:600; color:#F4F3EF;">Javier Cueto</b><span style="color:#A3A29B;">Head of Design · UN OCHA</span></figcaption>
+        </figure>
+        <figure style="margin:0; display:flex; flex-direction:column; gap:14px; padding-top:16px; border-top:2px solid #4DB1FF;">
+          <blockquote style="margin:0; font-size:17px; line-height:1.45; color:#F4F3EF; text-wrap:pretty;">“The graphic design work she did for multiple donor advocacy products for OCHA were visually stunning.”</blockquote>
+          <figcaption style="display:flex; flex-direction:column; gap:2px; font-size:13px;"><b style="font-weight:600; color:#F4F3EF;">Christine Domingo-Cool</b><span style="color:#A3A29B;">Managed Yanjaa · UN OCHA</span></figcaption>
+        </figure>
+        <figure style="margin:0; display:flex; flex-direction:column; gap:14px; padding-top:16px; border-top:2px solid #F4F3EF;">
+          <blockquote style="margin:0; font-size:17px; line-height:1.45; color:#F4F3EF; text-wrap:pretty;">“Among the top 20% of all graduate students with whom I have worked in 35 years of teaching.”</blockquote>
+          <figcaption style="display:flex; flex-direction:column; gap:2px; font-size:13px;"><b style="font-weight:600; color:#F4F3EF;">Alex W. White</b><span style="color:#A3A29B;">Design author · Chair, MPS Design Management</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
