@@ -168,7 +168,7 @@ a { color:#0A0A0A; text-decoration:none; } a:hover { color:#009EDB; }
       </sc-if>
       <sc-if value="{{ pPort }}" hint-placeholder-val="{{ false }}">
         <p style="margin:0; font-weight:700; font-size:clamp(22px,2.4vw,32px); line-height:1.2; letter-spacing:-0.025em; max-width:30ch; text-wrap:pretty;">Nine portfolios with the highest potential to curb emissions and build resilience.</p>
-        <img src="assets/cas/og/portfolios-illus.jpg" alt="Illustration of the action areas" style="display:block; width:100%; height:auto; border-radius:16px;">
+        <img src="assets/cas/og/portfolios-illus.png" alt="Illustration of the action areas" style="display:block; width:100%; height:auto; border-radius:16px;">
         <div style="display:grid; grid-template-columns:{{ cols2 }}; gap:clamp(10px,1.4vw,14px);">
           <sc-for list="{{ ports }}" as="p" hint-placeholder-count="9"><a href="#" style="display:flex; flex-direction:column; gap:10px; padding:clamp(18px,2vw,24px); border-radius:16px; background:{{ p.bg }}; color:#0A0A0A; transition:transform .2s ease;" style-hover="transform:translateY(-3px); color:#0A0A0A;"><span style="font-size:12px; font-weight:600; color:#666666;">{{ p.n }}</span><b style="font-size:19px; font-weight:700; line-height:1.2; letter-spacing:-0.02em;">{{ p.t }}</b><span style="font-size:14px; line-height:1.55; color:#444444;">{{ p.x }}</span><span style="margin-top:auto; font-size:13px; font-weight:600;">Read more →</span></a></sc-for>
         </div>
@@ -201,7 +201,7 @@ a { color:#0A0A0A; text-decoration:none; } a:hover { color:#009EDB; }
     <section style="display:grid; grid-template-columns:{{ cols2 }}; gap:clamp(28px,4vw,64px); align-items:start;">
       <div style="display:flex; flex-direction:column; gap:20px;">
         <div style="display:flex; flex-direction:column; gap:12px;"><span style="font-size:12px; font-weight:600; letter-spacing:0.14em; color:#009EDB;">02 — VIDEO</span><h2 style="margin:0; font-weight:800; font-size:clamp(30px,3.6vw,48px); line-height:0.95; letter-spacing:-0.035em;">Watch.</h2></div>
-        <a href="#" style="display:flex; flex-direction:column; gap:14px; color:#0A0A0A;" style-hover="color:#0A0A0A;"><span style="position:relative; display:block; border-radius:16px; overflow:hidden;"><img src="assets/cas/og/newsroom-vid.jpg" alt="UN Chief with youth in New Zealand" style="display:block; width:100%; aspect-ratio:16 / 9; object-fit:cover;"><span style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:64px; height:64px; border-radius:50%; background:rgba(255,255,255,0.95); display:flex; align-items:center; justify-content:center; font-size:20px; padding-left:4px; box-sizing:border-box;">▶</span><span style="position:absolute; left:12px; top:12px; padding:4px 10px; border-radius:999px; background:#FCC30B; font-weight:700; font-size:11px; letter-spacing:0.04em;">FOCUS ON YOUTH</span></span><span style="font-size:13px; color:#777777;">23 June 2019</span><b style="font-size:clamp(18px,1.7vw,22px); font-weight:700; line-height:1.25; letter-spacing:-0.015em;">UN Chief with youth in New Zealand: engaging youth in the Pacific on climate action</b></a>
+        <a href="#" style="display:flex; flex-direction:column; gap:14px; color:#0A0A0A;" style-hover="color:#0A0A0A;"><span style="position:relative; display:block; border-radius:16px; overflow:hidden;"><img src="assets/cas/og/newsroom-vid.png" alt="UN Chief with youth in New Zealand" style="display:block; width:100%; aspect-ratio:16 / 9; object-fit:cover;"><span style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:64px; height:64px; border-radius:50%; background:rgba(255,255,255,0.95); display:flex; align-items:center; justify-content:center; font-size:20px; padding-left:4px; box-sizing:border-box;">▶</span><span style="position:absolute; left:12px; top:12px; padding:4px 10px; border-radius:999px; background:#FCC30B; font-weight:700; font-size:11px; letter-spacing:0.04em;">FOCUS ON YOUTH</span></span><span style="font-size:13px; color:#777777;">23 June 2019</span><b style="font-size:clamp(18px,1.7vw,22px); font-weight:700; line-height:1.25; letter-spacing:-0.015em;">UN Chief with youth in New Zealand: engaging youth in the Pacific on climate action</b></a>
       </div>
       <div style="display:flex; flex-direction:column; gap:20px;">
         <div style="display:flex; flex-direction:column; gap:12px;"><span style="font-size:12px; font-weight:600; letter-spacing:0.14em; color:#009EDB;">03 — SPEECHES</span><h2 style="margin:0; font-weight:800; font-size:clamp(30px,3.6vw,48px); line-height:0.95; letter-spacing:-0.035em;">In his words.</h2></div>
@@ -433,10 +433,10 @@ class Component extends DCLogic {
         ['Social and Political Drivers', 'Cleaner air, decent jobs, and protection for workers and vulnerable groups.', '#F4F4F4']
       ].map(([t, x, bg], i) => ({ t, x, bg, n: String(i + 1).padStart(2, '0') })),
       people: [
-        { img: 'assets/cas/og/advocates-p1.jpg', n: 'LEONARDO DICAPRIO', r: 'UN Messenger of Peace' },
-        { img: 'assets/cas/og/advocates-p2.jpg', n: 'PETER THOMSON', r: 'Special Envoy on Oceans' },
-        { img: 'assets/cas/og/advocates-p3.jpg', n: 'GISELE BÜNDCHEN', r: 'UNEP Goodwill Ambassador' },
-        { img: 'assets/cas/og/advocates-p4.jpg', n: 'ADRIAN GRENIER', r: 'UNEP Goodwill Ambassador' }
+        { img: 'assets/cas/og/advocates-p1.png', n: 'LEONARDO DICAPRIO', r: 'UN Messenger of Peace' },
+        { img: 'assets/cas/og/advocates-p2.png', n: 'PETER THOMSON', r: 'Special Envoy on Oceans' },
+        { img: 'assets/cas/og/advocates-p3.png', n: 'GISELE BÜNDCHEN', r: 'UNEP Goodwill Ambassador' },
+        { img: 'assets/cas/og/advocates-p4.png', n: 'ADRIAN GRENIER', r: 'UNEP Goodwill Ambassador' }
       ].map((p, i) => ({ ...p, nm: ['Leonardo DiCaprio', 'Peter Thomson', 'Gisele Bündchen', 'Adrian Grenier'][i] })),
       press6: [
         { d: 'Sep 23, 2019', t: 'Winners of the 2019 UN Global Climate Action Awards announced' },
