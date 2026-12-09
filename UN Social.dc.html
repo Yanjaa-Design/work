@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body { margin:0; background:#0E0E0D; }
+a { color:#F4F3EF; text-decoration:none; } a:hover { color:#F4B819; }
+.us-s::-webkit-scrollbar { display:none; }
+@keyframes usKb { from { transform:scale(1.02); } to { transform:scale(1.14); } }
+@keyframes usMq { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+</style>
+</helmet>
+<main style="font-family:'Instrument Sans',sans-serif; color:#F4F3EF; background:#0E0E0D; min-height:100vh;">
+
+  <header style="position:sticky; top:0; z-index:20; background:#0E0E0D; padding:14px clamp(16px,5vw,64px);">
+    <div style="max-width:1280px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:16px;">
+      <a href="Portfolio Home.dc.html" style="font-weight:600; font-size:15px;">← Yanjaa</a>
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.12em; color:#8A887F;">{{ total }} PIECES · EN + AR</span>
+    </div>
+  </header>
+
+  <section data-screen-label="00 Hero" style="position:relative; overflow:hidden; min-height:calc(100vh - 52px); box-sizing:border-box; display:flex; flex-direction:column; justify-content:flex-end; padding:clamp(40px,7vw,96px) 0 clamp(24px,4vw,48px);">
+    {{ heroBg }}
+    <div style="position:relative; z-index:1; width:100%; box-sizing:border-box; max-width:1280px; margin:0 auto; padding:0 clamp(16px,5vw,64px); display:flex; flex-direction:column; gap:clamp(18px,2.4vw,28px);">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:#8A887F;">UN OCHA YEMEN · SOCIAL + VISIBILITY · 2019–2021</span>
+      <h1 style="margin:0; font-weight:600; font-size:clamp(52px,10vw,160px); line-height:0.86; letter-spacing:-0.055em;">#Yemen<br><span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#F4B819;">CantWait</span></h1>
+      <p style="margin:0; max-width:44ch; font-size:clamp(16px,1.5vw,20px); line-height:1.5; color:#B9B7AF;">How a one-person design desk kept the world's largest humanitarian crisis in people's feeds. In English and Arabic.</p>
+      <nav class="us-s" style="display:flex; gap:8px; overflow-x:auto; margin-top:8px;">
+        <sc-for list="{{ feeds }}" as="f" hint-placeholder-count="8"><a href="#constellation" onClick="{{ f.pick }}" style="flex:none; display:flex; align-items:center; gap:8px; padding:9px 14px; border-radius:999px; border:1px solid #2E2E2B; font-size:14px; font-weight:500; white-space:nowrap;"><span style="width:7px; height:7px; border-radius:50%; background:{{ f.c }};"></span>{{ f.name }}<span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8A887F;">{{ f.count }}</span></a></sc-for>
+      </nav>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px;">
+        <div style="display:flex; gap:4px; padding:4px; border-radius:999px; border:1px solid #2E2E2B;"><sc-for list="{{ fmts }}" as="m" hint-placeholder-count="3"><button onClick="{{ m.pick }}" style="border:0; cursor:pointer; padding:8px 16px; border-radius:999px; background:{{ m.bg }}; color:{{ m.ink }}; font-family:'Instrument Sans',sans-serif; font-weight:600; font-size:13px;">{{ m.t }}</button></sc-for></div>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.1em; color:#8A887F;">TAP A WORD · TAP A POST TO VIEW · ← → TO BROWSE</span>
+      </div>
+    </div>
+    <div style="position:relative; z-index:1; margin-top:clamp(28px,4vw,48px);">{{ marquee }}</div>
+  </section>
+
+
+  <section id="story" data-screen-label="A0 Story" style="position:relative; height:{{ storyH }};">
+    <div style="position:sticky; top:0; height:100vh; overflow:hidden; background:#050505;">
+      {{ storyMedia }}
+      <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(5,5,5,0.2) 0%, rgba(5,5,5,0) 40%, rgba(5,5,5,0.85) 100%); pointer-events:none;"></div>
+      <div style="position:absolute; left:0; right:0; bottom:0; padding:0 clamp(16px,5vw,64px) clamp(28px,5vw,64px); display:flex; flex-direction:column; gap:16px; max-width:1280px; margin:0 auto;">
+        <div style="display:flex; gap:6px;"><sc-for list="{{ storyDots }}" as="d" hint-placeholder-count="5"><span style="width:{{ d.w }}; height:3px; border-radius:2px; background:{{ d.bg }}; transition:width .4s ease, background .4s ease;"></span></sc-for></div>
+        <p style="margin:0; max-width:22ch; font-weight:600; font-size:clamp(30px,4.6vw,68px); line-height:1; letter-spacing:-0.04em; color:#F4F3EF; text-wrap:balance; text-shadow:0 4px 30px rgba(0,0,0,0.6);">{{ storyLine }}</p>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.14em; color:#B9B7AF;">{{ storyCap }}</span>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="A1 Problem" style="padding:clamp(56px,9vw,128px) clamp(16px,5vw,64px);">
+    <div style="max-width:1280px; margin:0 auto; display:grid; grid-template-columns:{{ splitCols }}; gap:clamp(28px,5vw,80px); align-items:end;">
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:#8A887F;">THE PROBLEM</span>
+        <h2 style="margin:0; font-weight:600; font-size:clamp(36px,5.4vw,80px); line-height:0.95; letter-spacing:-0.045em;">The world had <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#F4B819;">stopped looking.</span></h2>
+        <p style="margin:0; max-width:44ch; font-size:clamp(16px,1.4vw,19px); line-height:1.55; color:#B9B7AF;">Year six of the war. COVID owned the news. Funding was drying up and Yemen was sliding out of the feed. My job: pull it back in.</p>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(18px,2.4vw,32px);">
+        <sc-for list="{{ facts }}" as="x" hint-placeholder-count="4"><div style="display:flex; flex-direction:column; gap:6px;"><span style="font-weight:600; font-size:clamp(38px,4.6vw,64px); line-height:0.9; letter-spacing:-0.05em; color:{{ x.c }};">{{ x.n }}</span><span style="font-size:14px; line-height:1.4; color:#B9B7AF;">{{ x.t }}</span></div></sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="A2 Idea" style="padding:clamp(56px,9vw,128px) clamp(16px,5vw,64px); background:#F4B819; color:#111111;">
+    <div style="max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(28px,4vw,56px);">
+      <div style="display:grid; grid-template-columns:{{ splitCols }}; gap:clamp(20px,5vw,80px); align-items:end;">
+        <div style="display:flex; flex-direction:column; gap:18px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:#5C4A00;">THE IDEA</span><h2 style="margin:0; font-weight:600; font-size:clamp(36px,5.4vw,80px); line-height:0.95; letter-spacing:-0.045em;">One hashtag. <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;">One colour.</span></h2></div>
+        <p style="margin:0; max-width:44ch; font-size:clamp(16px,1.4vw,19px); line-height:1.55; color:#3A3000;">No budget, no agency, a new crisis every week. So I built a kit the whole office could repeat. Three rules, every post.</p>
+      </div>
+      <div style="display:grid; grid-template-columns:{{ rulesCols }}; gap:clamp(14px,2vw,24px);">
+        <sc-for list="{{ rules }}" as="u" hint-placeholder-count="3"><div style="display:flex; flex-direction:column; gap:12px; padding-top:18px; border-top:2px solid #111111;"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px;">{{ u.n }}</span><b style="font-weight:600; font-size:clamp(22px,2.2vw,30px); line-height:1.05; letter-spacing:-0.03em;">{{ u.t }}</b><span style="font-size:15px; line-height:1.5; color:#3A3000;">{{ u.x }}</span></div></sc-for>
+      </div>
+    </div>
+  </section>
+
+
+  <section data-screen-label="A4 Arc" style="padding:clamp(40px,6vw,80px) clamp(16px,5vw,64px) clamp(24px,3vw,40px);">
+    <div style="max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(20px,3vw,36px);">
+      <div style="display:flex; flex-direction:column; gap:18px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:#8A887F;">THE ARC</span><h2 style="margin:0; max-width:18ch; font-weight:600; font-size:clamp(34px,4.6vw,68px); line-height:0.95; letter-spacing:-0.045em;">Shock gets attention. <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#F4B819;">Hope keeps it.</span></h2></div>
+      <div style="display:grid; grid-template-columns:{{ arcCols }}; gap:clamp(24px,3vw,40px) clamp(16px,2.4vw,32px);">
+        <sc-for list="{{ arc }}" as="a" hint-placeholder-count="4"><a href="#constellation" onClick="{{ a.pick }}" style="display:flex; flex-direction:column; gap:10px; color:#F4F3EF;" style-hover="color:{{ a.c }};"><span style="font-family:'Instrument Serif',serif; font-style:italic; font-size:clamp(44px,5.6vw,88px); line-height:0.9; letter-spacing:-0.02em;">{{ a.t }}</span><span style="font-size:15px; line-height:1.45; color:#B9B7AF; max-width:24ch;">{{ a.x }}</span></a></sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="constellation" data-screen-label="05 Work" onMouseLeave="{{ stageLeave }}" style="position:relative; height:{{ stageH }}; min-height:600px; overflow:hidden; background:#0E0E0D; scroll-margin-top:52px;">
+    <div style="position:absolute; inset:0; background-image:radial-gradient(rgba(244,243,239,0.07) 1px, transparent 1.2px); background-size:4px 4px; mix-blend-mode:overlay; pointer-events:none;"></div>
+    <div style="position:absolute; inset:0; background:linear-gradient(180deg, #0E0E0D 0%, transparent 14%, transparent 86%, #0E0E0D 100%); pointer-events:none;"></div>
+    <div style="position:absolute; left:50%; top:50%; width:{{ glowW }}; height:{{ glowW }}; margin:{{ glowM }}; border-radius:50%; background:{{ glowC }}; filter:blur(90px); opacity:{{ glowO }}; transition:background .8s ease, opacity .8s ease; pointer-events:none;"></div>
+    <div style="position:absolute; left:50%; top:50%; width:{{ ringW }}; height:{{ ringH }}; transform:translate(-50%,-50%) scale({{ ringS }}); border-radius:50%; border:1px dashed rgba(244,243,239,0.14); transition:transform .9s cubic-bezier(.2,.8,.2,1); pointer-events:none;"></div>
+    <div style="position:absolute; left:50%; top:50%; width:{{ ring2W }}; height:{{ ring2H }}; transform:translate(-50%,-50%) scale({{ ringS }}); border-radius:50%; border:1px solid rgba(244,243,239,0.06); transition:transform 1.1s cubic-bezier(.2,.8,.2,1); pointer-events:none;"></div>
+    <sc-for list="{{ rays }}" as="r" hint-placeholder-count="0"><span style="position:absolute; left:50%; top:50%; width:{{ r.len }}; height:1px; background:linear-gradient(90deg, transparent, {{ r.c }}); transform-origin:0 50%; transform:rotate({{ r.a }}) scaleX({{ r.s }}); opacity:{{ r.o }}; transition:transform .8s cubic-bezier(.2,.8,.2,1) {{ r.d }}, opacity .6s ease {{ r.d }}; pointer-events:none;"></span></sc-for>
+    <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="0">
+      <button onClick="{{ t.open }}" onMouseEnter="{{ t.enter }}" onMouseLeave="{{ hovLeave }}" aria-label="{{ t.alt }}" style="position:absolute; left:{{ t.x }}; top:{{ t.y }}; width:{{ t.w }}; height:{{ t.h }}; margin:{{ t.m }}; padding:0; border:0; border-radius:12px; overflow:hidden; background:#1A1A18; cursor:zoom-in; opacity:{{ t.o }}; transform:{{ t.tf }}; pointer-events:{{ t.pe }}; box-shadow:0 18px 40px rgba(0,0,0,0.55); z-index:2; transition:left .9s cubic-bezier(.2,.8,.2,1) {{ t.d }}, top .9s cubic-bezier(.2,.8,.2,1) {{ t.d }}, transform .9s cubic-bezier(.2,.8,.2,1) {{ t.d }}, opacity .6s ease {{ t.d }};" style-hover="z-index:6; box-shadow:0 0 0 2px #F4F3EF, 0 24px 50px rgba(0,0,0,0.6);">
+        <sc-if value="{{ t.isImg }}" hint-placeholder-val="{{ false }}"><img data-src="{{ t.img }}" alt="{{ t.alt }}" style="display:block; width:100%; height:100%; object-fit:cover;"></sc-if>
+        <sc-if value="{{ t.isVid }}" hint-placeholder-val="{{ false }}"><video data-src="{{ t.vid }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="none" controls="{{ false }}" style="display:block; width:100%; height:100%; object-fit:cover; pointer-events:none;"></video></sc-if>
+      </button>
+    </sc-for>
+    <sc-for list="{{ words }}" as="w" hint-placeholder-count="9">
+      <button onClick="{{ w.pick }}" onMouseEnter="{{ w.enter }}" onMouseLeave="{{ hovLeave }}" style="position:absolute; left:{{ w.x }}; top:{{ w.y }}; transform:translate(-50%,-50%) scale({{ w.sc }}); opacity:{{ w.o }}; pointer-events:{{ w.pe }}; z-index:{{ w.z }}; border:0; padding:6px 10px; background:transparent; color:{{ w.c }}; font-family:'Instrument Sans',sans-serif; font-weight:600; font-size:{{ w.fs }}; line-height:1; letter-spacing:-0.04em; white-space:nowrap; cursor:pointer; display:flex; align-items:flex-start; gap:6px; transition:left .9s cubic-bezier(.2,.8,.2,1), top .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1), opacity .5s ease;" style-hover="opacity:1;">{{ w.t }}<span style="font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:400; letter-spacing:0.08em; color:#8A887F;">{{ w.count }}</span></button>
+    </sc-for>
+    <div style="position:absolute; left:0; right:0; top:0; padding:clamp(16px,2.4vw,28px) clamp(16px,5vw,64px); display:flex; justify-content:space-between; align-items:center; gap:12px; z-index:8; pointer-events:none;">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:#8A887F;">{{ stageKick }}</span>
+      <sc-if value="{{ hasActive }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearActive }}" style="pointer-events:auto; padding:10px 18px; border-radius:999px; border:1px solid #2E2E2B; background:#0A0A09; color:#F4F3EF; font-family:'Instrument Sans',sans-serif; font-weight:600; font-size:13px; white-space:nowrap; cursor:pointer;">← All campaigns</button></sc-if>
+    </div>
+    <sc-if value="{{ hasActive }}" hint-placeholder-val="{{ false }}"><div style="position:absolute; left:50%; bottom:clamp(16px,3vw,36px); transform:translateX(-50%); width:min(560px, 90vw); text-align:center; display:flex; flex-direction:column; gap:6px; z-index:7; pointer-events:none;"><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.14em; color:{{ activeC }};">{{ activeKick }}</span><span style="font-size:15px; line-height:1.5; color:#C9C7BF; text-wrap:balance;">{{ activeLine }}</span></div></sc-if>
+  </section>
+          </div>
+        </sc-if>
+      </div>
+    </section>
+  </sc-for>
+
+  <section data-screen-label="98 Learned" style="padding:clamp(56px,9vw,128px) clamp(16px,5vw,64px); background:#F4F3EF; color:#111111;">
+    <div style="max-width:1280px; margin:0 auto; display:grid; grid-template-columns:{{ splitCols }}; gap:clamp(28px,5vw,80px); align-items:start;">
+      <div style="display:flex; flex-direction:column; gap:18px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:#6B6A63;">WHAT I LEARNED</span><h2 style="margin:0; font-weight:600; font-size:clamp(34px,4.6vw,68px); line-height:0.95; letter-spacing:-0.045em;">A system beats <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;">a hero post.</span></h2></div>
+      <div style="display:flex; flex-direction:column; gap:22px;"><sc-for list="{{ lessons }}" as="l" hint-placeholder-count="3"><div style="display:grid; grid-template-columns:40px minmax(0,1fr); gap:12px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#6B6A63; padding-top:6px;">{{ l.n }}</span><span style="display:flex; flex-direction:column; gap:4px;"><b style="font-weight:600; font-size:clamp(19px,1.8vw,24px); letter-spacing:-0.02em;">{{ l.t }}</b><span style="font-size:15px; line-height:1.5; color:#4A4944;">{{ l.x }}</span></span></div></sc-for></div>
+    </div>
+  </section>
+
+  <section data-screen-label="99 Close" style="padding:clamp(56px,8vw,112px) clamp(16px,5vw,64px);">
+    <div style="max-width:1280px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:24px;">
+      <h2 style="margin:0; max-width:14ch; font-weight:600; font-size:clamp(32px,4.4vw,64px); line-height:0.95; letter-spacing:-0.04em;">Every post asked for <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#F4B819;">one thing.</span></h2>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <a href="Inside Yemen Case Study.dc.html" style="padding:12px 20px; border-radius:999px; background:#F4F3EF; color:#111111; font-weight:600; font-size:14px;">Inside Yemen case →</a>
+        <a href="Portfolio Home.dc.html#work" style="padding:12px 20px; border-radius:999px; border:1px solid #2E2E2B; font-weight:600; font-size:14px;">All work</a>
+      </div>
+    </div>
+  </section>
+  <sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ lbClose }}" style="position:fixed; inset:0; z-index:100; background:rgba(8,8,7,0.95); backdrop-filter:blur(10px); display:flex; flex-direction:column; padding:clamp(12px,2vw,24px); box-sizing:border-box; gap:14px;">
+      <div style="display:flex; gap:4px;"><sc-for list="{{ lbSegs }}" as="s" hint-placeholder-count="6"><span style="flex:1; height:3px; border-radius:2px; background:{{ s.bg }};"></span></sc-for></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+        <span style="display:flex; align-items:center; gap:10px; font-weight:600; font-size:15px;"><span style="width:8px; height:8px; border-radius:50%; background:{{ lbColor }};"></span>{{ lbName }}<span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8A887F;">{{ lbCount }}</span></span>
+        <button onClick="{{ lbClose }}" aria-label="Close" style="width:44px; height:44px; border-radius:50%; border:1px solid #2E2E2B; background:transparent; color:#F4F3EF; font-size:18px; cursor:pointer;">✕</button>
+      </div>
+      <div style="flex:1; min-height:0; display:flex; align-items:center; justify-content:center; gap:clamp(8px,2vw,24px);">
+        <button onClick="{{ lbPrev }}" aria-label="Previous" style="flex:none; width:52px; height:52px; border-radius:50%; border:0; background:#1F1F1D; color:#F4F3EF; font-size:20px; cursor:pointer;" style-hover="background:#F4F3EF; color:#111111;">←</button>
+        <div onClick="{{ stop }}" style="flex:1; min-width:0; height:100%; display:flex; align-items:center; justify-content:center;">{{ lbMedia }}</div>
+        <button onClick="{{ lbNext }}" aria-label="Next" style="flex:none; width:52px; height:52px; border-radius:50%; border:0; background:#1F1F1D; color:#F4F3EF; font-size:20px; cursor:pointer;" style-hover="background:#F4F3EF; color:#111111;">→</button>
+      </div>
+    </div>
+  </sc-if>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { vw: window.innerWidth, fmt: 'all', lb: null, lang: 'en', pair: 0, sk: 0, open: null, act: null, hov: null };
+  componentDidMount() {
+    this._rs = () => this.setState({ vw: window.innerWidth }); window.addEventListener('resize', this._rs);
+    this._chk = () => {
+      const vh = window.innerHeight, vw = window.innerWidth;
+      const st = document.getElementById('story');
+      if (st) { const r = st.getBoundingClientRect(); const p = Math.min(0.999, Math.max(0, -r.top / Math.max(1, r.height - vh))); const k = Math.floor(p * 5); if (k !== this.state.sk) this.setState({ sk: k }); }
+      document.querySelectorAll('[data-src]').forEach(el => {
+        const src = el.getAttribute('data-src');
+        if (!src || src.indexOf('{{') > -1) return;
+        const r = el.getBoundingClientRect();
+        const near = r.top < vh * 2 && r.bottom > -vh && r.left < vw * 2 && r.right > -vw;
+        if (near && el.getAttribute('src') !== src) el.setAttribute('src', src);
+        if (el.tagName === 'VIDEO') {
+          const vis = r.top < vh && r.bottom > 0 && r.left < vw && r.right > 0;
+          if (vis && el.paused) { el.muted = true; const p = el.play(); if (p) p.catch(() => {}); }
+          else if (!vis && !el.paused) el.pause();
+        }
+      });
+    };
+    this._tick = () => { if (this._raf) return; this._raf = requestAnimationFrame(() => { this._raf = 0; this._chk(); }); };
+    window.addEventListener('scroll', this._tick, true);
+    window.addEventListener('resize', this._tick);
+    this._iv = setInterval(this._chk, 700);
+    this._chk();
+    this._key = e => { if (!this.state.lb) { if (e.key === 'Escape' && this.state.act !== null) this.setState({ act: null }); return; } if (e.key === 'Escape') this.setState({ lb: null }); if (e.key === 'ArrowRight') this._step(1); if (e.key === 'ArrowLeft') this._step(-1); };
+    window.addEventListener('keydown', this._key);
+    this._ar = {};
+    setTimeout(() => { let left = 0; (this._feeds || []).forEach(f => f.items.forEach(it => { if (!it.img || this._ar[it.img]) return; left++; const im = new Image(); im.onload = () => { if (im.naturalHeight) this._ar[it.img] = im.naturalWidth / im.naturalHeight; if (--left === 0) this.forceUpdate(); }; im.onerror = () => { if (--left === 0) this.forceUpdate(); }; im.src = it.img; })); }, 300);
+  }
+  _step(d) {
+    const F = this._feeds || []; let [fi, ii] = this.state.lb; ii += d;
+    if (ii >= F[fi].items.length) { fi = (fi + 1) % F.length; ii = 0; }
+    if (ii < 0) { fi = (fi - 1 + F.length) % F.length; ii = F[fi].items.length - 1; }
+    this.setState({ lb: [fi, ii] });
+  }
+  componentDidUpdate() { this._tick && this._tick(); }
+  componentWillUnmount() { window.removeEventListener('resize', this._rs); window.removeEventListener('scroll', this._tick, true); window.removeEventListener('resize', this._tick); clearInterval(this._iv); window.removeEventListener('keydown', this._key); }
+  renderVals() {
+    const mob = this.state.vw < 720;
+    const B = 'assets/social/';
+    const r = (dir, names) => names.map(n => B + dir + '/' + n);
+    const F = [
+      { name: '#YemenCantWait', kick: 'HASHTAG CAMPAIGN', c: '#F4B819', line: 'One hashtag, one yellow. From a text bubble to the General Assembly.', files: [...r('hashtags', ['2-0.jpg', 'hashtag-0.jpg', 'pantone-0.jpg', '-0.mp4', 'gif-0.mp4']), ...r('social-media-cards', ['yemen-cant-wait-0.jpg', 'facebook-ads-no-child-should-go-to-bed-hungry-0.jpg'])] },
+      { name: 'UN75 · Step up now', kick: 'GENERAL ASSEMBLY', c: '#E8E6DF', line: 'Black and white portraits, one yellow headline. Built for UNGA week.', files: [...r('creative-contents', ['social-media-cards-4.jpg', 'social-media-cards-6.jpg']), ...r('social-media-cards', ['we-must-step-up-now-0.jpg', 'ga-posts-0.jpg'])], stage: 'alarm' },
+      { name: 'Famine in numbers', kick: 'INFOGRAPHICS', c: '#E2552B', line: 'Data turned into alarms, in two languages.', files: [...r('yemen-under-funding-famine-content', ['4-out-5-0.jpg', 'infographics-0.mp4', 'infographics-1.jpg', 'risk-of-famine-1.jpg'])] },
+      { name: 'Motion', kick: 'GIFS', c: '#7FD1C1', line: 'Short loops built to stop the scroll.', files: [...r('gifs', ['1-in-5-child-0.mp4', 'vicious-cycle-0.mp4', 'ceasefire-is-needed-0.mp4', 'yemen-civilian-casualties-0.mp4', 'gif-0.mp4'])] },
+      { name: 'Two worlds', kick: 'CONCEPT SERIES', c: '#4DB1FF', line: 'A classroom, a home, a window. Side by side with Yemen. Plus the iceberg.', files: [...r('creative-contents', ['comparison-photos-0.jpg', 'comparison-photos-1.jpg', 'comparison-photos-2.jpg', 'comparison-photos-3.jpg', 'iceberg-ideation-0.jpg'])], stage: 'empathy' },
+      { name: 'Ramadan', kick: 'SEASONAL CAMPAIGN', c: '#E58A3A', line: 'A month-long series, from Ramadan Kareem to Eid.', files: [...r('ramadan-campaign', ['ramadan-campaign-cards-0.jpg', 'ramadan-campaign-cards-1.jpg', 'ramadan-campaign-cards-2.jpg', 'ig-ramadan-campaign-gif-0.mp4', 'mid-ramadan-0.jpg', 'twitter-ramadan-kareem-gif-english-arabic-0.mp4', 'eid-mubarak-0.jpg'])] },
+      { name: 'Donor visibility', kick: 'KSA + PARTNERS', c: '#C9A2F0', line: 'Showing donors where their money went. Stories, deliveries and data.', files: [...r('ksa-visibility-social-media-products', ['ksa-impact-tweet-0.jpg', 'ksa-impact-tweet-1.jpg', 'fao-success-story-social-media-card-0.jpg', 'lisa-grande-quote-card-0.jpg', 'iom-hand-sanitizer-exposure-promotion-social-med-0.jpg']), ...r('ksa-visibility-social-media-gif', ['wfp-deliveries-0.mp4', 'fao-deliveries-0.mp4', 'all-children-deserve-a-bright-future-0.mp4', 'four-ways-ocha-is-managing-covid-19-0.mp4', 'who-cholera-arabic-english-0.mp4']), ...r('ksa-visibility-social-media-videos', ['under-funding-video-with-covid-fact-0.jpg'])], stage: 'proof' },
+      { name: 'Thank you', kick: 'UN75 · PARTNERS', c: '#8FB8E8', line: 'Notes to the private sector partners who flew COVID-19 supplies in.', files: [...r('thank-you-cards', ['un75-thank-you-card-0.jpg', 'un75-thank-you-card-1.jpg', 'un75-thank-you-card-2.jpg'])], stage: 'gratitude' },
+      { name: 'Beyond the feed', kick: 'REPORTS + PHOTOBOOKS', c: '#B9B7AF', line: 'The same system, in print for donors.', files: [...r('reports', ['2019-2020-ksa-monthly-visibility-reports-0.jpg', 'uae-monthly-visibility-reports-0.jpg', '2019-2020-ksa-final-photo-book-0.jpg', '2019-2020-uae-final-photo-book-0.jpg', 'hno-hrp-handouts-0.jpg'])] }
+    ];
+    const fmt = this.state.fmt; let total = 0;
+    const stills = [];
+    const feeds = F.map(f => ({ ...f, files: f.files.filter(src => { const v = /\.mp4$/.test(src); if (!v) stills.push(src); return fmt === 'all' || (fmt === 'loops' ? v : !v); }) })).filter(f => f.files.length).map((f, i) => {
+      const items = f.files.map((src, ii) => { const v = /\.mp4$/.test(src); return { img: v ? '' : src, vid: v ? src : '', isImg: !v, isVid: v, alt: f.name, open: () => this.setState({ lb: [i, ii] }) }; });
+      total += items.length;
+      const sc = d => () => { const el = document.getElementById('row-feed-' + (i + 1)); if (el) el.scrollBy({ left: d * el.clientWidth * 0.8, behavior: 'smooth' }); };
+      f.prev = sc(-1); f.next = sc(1);
+      const P = { '#YemenCantWait': ['#YemenCantWait', '#F4B819', 'assets/social/hashtags/gif-1.jpg', 'center 30%'], 'UN75 · Step up now': ['We must step up now', '#F4B819', 'assets/social/creative-contents/social-media-cards-7.jpg', 'center 30%'], 'Famine in numbers': ['Risk of famine', '#E2552B', 'assets/social/yemen-under-funding-famine-content/risk-of-famine-1.jpg', 'center'], 'Motion': ['Stop the scroll', '#7FD1C1', 'assets/social/creative-contents/social-media-cards-5.jpg', 'center 40%'], 'Two worlds': ['Same classroom. Different world.', '#4DB1FF', 'assets/social/creative-contents/comparison-photos-1.jpg', 'center'], 'Ramadan': ['Ramadan Kareem', '#E58A3A', 'assets/social/ramadan-campaign/ramadan-campaign-cards-2.jpg', 'center 70%'], 'Donor visibility': ['12,280 jobs created', '#C9A2F0', 'assets/social/ksa-visibility-social-media-products/ksa-impact-tweet-0.jpg', 'right center'], 'Thank you': ['Thank you', '#8FB8E8', 'assets/social/thank-you-cards/un75-thank-you-card-0.jpg', 'center'], 'Beyond the feed': ['In print', '#F4F3EF', 'assets/social/reports/2019-2020-uae-final-photo-book-0.jpg', 'right center'] }[f.name] || [f.name, '#F4F3EF', '', 'center'];
+      const op = this.state.open === i;
+      Object.assign(f, { big: P[0], bigC: P[1], cover: P[2], coverPos: P[3], isOpen: op, cta: op ? 'Close ↑' : 'Open campaign ↓', ctaBg: op ? 'transparent' : '#F4F3EF', ctaInk: op ? '#F4F3EF' : '#111111', toggle: () => { this.setState({ open: op ? null : i }); if (!op) setTimeout(() => { const el = document.getElementById('feed-' + (i + 1)); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 60, behavior: 'smooth' }); }, 60); } });
+      const S = { alarm: ['01', 'Alarm', '#E2552B'], empathy: ['02', 'Empathy', '#4DB1FF'], proof: ['03', 'Proof', '#C9A2F0'], gratitude: ['04', 'Gratitude', '#7FD1C1'] }[f.stage];
+      f.stageKey = f.stage; if (S) { f.stageStart = true; f.stageId = 'arc-' + f.stage; f.stageN = S[0]; f.stage = S[1]; f.stageC = S[2]; }
+      return { ...f, items, id: 'feed-' + (i + 1), n: String(i + 1).padStart(2, '0'), label: String(i + 1).padStart(2, '0') + ' ' + f.name, count: items.length };
+    });
+    this._feeds = feeds;
+    const act = this.state.act != null && this.state.act < feeds.length ? this.state.act : null;
+    const goStage = () => setTimeout(() => { const el = document.getElementById('constellation'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 52, behavior: 'smooth' }); }, 30);
+    feeds.forEach((f, i) => { f.pick = ev => { if (ev && ev.preventDefault) ev.preventDefault(); this.setState({ hov: i }); goStage(); }; });
+    const vh = window.innerHeight;
+    const stageHpx = Math.max(600, vh - 52);
+    const rx = Math.min(mob ? this.state.vw * 0.36 : this.state.vw * 0.38, 560), ry = Math.min(stageHpx * (mob ? 0.3 : 0.34), 320);
+    const POS = mob ? [[50, 44], [30, 24], [72, 30], [26, 62], [74, 66], [50, 16], [32, 82], [70, 84], [50, 72]] : [[50, 48], [24, 26], [76, 24], [20, 68], [79, 66], [50, 17], [33, 84], [67, 84], [85, 35]];
+    const LBL = { '#YemenCantWait': '#YemenCantWait', 'UN75 · Step up now': 'Step up now', 'Famine in numbers': 'Famine', 'Motion': 'Motion', 'Two worlds': 'Two worlds', 'Ramadan': 'Ramadan', 'Donor visibility': 'Donor proof', 'Thank you': 'Thank you', 'Beyond the feed': 'In print' };
+    const maxC = Math.max(...feeds.map(f => f.items.length));
+    const hov = this.state.hov != null && this.state.hov < feeds.length ? this.state.hov : null;
+    const keep = i => () => { clearTimeout(this._hl); if (this.state.hov !== i) this.setState({ hov: i }); };
+    const vwN = this.state.vw, stW = vwN;
+    const words = feeds.map((f, i) => { const on = hov === i, p = POS[i % POS.length], sF = Math.min(1.2, vwN / 1100), base = i === 0 ? Math.min(vwN * (mob ? 0.075 : 0.06), 84) : (mob ? (14 + (f.items.length / maxC) * 14) * (vwN / 390) : (20 + (f.items.length / maxC) * 28) * sF); return { t: LBL[f.name] || f.name, count: String(f.items.length).padStart(2, '0'), c: f.c, fs: base.toFixed(0) + 'px', x: on && f.items.length > 6 ? '50%' : p[0] + '%', y: on && f.items.length > 6 ? '50%' : p[1] + '%', sc: on ? 1.08 : 1, o: hov === null ? 0.92 : (on ? 1 : 0.18), pe: 'auto', z: on ? 5 : 3, enter: keep(i), pick: () => this.setState({ hov: on ? null : i }) }; });
+    const tiles = [], rays = [];
+    const pw = mob ? 66 : (vwN < 1000 ? 104 : 132), step = pw * 1.08;
+    feeds.forEach((f, i) => { const n = f.items.length, on = hov === i, p = POS[i % POS.length];
+      const AR = src => (this._ar && this._ar[src]) || (/creative-contents\/|mid-ramadan|ksa-visibility-social-media-products|we-must-step-up-now|ga-posts|thank-you-cards|social-media-videos|eid-mubarak/.test(src) ? 1.79 : /photo-book/.test(src) ? 1.27 : /visibility-reports|hno-hrp/.test(src) ? 0.76 : 1);
+      const dims = f.items.map(it => { const a = AR(it.img || it.vid); return [pw * Math.sqrt(a), pw / Math.sqrt(a)]; });
+      const gapX = mob ? 8 : 16, tot = dims.reduce((s2, d) => s2 + d[0], 0) + gapX * (n - 1), fit = Math.min(1, (stW - 40) / tot), totF = tot * fit;
+      const cx = Math.min(Math.max(p[0] / 100 * stW, totF / 2 + 20), stW - totF / 2 - 20);
+      const below = p[1] < 62, wy = p[1] / 100 * stageHpx, gap = (mob ? 34 : 46) + (i === 0 ? 20 : 0);
+      let cum = 0;
+      const ring = n > 6, rxR = Math.min(stW * (mob ? 0.38 : 0.36), 540), ryR = Math.min(stageHpx * 0.34, 290);
+      f.items.forEach((it, k) => {
+        const w0 = dims[k][0] * (ring ? 0.95 : fit), h0 = dims[k][1] * (ring ? 0.95 : fit), sz = { w: w0.toFixed(0) + 'px', h: h0.toFixed(0) + 'px', m: (-h0 / 2).toFixed(0) + 'px 0 0 ' + (-w0 / 2).toFixed(0) + 'px' };
+        if (ring) { const a = (-90 + (k + 0.5) * 360 / n) * Math.PI / 180, d = on ? (0.035 * k).toFixed(3) + 's' : '0s'; tiles.push({ ...it, ...sz, enter: keep(i), x: (on ? stW / 2 + Math.cos(a) * rxR : p[0] / 100 * stW).toFixed(0) + 'px', y: (on ? stageHpx / 2 + Math.sin(a) * ryR : p[1] / 100 * stageHpx).toFixed(0) + 'px', tf: on ? 'rotate(' + ((k % 2 ? 1 : -1) * (2 + k % 3)) + 'deg) scale(1)' : 'scale(0.2)', o: on ? 1 : 0, pe: on ? 'auto' : 'none', d }); return; }
+        const off = k - (n - 1) / 2, x = cx - totF / 2 + cum + w0 / 2, y = wy + (below ? 1 : -1) * (gap + h0 / 2 + Math.abs(off) * Math.abs(off) * 3);
+        cum += w0 + gapX * fit;
+        const d = on ? (0.035 * k).toFixed(3) + 's' : '0s';
+        tiles.push({ ...it, ...sz, enter: keep(i), x: (on ? x : p[0] / 100 * stW).toFixed(0) + 'px', y: (on ? y : wy).toFixed(0) + 'px', tf: on ? 'rotate(' + (off * (below ? 5 : -5)).toFixed(1) + 'deg) scale(1)' : 'scale(0.2)', o: on ? 1 : 0, pe: on ? 'auto' : 'none', d });
+      });
+    });
+    const tw = pw;
+    const af = hov !== null ? feeds[hov] : null;
+    const stageVals = { words, tiles, rays, tileW: tw + 'px', tileM: (-tw / 2) + 'px 0 0 ' + (-tw / 2) + 'px', stageH: stageHpx + 'px', ringW: (rx * 2) + 'px', ringH: (ry * 2) + 'px', ring2W: (rx * 2.6) + 'px', ring2H: (ry * 2.6) + 'px', ringS: 0.6, glowW: (mob ? 260 : 520) + 'px', glowM: (mob ? -130 : -260) + 'px 0 0 ' + (mob ? -130 : -260) + 'px', glowC: af ? af.c : '#F4B819', glowO: af ? 0.14 : 0.06, hasActive: false, stageLeave: () => { clearTimeout(this._hl); this._hl = setTimeout(() => this.setState({ hov: null }), 200); }, hovLeave: () => { clearTimeout(this._hl); if (af && af.items.length > 6) return; this._hl = setTimeout(() => this.setState({ hov: null }), 260); }, activeKick: af ? af.kick : '', activeLine: af ? af.line : '', activeC: af ? af.c : '#8A887F', stageKick: af ? (af.kick + ' · ' + af.items.length + ' PIECES · CLICK ONE TO VIEW') : (mob ? 'THE WORK · TAP A WORD' : 'THE WORK · HOVER A WORD'), clearActive: () => this.setState({ act: null }) };
+    const h = React.createElement, lb = this.state.lb, cf = lb && feeds[lb[0]], cur = cf && cf.items[lb[1]];
+    const mst = { maxWidth: '100%', maxHeight: '100%', width: 'auto', height: 'auto', display: 'block', borderRadius: 12, boxShadow: '0 30px 80px rgba(0,0,0,0.6)' };
+    const lbMedia = cur ? (cur.isVid ? h('video', { key: cur.vid, src: cur.vid, autoPlay: true, muted: true, loop: true, playsInline: true, style: mst }) : h('img', { key: cur.img, src: cur.img, alt: cur.alt, style: mst })) : null;
+    const rowA = stills.filter((_, k) => k % 2 === 0).slice(0, 16), rowB = stills.filter((_, k) => k % 2 === 1).slice(0, 16);
+    const th = mob ? 96 : 150;
+    const marquee = h('div', { style: { display: 'flex', flexDirection: 'column', gap: 10, overflow: 'hidden', WebkitMaskImage: 'linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)', maskImage: 'linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)' } },
+      [rowA, rowB].map((row, ri) => h('div', { key: ri, onMouseEnter: e => { e.currentTarget.style.animationPlayState = 'paused'; }, onMouseLeave: e => { e.currentTarget.style.animationPlayState = 'running'; }, style: { display: 'flex', gap: 10, width: 'max-content', animation: 'usMq ' + (ri ? 90 : 70) + 's linear infinite' + (ri ? ' reverse' : '') } },
+        [...row, ...row].map((src, k) => h('img', { key: k, src, alt: '', style: { height: th, width: 'auto', borderRadius: 8, display: 'block', opacity: 0.85 } })))));
+    return {
+      splitCols: mob ? 'minmax(0,1fr)' : 'minmax(0,1fr) minmax(0,1fr)', rulesCols: mob ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))', arcCols: mob ? 'repeat(2,minmax(0,1fr))' : 'repeat(4,minmax(0,1fr))',
+      facts: [['20.7M', 'people in need', '#F4F3EF'], ['80%', 'of the population needing help', '#F4F3EF'], ['½', 'of UN lifesaving programmes at risk of closing', '#E2552B'], ['20M+', 'not knowing when they will eat next', '#F4B819']].map(([n, t, c]) => ({ n, t, c })),
+      rules: [['01', 'Black and white is reality.', 'Field photography drained of colour. No filters, no pity.'], ['02', 'Yellow is urgency.', 'One loud colour for the headline and the hashtag. Nothing else competes.'], ['03', 'The hashtag signs off.', 'Every card ends on #YemenCantWait, so every share builds the same name.']].map(([n, t, x]) => ({ n, t, x })),
+      arc: [['01', 'Alarm', 'Stop the scroll with the scale of it.', '#E2552B', 'arc-alarm'], ['02', 'Empathy', 'Make it personal. A classroom, a home.', '#4DB1FF', 'arc-empathy'], ['03', 'Proof', 'Show donors their money working.', '#C9A2F0', 'arc-proof'], ['04', 'Gratitude', 'Close the loop. Say thank you, publicly.', '#7FD1C1', 'arc-gratitude']].map(([n, t, x, c, href]) => ({ n, t, x, c, href, pick: ev => { if (ev && ev.preventDefault) ev.preventDefault(); const st = href.replace('arc-', ''); const idx = (this._feeds || []).findIndex(f => f.stageKey === st); this.setState({ hov: idx < 0 ? null : idx }); setTimeout(() => { const el = document.getElementById('constellation'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 52, behavior: 'smooth' }); }, 30); } })),
+      lessons: [['01', 'Repeat on purpose.', 'The same yellow and hashtag, hundreds of times, became recognisable on its own.'], ['02', 'Design for the second language first.', 'Starting from Arabic made both versions stronger.'], ['03', 'Thank you is content too.', 'Gratitude posts kept donors in the conversation for the next appeal.']].map(([n, t, x]) => ({ n, t, x })),
+      langs: [['en', 'English'], ['ar', 'العربية']].map(([k, t]) => ({ t, bg: this.state.lang === k ? '#F4F3EF' : 'transparent', ink: this.state.lang === k ? '#111111' : '#F4F3EF', pick: () => this.setState({ lang: k }) })),
+      pairs: ['Step up now', 'Cannot leave Yemenis behind'].map((t, k) => ({ t, line: this.state.pair === k ? '#F4F3EF' : '#2E2E2B', pick: () => this.setState({ pair: k }) })),
+      pairMedia: (() => { const P = [['we-must-step-up-now-0.jpg', 'we-must-step-up-now-1.jpg'], ['ga-posts-0.jpg', 'ga-posts-1.jpg']][this.state.pair || 0]; return P.map((f, k) => h('img', { key: f, src: 'assets/social/social-media-cards/' + f, alt: k ? 'Arabic version' : 'English version', style: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: (this.state.lang === 'ar') === (k === 1) ? 1 : 0, transform: (this.state.lang === 'ar') === (k === 1) ? 'none' : 'scale(1.03)', transition: 'opacity .5s ease, transform .6s ease' } })); })(),
+      ...(() => {
+        const C = 'assets/social/creative-contents/social-media-cards-';
+        const S = [[0, 'Year six of war. Then COVID.', 'DIRE SITUATION IN YEMEN'], [1, 'A generation was losing its classrooms.', 'GENERATIONS WILL SUFFER'], [2, 'Half the programmes keeping people alive were about to close.', 'LACK OF FUNDING'], [5, 'And the world was scrolling past.', "DON'T TURN YOUR BACK NOW"], [7, 'So every post had one job. Make them stop.', 'WE MUST STEP UP NOW']];
+        const k = this.state.sk || 0;
+        const storyMedia = S.map(([n], i) => h('div', { key: n, style: { position: 'absolute', inset: 0, opacity: i === k ? 1 : 0, transition: 'opacity 1s ease' } }, [
+          h('img', { key: 'b', src: C + n + '.jpg', alt: '', style: { position: 'absolute', inset: '-40px', width: 'calc(100% + 80px)', height: 'calc(100% + 80px)', objectFit: 'cover', filter: 'blur(30px) brightness(0.35)' } }),
+          h('img', { key: 'f', src: C + n + '.jpg', alt: S[i][2], style: { position: 'absolute', top: mob ? '12vh' : '9vh', bottom: mob ? '42vh' : '34vh', left: '5vw', right: '5vw', width: '90vw', height: mob ? '46vh' : '57vh', objectFit: 'contain', objectPosition: 'center', filter: 'drop-shadow(0 30px 60px rgba(0,0,0,0.6))', transform: i === k ? 'scale(1.03)' : 'scale(0.97)', transition: 'transform 6s ease-out' } })
+        ]));
+        return { storyMedia, storyH: '520vh', storyLine: S[k][1], storyCap: String(k + 1).padStart(2, '0') + ' / 05 · ' + S[k][2], storyDots: S.map((_, i) => ({ w: i === k ? '36px' : '14px', bg: i <= k ? '#F4B819' : '#3A3A37' })) };
+      })(),
+      heroBg: h('div', { style: { position: 'absolute', inset: 0, zIndex: 0, overflow: 'hidden' } }, [
+        h('img', { key: 'i', src: 'assets/social/hashtags/gif-1.jpg', alt: '', style: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%', filter: 'grayscale(1) brightness(0.55)', animation: 'usKb 24s ease-in-out infinite alternate' } }),
+        h('div', { key: 'g', style: { position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(14,14,13,0.55) 0%, rgba(14,14,13,0.35) 35%, rgba(14,14,13,0.92) 80%, #0E0E0D 100%)' } })
+      ]),
+      posterH: mob ? '340px' : 'clamp(380px,46vw,560px)', bigSize: mob ? '44px' : 'clamp(56px,8.4vw,132px)', gridCols: mob ? '2' : (this.state.vw < 1000 ? '3' : '4'),
+      ...stageVals,
+      marquee, fmts: [['all', 'All'], ['stills', 'Stills'], ['loops', 'Loops']].map(([k, t]) => ({ t, bg: fmt === k ? '#F4F3EF' : 'transparent', ink: fmt === k ? '#111111' : '#F4F3EF', pick: () => this.setState({ fmt: k, lb: null, open: null, act: null }) })),
+      arrowsD: mob ? 'none' : 'flex', stop: e => e.stopPropagation(),
+      lbOpen: !!cur, lbMedia, lbName: cf ? cf.name : '', lbColor: cf ? cf.c : '#F4F3EF', lbCount: cur ? (lb[1] + 1) + ' / ' + cf.items.length : '',
+      lbSegs: cf ? cf.items.map((_, k) => ({ bg: k <= lb[1] ? '#F4F3EF' : '#2E2E2B' })) : [],
+      lbClose: e => { if (e) e.stopPropagation(); this.setState({ lb: null }); }, lbPrev: e => { e.stopPropagation(); this._step(-1); }, lbNext: e => { e.stopPropagation(); this._step(1); },
+      feeds, total, rowH: mob ? '240px' : 'clamp(300px,34vw,420px)' };
+  }
+}
+</script>
+</body>
+</html>

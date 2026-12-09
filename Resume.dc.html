@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body { margin:0; background:#F4F3EF; }
+a { color:#111111; text-decoration:none; } a:hover { color:#E2552B; }
+html { scroll-behavior:smooth; }
+</style>
+</helmet>
+<main style="font-family:'Instrument Sans',sans-serif; color:#111111; background:#F4F3EF; min-height:100vh;">
+
+  <header style="position:sticky; top:0; z-index:20; background:rgba(244,243,239,0.92); backdrop-filter:blur(12px);">
+    <div style="max-width:1280px; margin:0 auto; padding:16px clamp(16px,5vw,64px); display:flex; justify-content:space-between; align-items:center; gap:16px;">
+      <a href="Portfolio Home.dc.html" style="display:flex; align-items:baseline; gap:6px; font-weight:600; font-size:16px; letter-spacing:-0.01em;"><span>Yanjaa</span><span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; font-size:14px; color:#6B6A64;">means art</span></a>
+      <nav style="display:flex; gap:clamp(14px,2.5vw,28px); font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase;">
+        <a href="Portfolio Home.dc.html#work">Work</a>
+        <a href="Resume.dc.html" style="color:#E2552B;">Resume</a>
+        <a href="About.dc.html">About</a>
+        <a href="mailto:yanjaa.design@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section data-screen-label="01 Intro" style="max-width:1280px; margin:0 auto; padding:clamp(36px,7vw,96px) clamp(16px,5vw,64px) clamp(28px,4vw,56px); display:grid; grid-template-columns:{{ introCols }}; gap:24px clamp(24px,5vw,72px); align-items:end;">
+    <div style="display:flex; flex-direction:column; gap:14px;">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:#6B6A64;">RESUME · BRAND · EVENT · DIGITAL · NEW YORK</span>
+      <h1 style="margin:0; font-weight:600; font-size:clamp(40px,6.4vw,92px); line-height:0.95; letter-spacing:-0.045em;">Every project, <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;">in one place.</span></h1>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:14px;">
+      <p style="margin:0; font-size:clamp(15px,1.4vw,18px); line-height:1.55; color:#4A4944; max-width:44ch;">The home page shows the selected work. This is the full record. Every row has its own link to share.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <a href="https://www.linkedin.com/in/yanjaadesign/" target="_blank" style="padding:11px 18px; border-radius:999px; background:#111111; color:#F4F3EF; font-weight:600; font-size:14px;">LinkedIn ↗</a>
+        <a href="mailto:yanjaa.design@gmail.com" style="padding:11px 18px; border-radius:999px; border:1px solid rgba(17,17,17,0.2); font-weight:600; font-size:14px;">yanjaa.design@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="02 Experience" style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,5vw,64px) clamp(40px,6vw,80px); display:flex; flex-direction:column;">
+    <sc-for list="{{ jobs }}" as="j" hint-placeholder-count="6">
+      <article id="{{ j.id }}" style="display:grid; grid-template-columns:{{ rowCols }}; gap:12px clamp(20px,4vw,56px); padding:clamp(22px,3vw,36px) 0; border-top:1px solid rgba(17,17,17,0.14); scroll-margin-top:72px;">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.06em; color:#6B6A64; padding-top:6px;">{{ j.years }}</span>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <h2 style="margin:0; font-weight:600; font-size:clamp(22px,2.6vw,34px); line-height:1.05; letter-spacing:-0.03em;">{{ j.org }}</h2>
+          <span style="font-size:15px; color:#4A4944;">{{ j.role }}</span>
+          <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.08em; color:#8A8983;">{{ j.place }}</span>
+          <sc-if value="{{ j.hasNote }}" hint-placeholder-val="{{ false }}"><p style="margin:6px 0 0; font-size:14px; line-height:1.55; color:#4A4944; max-width:40ch;">{{ j.note }}</p></sc-if>
+        </div>
+        <div style="display:flex; flex-direction:column;">
+          <sc-for list="{{ j.items }}" as="p" hint-placeholder-count="3">
+            <div id="{{ p.id }}" style="display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 16px; align-items:baseline; padding:12px 0; border-bottom:1px solid rgba(17,17,17,0.08); scroll-margin-top:72px; background:{{ p.hl }}; transition:background .6s ease;">
+              <div style="display:flex; flex-direction:column; gap:3px; min-width:0;">
+                <a href="{{ p.href }}" target="{{ p.target }}" style="font-weight:600; font-size:clamp(15px,1.4vw,18px); letter-spacing:-0.01em; color:#111111;">{{ p.t }}<span style="color:{{ p.arrowC }};"> {{ p.arrow }}</span></a>
+                <span style="font-size:13.5px; line-height:1.45; color:#6B6A64;">{{ p.x }}</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8A8983;">{{ p.year }}</span>
+                <button onClick="{{ p.copy }}" title="Copy link to this project" style="border:0; padding:4px 8px; border-radius:999px; background:{{ p.copyBg }}; color:{{ p.copyInk }}; font-family:'IBM Plex Mono',monospace; font-size:11px; cursor:pointer;">{{ p.copyT }}</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </article>
+    </sc-for>
+  </section>
+
+  <section data-screen-label="03 Education" style="background:#111111; color:#F4F3EF;">
+    <div style="max-width:1280px; margin:0 auto; padding:clamp(40px,6vw,88px) clamp(16px,5vw,64px); display:grid; grid-template-columns:{{ eduCols }}; gap:clamp(28px,4vw,56px);">
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:#A3A29B;">EDUCATION</span>
+        <sc-for list="{{ edu }}" as="e" hint-placeholder-count="2"><div style="display:flex; flex-direction:column; gap:4px; padding:12px 0; border-bottom:1px solid #2A2A28;"><span style="font-weight:600; font-size:18px;">{{ e.t }}</span><span style="font-size:14px; color:#A3A29B;">{{ e.x }} · {{ e.y }}</span></div></sc-for>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:#A3A29B;">WHAT I DO</span>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;"><sc-for list="{{ skills }}" as="s" hint-placeholder-count="8"><span style="padding:8px 14px; border-radius:999px; border:1px solid #3A3A37; font-size:14px;">{{ s }}</span></sc-for></div>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:#A3A29B; margin-top:12px;">LANGUAGES</span>
+        <span style="font-size:16px;">English · Mongolian</span>
+      </div>
+    </div>
+  </section>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { vw: window.innerWidth, copied: null, hl: null };
+  componentDidMount() {
+    this._rs = () => this.setState({ vw: window.innerWidth }); window.addEventListener('resize', this._rs);
+    const h = (location.hash || '').slice(1); if (h) { this.setState({ hl: h }); setTimeout(() => this.setState({ hl: null }), 2200); }
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this._rs); }
+  renderVals() {
+    const { vw, copied, hl } = this.state, mob = vw < 760;
+    const J = [
+      { id: 'vesta', years: '2024 – NOW', org: 'Vesta', role: 'Co-founder · Design lead', place: 'NEW YORK', note: 'A platform that helps nonprofits run free tax programs for immigrant families.', items: [
+        { id: 'vesta-site', t: 'growwithvesta.com', x: 'Brand, product and website', year: '2026', href: 'https://www.growwithvesta.com', ext: true }
+      ] },
+      { id: 'un-ocha', years: '2019 – FEB 2024', org: 'United Nations · OCHA', role: 'Designer', place: 'NEW YORK', items: [
+        { id: 'unocha-org', t: 'unocha.org redesign', x: 'UX/UI · 74% lighter, A-grade accessibility', year: '2023', href: 'UN OCHA Website.dc.html' },
+        { id: 'cerf', t: 'CERF annual report', x: 'Layout and graphic redesign, audit to system', year: '2023', href: 'Pooled Funds Reports.dc.html' },
+        { id: 'cbpf', t: 'Country-based pooled fund reports', x: 'Template country offices produce in-house', year: '2020–24', href: 'CBPF Reports.dc.html' },
+        { id: 'un-social', t: 'Yemen advocacy and social', x: '#YemenCantWait, famine warnings, Ramadan, donor visibility', year: '2019–21', href: 'UN Social.dc.html' },
+        { id: 'inside-yemen', t: 'Inside Yemen', x: 'Campaign microsite, led end to end', year: '2021', href: 'Inside Yemen Case Study.dc.html' },
+        { id: 'cas', t: 'Climate Action Summit', x: 'Event system, 34 printed pieces', year: '2019', href: 'Climate Action Summit 2019.dc.html' },
+        { id: 'cas-site', t: 'Climate Action Summit website', x: 'Proposed site, rebuilt', year: '2019', href: 'Climate Action Summit 2019 Site.dc.html' }
+      ] },
+      { id: 'mng-summit', years: '2017 – NOW', org: 'MNG Summit', role: 'Design lead · Volunteer', place: 'NEW YORK · NONPROFIT', items: [
+        { id: 'mng-2026', t: 'Hi × AI', x: 'Event brand and social kit', year: '2026', href: 'MNG Summit 2026.dc.html' },
+        { id: 'mng-web', t: 'MNG website', x: 'UX/UI, mobile-first IA', year: '2026', href: 'MNG Website 2026.dc.html' },
+        { id: 'mng-2024', t: 'United for Impact', x: '10-year brand · sold out, 97% attendance', year: '2024', href: 'MNG Summit 2024.dc.html' },
+        { id: 'mng-2022', t: 'Future of Work', x: 'Brand and event system', year: '2022', href: 'MNG Summit 2022.dc.html' },
+        { id: 'mng-2019', t: 'MNG Summit identity', x: 'Organization rebrand, still in use', year: '2019', href: 'MNG Identity 2019.dc.html' }
+      ] },
+      { id: 'riact', years: '2018', org: 'riACT', role: 'Founder designer · Thesis', place: 'CLIMATE TECH', items: [
+        { id: 'riact-identity', t: 'riACT identity', x: 'Name, wordmark, packaging, web and app', year: '2018', href: 'Riact Identity 2018.dc.html' }
+      ] },
+      { id: 'print-shop', years: '2015 – 2019', org: 'Print shop', role: 'Designer', place: 'UNITED STATES', items: [] },
+      { id: 'tuushin', years: '2013 – 2015', org: 'Best Western Premier Tuushin Hotel', role: 'Graphic designer', place: 'ULAANBAATAR, MONGOLIA', note: 'Hired three days after graduating, as a self-taught designer.', items: [] }
+    ];
+    const base = location.href.split('#')[0];
+    const jobs = J.map(j => ({ ...j, hasNote: !!j.note, items: j.items.map(p => {
+      const has = !!p.href, c = copied === p.id;
+      return { ...p, href: p.href || ('#' + p.id), target: p.ext ? '_blank' : '_self', arrow: !has ? '' : (p.ext ? '↗' : '→'), arrowC: '#E2552B', hl: hl === p.id ? 'rgba(244,184,25,0.25)' : 'transparent',
+        copyT: c ? 'Copied' : '# Link', copyBg: c ? '#111111' : 'rgba(17,17,17,0.06)', copyInk: c ? '#F4F3EF' : '#4A4944',
+        copy: () => { const u = base + '#' + p.id; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).catch(() => {}); this.setState({ copied: p.id }); clearTimeout(this._ct); this._ct = setTimeout(() => this.setState({ copied: null }), 1600); } };
+    }) }));
+    return {
+      jobs, introCols: mob ? 'minmax(0,1fr)' : 'minmax(0,1.3fr) minmax(0,1fr)', rowCols: mob ? 'minmax(0,1fr)' : '130px minmax(0,0.9fr) minmax(0,1.6fr)', eduCols: mob ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
+      edu: [{ t: 'Startup Leadership Program', x: 'Fellow', y: '2026' }, { t: 'BS, Computer Science', x: 'Mongolia', y: '2009–2013' }],
+      skills: ['Brand identity', 'Event systems', 'Publication design', 'UX/UI', 'Web', 'Social + motion', 'Print production', 'Design systems']
+    };
+  }
+}
+</script>
+</body>
+</html>

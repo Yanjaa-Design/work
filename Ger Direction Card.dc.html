@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script src="image-slot.js"></script>
+<style>
+body { margin:0; background:#F4F3EF; }
+a { color:#111111; text-decoration:none; } a:hover { color:#8B6F4E; }
+</style>
+</helmet>
+<main style="font-family:'Instrument Sans',sans-serif; color:#111111; background:#F4F3EF; min-height:100vh;">
+
+  <header style="position:sticky; top:0; z-index:20; background:#F4F3EF; padding:14px clamp(16px,5vw,64px);">
+    <div style="max-width:1280px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:16px;">
+      <a href="Portfolio Home.dc.html#work" style="font-weight:600; font-size:15px;">← Yanjaa</a>
+      <a href="Tuushin Hotel.dc.html" style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.12em; color:#8B6F4E;">PART OF TUUSHIN HOTEL →</a>
+    </div>
+  </header>
+
+  <section id="ger-story" data-screen-label="00 Hero" style="padding:clamp(40px,7vw,120px) clamp(16px,5vw,64px) clamp(40px,6vw,96px);">
+    <div style="max-width:1280px; margin:0 auto; display:grid; grid-template-columns:{{ heroCols }}; gap:clamp(24px,4vw,64px); align-items:center;">
+      <div style="display:flex; flex-direction:column; gap:clamp(14px,2vw,22px);">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:#8B6F4E;">WAYFINDING · TUUSHIN HOTEL · 2013</span>
+        <h1 style="margin:0; font-weight:600; font-size:clamp(48px,7.4vw,112px); line-height:0.9; letter-spacing:-0.05em;">A map <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#8B6F4E;">worth keeping.</span></h1>
+        <p style="margin:0; max-width:40ch; font-size:clamp(16px,1.5vw,20px); line-height:1.5; color:#45433E;">A hotel taxi map, redesigned as a standing paper ger guests take home.</p>
+      </div>
+      <div onPointerDown="{{ dragStart }}" style="position:relative; justify-self:center; width:100%; display:flex; flex-direction:column; align-items:center; gap:12px; cursor:grab; touch-action:pan-y; user-select:none;">
+        <div style="position:relative; transform:scaleY(-1); width:{{ stageW }}; height:{{ heroStageH }}; perspective:1500px;">
+          <span style="position:absolute; left:10%; right:10%; top:18%; height:16%; border-radius:50%; background:radial-gradient(closest-side, rgba(60,40,20,0.35), rgba(60,40,20,0));"></span>
+          <div style="position:absolute; left:0; right:0; top:{{ heroTop }}; height:0; transform-style:preserve-3d; transform:{{ grpTf }};">
+            <div style="position:absolute; left:0; top:0; width:100%; height:{{ panelH }}; transform-origin:50% 0; transform-style:preserve-3d; transform:{{ p1Tf }};">
+              <img src="assets/tuushin/ger/fold-direct.png" alt="Front panel, Please direct our guest to note" draggable="false" style="position:absolute; inset:0; width:100%; height:100%; backface-visibility:hidden; -webkit-backface-visibility:hidden; transform:scaleY(-1);">
+              <img src="assets/tuushin/ger/fold-map-bot.png" alt="Inside, map bottom and address" draggable="false" style="position:absolute; inset:0; width:100%; height:100%; backface-visibility:hidden; -webkit-backface-visibility:hidden; transform:rotateX(180deg) scaleY(-1);">
+            </div>
+            <div style="position:absolute; left:0; top:0; width:100%; height:{{ panelH }}; transform-origin:50% 0; transform-style:preserve-3d; transform:{{ p2Tf }};">
+              <img src="assets/tuushin/ger/fold-map-top.png" alt="Inside, map top" draggable="false" style="position:absolute; inset:0; width:100%; height:100%; backface-visibility:hidden; -webkit-backface-visibility:hidden; transform:scaleY(-1);">
+              <img src="assets/tuushin/ger/fold-yurt.png" alt="Back panel, Welcome to the premier life" draggable="false" style="position:absolute; inset:0; width:100%; height:100%; backface-visibility:hidden; -webkit-backface-visibility:hidden; transform:rotateY(180deg) scaleY(-1);">
+            </div>
+          </div>
+        </div>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.1em; color:#8B6F4E; pointer-events:none;">← DRAG TO SPIN →</span>
+      </div>
+    </div>
+    <div style="max-width:1280px; margin:clamp(32px,7vw,140px) auto 0; display:grid; grid-template-columns:{{ beatCols }}; gap:clamp(20px,3vw,48px);">
+      <div style="display:flex; flex-direction:column; gap:10px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:#8B6F4E;">01 · THE PROBLEM</span><h3 style="margin:0; font-weight:600; font-size:clamp(22px,2.2vw,30px); line-height:1.05; letter-spacing:-0.03em; text-wrap:balance;">Every hotel handed out a flat map. <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#8B6F4E;">One ride, then the bin.</span></h3><p style="margin:0; font-size:15px; line-height:1.55; color:#45433E; max-width:34ch;">Paper, print and design time, gone in one taxi trip.</p></div>
+      <div style="display:flex; flex-direction:column; gap:10px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:#8B6F4E;">02 · THE QUESTION</span><h3 style="margin:0; font-weight:600; font-size:clamp(22px,2.2vw,30px); line-height:1.05; letter-spacing:-0.03em; text-wrap:balance;">What if the map was <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#8B6F4E;">something you keep?</span></h3><p style="margin:0; font-size:15px; line-height:1.55; color:#45433E; max-width:34ch;">A CS grad, months into my first design job, no design degree. Way too ambitious. Obsessed anyway.</p></div>
+      <div style="display:flex; flex-direction:column; gap:10px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:#8B6F4E;">03 · THE SHAPE</span><h3 style="margin:0; font-weight:600; font-size:clamp(22px,2.2vw,30px); line-height:1.05; letter-spacing:-0.03em; text-wrap:balance;">The shape <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#8B6F4E;">came from home.</span></h3><p style="margin:0; font-size:15px; line-height:1.55; color:#45433E; max-width:34ch;">A ger that stands on the table, with the map folded inside.</p></div>
+    </div>
+  </section>
+
+  <section data-screen-label="03 Sketchbook" style="padding:clamp(56px,8vw,120px) clamp(16px,5vw,64px); background-color:#F6F5F1; background-image:radial-gradient(rgba(17,17,17,0.13) 1px, transparent 1.2px); background-size:22px 22px; overflow:hidden;">
+    <div style="max-width:1200px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(8px,1.4vw,16px);">
+      <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:clamp(20px,3vw,40px);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:#8B6F4E;">01 · THE BOARD</span><h2 style="margin:0; font-weight:600; font-size:clamp(30px,4vw,56px); line-height:1; letter-spacing:-0.035em;">How a map <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#8B6F4E;">became a ger.</span></h2></div>
+      <div style="display:grid; grid-template-columns:{{ chapCols }}; gap:clamp(20px,4vw,64px); align-items:center;">
+        <div style="order:{{ chapOrderL }}; display:flex; flex-direction:column; gap:10px;">
+          <span style="font-family:'Caveat',cursive; font-weight:700; font-size:clamp(56px,7vw,96px); line-height:0.8; color:transparent; -webkit-text-stroke:1.5px #8B6F4E;">1</span>
+          <h3 style="margin:0; font-weight:600; font-size:clamp(24px,2.6vw,36px); line-height:1.05; letter-spacing:-0.03em;">What guests got.</h3>
+          <span style="font-family:'Caveat',cursive; font-weight:700; font-size:clamp(20px,2vw,26px); line-height:1.1; color:#8B6F4E; transform:rotate(-2deg); display:inline-block;">flat. one ride. then the bin.</span>
+        </div>
+        <div style="order:{{ chapOrderR }}; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:clamp(14px,2vw,28px); padding:12px 0;"><figure style="position:relative; flex:none; width:clamp(140px,17vw,230px); margin:0; padding:8px 8px 10px; background:#FFFFFF; box-shadow:0 2px 4px rgba(17,17,17,0.06), 0 14px 30px rgba(17,17,17,0.10); transform:rotate(-3deg); transition:transform .35s cubic-bezier(.2,.7,.2,1);" style-hover="transform:rotate(0deg) scale(1.04); z-index:3;"><span style="position:absolute; left:50%; top:-10px; width:64px; height:20px; margin-left:-32px; background:rgba(232,220,190,0.75); transform:rotate(4.5deg); box-shadow:0 1px 1px rgba(0,0,0,0.06); z-index:2;"></span><div style="position:relative; aspect-ratio:4 / 3; overflow:hidden; background:#FFFFFF;"><img src="assets/tuushin/ger/ref-hotel.jpg" alt="Typical flat neighbourhood map" style="display:block; width:100%; height:100%; object-fit:cover; mix-blend-mode:multiply;"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="position:absolute; inset:8%; width:84%; height:84%; overflow:visible;"><path d="M6 10 C30 36 64 70 94 92 M92 8 C66 34 34 64 8 94" fill="none" stroke="#C0503A" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.8"></path></svg></div><figcaption style="padding-top:6px; text-align:center;"><span style="font-family:'Caveat',cursive; font-weight:700; font-size:clamp(16px,1.5vw,20px); line-height:1.1; color:#45433E; transform:rotate(0deg); display:inline-block;">flat</span></figcaption></figure><figure style="position:relative; flex:none; width:clamp(140px,17vw,230px); margin:0; padding:8px 8px 10px; background:#FFFFFF; box-shadow:0 2px 4px rgba(17,17,17,0.06), 0 14px 30px rgba(17,17,17,0.10); transform:rotate(2deg); transition:transform .35s cubic-bezier(.2,.7,.2,1);" style-hover="transform:rotate(0deg) scale(1.04); z-index:3;"><span style="position:absolute; left:50%; top:-10px; width:64px; height:20px; margin-left:-32px; background:rgba(232,220,190,0.75); transform:rotate(-3deg); box-shadow:0 1px 1px rgba(0,0,0,0.06); z-index:2;"></span><div style="position:relative; aspect-ratio:4 / 3; overflow:hidden; background:#FFFFFF;"><img src="assets/tuushin/ger/ref-city.jpg" alt="Typical flat road map" style="display:block; width:100%; height:100%; object-fit:cover; mix-blend-mode:multiply;"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="position:absolute; inset:8%; width:84%; height:84%; overflow:visible;"><path d="M6 10 C30 36 64 70 94 92 M92 8 C66 34 34 64 8 94" fill="none" stroke="#C0503A" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.8"></path></svg></div><figcaption style="padding-top:6px; text-align:center;"><span style="font-family:'Caveat',cursive; font-weight:700; font-size:clamp(16px,1.5vw,20px); line-height:1.1; color:#45433E; transform:rotate(0deg); display:inline-block;">forgettable</span></figcaption></figure><figure style="position:relative; flex:none; width:clamp(140px,17vw,230px); margin:0; padding:8px 8px 10px; background:#FFFFFF; box-shadow:0 2px 4px rgba(17,17,17,0.06), 0 14px 30px rgba(17,17,17,0.10); transform:rotate(-1.5deg); transition:transform .35s cubic-bezier(.2,.7,.2,1);" style-hover="transform:rotate(0deg) scale(1.04); z-index:3;"><span style="position:absolute; left:50%; top:-10px; width:64px; height:20px; margin-left:-32px; background:rgba(232,220,190,0.75); transform:rotate(2.25deg); box-shadow:0 1px 1px rgba(0,0,0,0.06); z-index:2;"></span><div style="position:relative; aspect-ratio:4 / 3; overflow:hidden; background:#FFFFFF;"><img src="assets/tuushin/ger/ref-postcard.jpg" alt="Illustrated postcard map" style="display:block; width:100%; height:100%; object-fit:cover; mix-blend-mode:multiply;"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="position:absolute; inset:8%; width:84%; height:84%; overflow:visible;"><path d="M6 10 C30 36 64 70 94 92 M92 8 C66 34 34 64 8 94" fill="none" stroke="#C0503A" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.8"></path></svg></div><figcaption style="padding-top:6px; text-align:center;"><span style="font-family:'Caveat',cursive; font-weight:700; font-size:clamp(16px,1.5vw,20px); line-height:1.1; color:#45433E; transform:rotate(0deg); display:inline-block;">pretty, still trash</span></figcaption></figure></div>
+      </div>
+      <svg viewBox="0 0 120 70" aria-hidden="true" style="display:{{ arrowD }}; width:120px; height:70px; align-self:flex-end; margin:0 18% 0 0; transform:scaleX(-1); overflow:visible;"><path d="M10 8 C 40 60, 80 64, 108 40" fill="none" stroke="#8B6F4E" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 6"></path><path d="M96 34 L109 39 L101 51" fill="none" stroke="#8B6F4E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <div style="display:grid; grid-template-columns:{{ chapColsR }}; gap:clamp(20px,4vw,64px); align-items:center;">
+        <div style="order:{{ chapOrderR }}; display:flex; flex-direction:column; gap:10px;">
+          <span style="font-family:'Caveat',cursive; font-weight:700; font-size:clamp(56px,7vw,96px); line-height:0.8; color:transparent; -webkit-text-stroke:1.5px #8B6F4E;">2</span>
+          <h3 style="margin:0; font-weight:600; font-size:clamp(24px,2.6vw,36px); line-height:1.05; letter-spacing:-0.03em;">Then I looked at home.</h3>
+          <span style="font-family:'Caveat',cursive; font-weight:700; font-size:clamp(20px,2vw,26px); line-height:1.1; color:#8B6F4E; transform:rotate(-2deg); display:inline-block;">a ger goes up in steps. so could a card.</span>
+        </div>
+        <div style="order:{{ chapOrderL }}; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:clamp(14px,2vw,28px); padding:12px 0;"><figure style="position:relative; flex:none; width:clamp(220px,30vw,400px); margin:0; padding:8px 8px 10px; background:#FFFFFF; box-shadow:0 2px 4px rgba(17,17,17,0.06), 0 14px 30px rgba(17,17,17,0.10); transform:rotate(2deg); transition:transform .35s cubic-bezier(.2,.7,.2,1);" style-hover="transform:rotate(0deg) scale(1.04); z-index:3;"><span style="position:absolute; left:50%; top:-10px; width:64px; height:20px; margin-left:-32px; background:rgba(232,220,190,0.75); transform:rotate(-3deg); box-shadow:0 1px 1px rgba(0,0,0,0.06); z-index:2;"></span><div style="position:relative; aspect-ratio:285 / 194; overflow:hidden; background:#FFFFFF;"><img src="assets/tuushin/ger/insp-yurt-ger2.jpg" alt="A ger on the steppe with horses" style="display:block; width:100%; height:100%; object-fit:cover; mix-blend-mode:multiply;"></div><figcaption style="padding-top:6px; text-align:center;"><span style="font-family:'Caveat',cursive; font-weight:700; font-size:clamp(16px,1.5vw,20px); line-height:1.1; color:#45433E; transform:rotate(0deg); display:inline-block;">lattice → roof → felt → door</span></figcaption></figure></div>
+      </div>
+      <svg viewBox="0 0 120 70" aria-hidden="true" style="display:{{ arrowD }}; width:120px; height:70px; align-self:flex-start; margin:0 0 0 18%; transform:scaleX(1); overflow:visible;"><path d="M10 8 C 40 60, 80 64, 108 40" fill="none" stroke="#8B6F4E" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 6"></path><path d="M96 34 L109 39 L101 51" fill="none" stroke="#8B6F4E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <div style="display:grid; grid-template-columns:{{ chapCols }}; gap:clamp(20px,4vw,64px); align-items:center;">
+        <div style="order:{{ chapOrderL }}; display:flex; flex-direction:column; gap:10px;">
+          <span style="font-family:'Caveat',cursive; font-weight:700; font-size:clamp(56px,7vw,96px); line-height:0.8; color:transparent; -webkit-text-stroke:1.5px #8B6F4E;">3</span>
+          <h3 style="margin:0; font-weight:600; font-size:clamp(24px,2.6vw,36px); line-height:1.05; letter-spacing:-0.03em;">The roof needed a voice.</h3>
+          <span style="font-family:'Caveat',cursive; font-weight:700; font-size:clamp(20px,2vw,26px); line-height:1.1; color:#8B6F4E; transform:rotate(-2deg); display:inline-block;">"Mongol" in 7 scripts. seal lines → roof lines.</span>
+        </div>
+        <div style="order:{{ chapOrderR }}; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:clamp(14px,2vw,28px); padding:12px 0;"><figure style="position:relative; flex:none; width:clamp(140px,17vw,230px); margin:0; padding:8px 8px 10px; background:#FFFFFF; box-shadow:0 2px 4px rgba(17,17,17,0.06), 0 14px 30px rgba(17,17,17,0.10); transform:rotate(-2deg); transition:transform .35s cubic-bezier(.2,.7,.2,1);" style-hover="transform:rotate(0deg) scale(1.04); z-index:3;"><span style="position:absolute; left:50%; top:-10px; width:64px; height:20px; margin-left:-32px; background:rgba(232,220,190,0.75); transform:rotate(3deg); box-shadow:0 1px 1px rgba(0,0,0,0.06); z-index:2;"></span><div style="position:relative; aspect-ratio:4 / 3; overflow:hidden; background:#FFFFFF;"><img src="assets/tuushin/ger/script-forms.png" alt="The word Mongol written in seven traditional scripts" style="display:block; width:100%; height:100%; object-fit:contain; mix-blend-mode:multiply;"></div><figcaption style="padding-top:6px; text-align:center;"><span style="font-family:'Caveat',cursive; font-weight:700; font-size:clamp(16px,1.5vw,20px); line-height:1.1; color:#45433E; transform:rotate(0deg); display:inline-block;">7 scripts</span></figcaption></figure><figure style="position:relative; flex:none; width:clamp(140px,17vw,230px); margin:0; padding:8px 8px 10px; background:#FFFFFF; box-shadow:0 2px 4px rgba(17,17,17,0.06), 0 14px 30px rgba(17,17,17,0.10); transform:rotate(3deg); transition:transform .35s cubic-bezier(.2,.7,.2,1);" style-hover="transform:rotate(0deg) scale(1.04); z-index:3;"><span style="position:absolute; left:50%; top:-10px; width:64px; height:20px; margin-left:-32px; background:rgba(232,220,190,0.75); transform:rotate(-4.5deg); box-shadow:0 1px 1px rgba(0,0,0,0.06); z-index:2;"></span><div style="position:relative; aspect-ratio:4 / 3; overflow:hidden; background:#FFFFFF;"><img src="assets/tuushin/ger/script-table.png" alt="Historic Mongolian script table" style="display:block; width:100%; height:100%; object-fit:contain; mix-blend-mode:multiply;"></div><figcaption style="padding-top:6px; text-align:center;"><span style="font-family:'Caveat',cursive; font-weight:700; font-size:clamp(16px,1.5vw,20px); line-height:1.1; color:#45433E; transform:rotate(0deg); display:inline-block;">seal patterns</span></figcaption></figure></div>
+      </div>
+      <svg viewBox="0 0 120 70" aria-hidden="true" style="display:{{ arrowD }}; width:120px; height:70px; align-self:flex-end; margin:0 18% 0 0; transform:scaleX(-1); overflow:visible;"><path d="M10 8 C 40 60, 80 64, 108 40" fill="none" stroke="#8B6F4E" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 6"></path><path d="M96 34 L109 39 L101 51" fill="none" stroke="#8B6F4E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <div style="display:grid; grid-template-columns:{{ chapColsR }}; gap:clamp(20px,4vw,64px); align-items:center;">
+        <div style="order:{{ chapOrderR }}; display:flex; flex-direction:column; gap:10px;">
+          <span style="font-family:'Caveat',cursive; font-weight:700; font-size:clamp(56px,7vw,96px); line-height:0.8; color:transparent; -webkit-text-stroke:1.5px #8B6F4E;">4</span>
+          <h3 style="margin:0; font-weight:600; font-size:clamp(24px,2.6vw,36px); line-height:1.05; letter-spacing:-0.03em;">Then paper. Lots of it.</h3>
+          <span style="font-family:'Caveat',cursive; font-weight:700; font-size:clamp(20px,2vw,26px); line-height:1.1; color:#8B6F4E; transform:rotate(-2deg); display:inline-block;">folded until it stood up on its own.</span>
+        </div>
+        <div style="order:{{ chapOrderL }}; display:flex; flex-wrap:{{ protoWrap }}; justify-content:center; align-items:center; gap:clamp(8px,2vw,28px); padding:12px 0;"><figure style="position:relative; flex:{{ protoFlex }}; min-width:0; width:clamp(120px,13vw,180px); margin:0; padding:8px 8px 10px; background:#FFFFFF; box-shadow:0 2px 4px rgba(17,17,17,0.06), 0 14px 30px rgba(17,17,17,0.10); transform:rotate(-3deg); transition:transform .35s cubic-bezier(.2,.7,.2,1);" style-hover="transform:rotate(0deg) scale(1.04); z-index:3;"><span style="position:absolute; left:50%; top:-10px; width:64px; height:20px; margin-left:-32px; background:rgba(232,220,190,0.75); transform:rotate(4.5deg); box-shadow:0 1px 1px rgba(0,0,0,0.06); z-index:2;"></span><div style="position:relative; aspect-ratio:3 / 4; overflow:hidden; background:#FFFFFF;"><img src="assets/tuushin/ger/proto-0.jpg" alt="Paper prototype" style="display:block; width:100%; height:100%; object-fit:cover; mix-blend-mode:multiply;"></div><figcaption style="padding-top:6px; text-align:center;"><span style="font-family:'Caveat',cursive; font-weight:700; font-size:clamp(16px,1.5vw,20px); line-height:1.1; color:#45433E; transform:rotate(0deg); display:inline-block;">v1</span></figcaption></figure><figure style="position:relative; flex:{{ protoFlex }}; min-width:0; width:clamp(120px,13vw,180px); margin:0; padding:8px 8px 10px; background:#FFFFFF; box-shadow:0 2px 4px rgba(17,17,17,0.06), 0 14px 30px rgba(17,17,17,0.10); transform:rotate(2deg); transition:transform .35s cubic-bezier(.2,.7,.2,1);" style-hover="transform:rotate(0deg) scale(1.04); z-index:3;"><span style="position:absolute; left:50%; top:-10px; width:64px; height:20px; margin-left:-32px; background:rgba(232,220,190,0.75); transform:rotate(-3deg); box-shadow:0 1px 1px rgba(0,0,0,0.06); z-index:2;"></span><div style="position:relative; aspect-ratio:3 / 4; overflow:hidden; background:#FFFFFF;"><img src="assets/tuushin/ger/proto-1.jpg" alt="Paper prototype" style="display:block; width:100%; height:100%; object-fit:cover; mix-blend-mode:multiply;"></div><figcaption style="padding-top:6px; text-align:center;"><span style="font-family:'Caveat',cursive; font-weight:700; font-size:clamp(16px,1.5vw,20px); line-height:1.1; color:#45433E; transform:rotate(0deg); display:inline-block;">v2</span></figcaption></figure><figure style="position:relative; flex:{{ protoFlex }}; min-width:0; width:clamp(120px,13vw,180px); margin:0; padding:8px 8px 10px; background:#FFFFFF; box-shadow:0 2px 4px rgba(17,17,17,0.06), 0 14px 30px rgba(17,17,17,0.10); transform:rotate(-1deg); transition:transform .35s cubic-bezier(.2,.7,.2,1);" style-hover="transform:rotate(0deg) scale(1.04); z-index:3;"><span style="position:absolute; left:50%; top:-10px; width:64px; height:20px; margin-left:-32px; background:rgba(232,220,190,0.75); transform:rotate(1.5deg); box-shadow:0 1px 1px rgba(0,0,0,0.06); z-index:2;"></span><div style="position:relative; aspect-ratio:3 / 4; overflow:hidden; background:#FFFFFF;"><img src="assets/tuushin/ger/proto-2.jpg" alt="Paper prototype" style="display:block; width:100%; height:100%; object-fit:cover; mix-blend-mode:multiply;"></div><figcaption style="padding-top:6px; text-align:center;"><span style="font-family:'Caveat',cursive; font-weight:700; font-size:clamp(16px,1.5vw,20px); line-height:1.1; color:#45433E; transform:rotate(0deg); display:inline-block;">it stands!</span></figcaption></figure></div>
+      </div>
+      <p style="margin:clamp(32px,5vw,64px) 0 0; font-weight:600; font-size:clamp(22px,2.6vw,36px); line-height:1.15; letter-spacing:-0.025em; max-width:30ch;">A yurt that stands on the table. <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#8B6F4E;">A map inside, a souvenir outside.</span></p>
+    </div>
+  </section>
+
+  <section id="ger-how" data-screen-label="04 How it works" style="position:relative; height:{{ howH }}; background:#111111; color:#F4F3EF;">
+    <div style="position:sticky; top:0; height:100vh; overflow:hidden; display:grid; grid-template-columns:{{ stCols }}; grid-template-rows:{{ stRows }}; max-width:1280px; margin:0 auto; padding:{{ stPad }}; box-sizing:border-box; gap:clamp(16px,4vw,64px);">
+      <div style="position:relative; min-height:0;">
+        <span style="position:absolute; left:0; top:{{ howKickTop }}; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:#C9A86A;">02 · HOW IT WORKS</span>
+        <sc-for list="{{ howBeats }}" as="b" hint-placeholder-count="4">
+          <div style="position:absolute; left:0; right:0; top:{{ beatTop }}; transform:translateY({{ b.ty }}); opacity:{{ b.op }}; transition:opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1); display:flex; flex-direction:column; gap:clamp(12px,1.6vw,20px); pointer-events:none;">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em; color:#C9A86A;">{{ b.k }}</span>
+            <h2 style="margin:0; font-weight:600; font-size:clamp(32px,4.6vw,68px); line-height:0.95; letter-spacing:-0.045em; text-wrap:balance;">{{ b.a }} <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#C9A86A;">{{ b.b }}</span></h2>
+            <p style="margin:0; max-width:38ch; font-size:clamp(15px,1.4vw,19px); line-height:1.5; color:#B9B7AF;">{{ b.x }}</p>
+          </div>
+        </sc-for>
+        <div style="position:absolute; left:0; bottom:{{ dotsBottom }}; display:{{ dotsTextD }}; gap:6px;"><sc-for list="{{ howDots }}" as="d" hint-placeholder-count="4"><span style="width:{{ d.w }}; height:3px; border-radius:2px; background:{{ d.bg }}; transition:width .4s ease, background .4s ease;"></span></sc-for></div>
+      </div>
+      <div style="position:relative; transform:scaleY(-1); min-height:0; display:flex; align-items:center; justify-content:center; pointer-events:none;">
+        <div style="position:relative; width:{{ stageW }}; height:{{ hStageH }}; perspective:1500px; ">
+          <span style="position:absolute; left:10%; right:10%; top:18%; height:16%; border-radius:50%; background:radial-gradient(closest-side, rgba(60,40,20,0.35), rgba(60,40,20,0)); opacity:{{ hShadow }};"></span>
+          <div style="position:absolute; left:0; right:0; top:50%; height:0; transform-style:preserve-3d; transform:{{ hGrp }};">
+            <div style="position:absolute; left:0; top:0; width:100%; height:{{ panelH }}; transform-origin:50% 0; transform-style:preserve-3d; transform:{{ hP1 }};">
+              <img src="assets/tuushin/ger/fold-direct.png" alt="Front panel, Please direct our guest to note" draggable="false" style="position:absolute; inset:0; width:100%; height:100%; backface-visibility:hidden; -webkit-backface-visibility:hidden; transform:scaleY(-1);">
+              <img src="assets/tuushin/ger/fold-map-bot.png" alt="Inside, map bottom and address" draggable="false" style="position:absolute; inset:0; width:100%; height:100%; backface-visibility:hidden; -webkit-backface-visibility:hidden; transform:rotateX(180deg) scaleY(-1);">
+            </div>
+            <div style="position:absolute; left:0; top:0; width:100%; height:{{ panelH }}; transform-origin:50% 0; transform-style:preserve-3d; transform:{{ hP2 }};">
+              <img src="assets/tuushin/ger/fold-map-top.png" alt="Inside, map top" draggable="false" style="position:absolute; inset:0; width:100%; height:100%; backface-visibility:hidden; -webkit-backface-visibility:hidden; transform:scaleY(-1);">
+              <img src="assets/tuushin/ger/fold-yurt.png" alt="Back panel, Welcome to the premier life" draggable="false" style="position:absolute; inset:0; width:100%; height:100%; backface-visibility:hidden; -webkit-backface-visibility:hidden; transform:rotateY(180deg) scaleY(-1);">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute; left:0; right:0; bottom:20px; display:{{ dotsArtD }}; justify-content:center; gap:6px; pointer-events:none;"><sc-for list="{{ howDots }}" as="d" hint-placeholder-count="4"><span style="width:{{ d.w }}; height:3px; border-radius:2px; background:{{ d.bg }}; transition:width .4s ease, background .4s ease;"></span></sc-for></div>
+    </div>
+  </section>
+
+    <section data-screen-label="99 Close" style="padding:clamp(40px,6vw,88px) clamp(16px,5vw,64px) clamp(56px,8vw,112px);">
+    <div style="max-width:1280px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:24px;">
+      <h2 style="margin:0; max-width:16ch; font-weight:600; font-size:clamp(30px,4.4vw,60px); line-height:0.95; letter-spacing:-0.04em;">Off the street. <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#8B6F4E;">Onto the shelf.</span></h2>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <a href="Tuushin Hotel.dc.html" style="padding:12px 20px; border-radius:999px; background:#111111; color:#F4F3EF; font-weight:600; font-size:14px;">Tuushin Hotel case →</a>
+        <a href="Portfolio Home.dc.html#work" style="padding:12px 20px; border-radius:999px; border:1px solid #CFCBC0; font-weight:600; font-size:14px;">All work</a>
+      </div>
+    </div>
+  </section>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { vw: window.innerWidth, vh: window.innerHeight, p: 0, ps: 0, drag: 0 };
+  componentDidMount() {
+    this._rs = () => this.setState({ vw: window.innerWidth, vh: window.innerHeight }); window.addEventListener('resize', this._rs);
+    this._mv = (e) => { if (!this._drag) return; this.setState({ drag: this._drag.s + (e.clientX - this._drag.x) * 0.5 }); };
+    this._up = () => { this._drag = null; };
+    window.addEventListener('pointermove', this._mv); window.addEventListener('pointerup', this._up);
+    const loop = (t) => {
+      this._raf = requestAnimationFrame(loop);
+      const el = document.getElementById('ger-story'); if (!el) return;
+      const r = el.getBoundingClientRect(); const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - window.innerHeight)));
+      const ps = this.state.ps + (p - this.state.ps) * 0.12;
+      this._t = t;
+      const hw = document.getElementById('ger-how'); let q = 0;
+      if (hw) { const rr = hw.getBoundingClientRect(); q = Math.min(1, Math.max(0, -rr.top / Math.max(1, rr.height - window.innerHeight))); }
+      const qs = (this.state.qs || 0) + (q - (this.state.qs || 0)) * 0.12;
+      this.setState({ p, ps, qs, t });
+    };
+    this._raf = requestAnimationFrame(loop);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this._rs); window.removeEventListener('pointermove', this._mv); window.removeEventListener('pointerup', this._up); cancelAnimationFrame(this._raf); }
+  renderVals() {
+    const { vw, vh, ps } = this.state;
+    const mob = vw < 720;
+    const G = 'assets/tuushin/ger/';
+    const cl = (v) => Math.min(1, Math.max(0, v)), seg = (a, b) => cl((ps - a) / (b - a));
+    const B = [
+      { k: 'WAYFINDING · TUUSHIN HOTEL · 2013', a: 'A map', b: 'worth keeping.', x: 'The story of a hotel map that refused to be thrown away. Scroll.', big: true },
+      { k: '01 · THE PROBLEM', a: 'Every hotel handed out a flat map.', b: 'Used for one ride. Then the bin.', x: 'Paper, print and design time, gone in one taxi trip. (See the board below.)' },
+      { k: '02 · THE QUESTION', a: 'What if the map was', b: 'something you keep?', x: 'A CS grad, months into my first design job, no design degree. Way too ambitious. Obsessed anyway.' },
+      { k: '03 · THE SHAPE', a: 'The shape', b: 'came from home.', x: 'A ger that stands on the table. The map folded inside it.' }
+    ];
+    const ai = Math.min(3, Math.floor(ps * 4 + 0.0001));
+    const beats = B.map((b, i) => ({ ...b, op: i === ai ? 1 : 0, ty: i === ai ? '0px' : (i < ai ? '-24px' : '24px'), fs: b.big ? 'clamp(52px,8vw,120px)' : 'clamp(32px,4.6vw,68px)' }));
+    const fall = seg(0.2, 0.33);
+    const falling = [['ref-hotel.png', 'Typical flat neighbourhood map'], ['ref-city.png', 'Typical flat road map'], ['ref-postcard.png', 'Illustrated postcard map']].map(([f, alt], k) => ({ img: G + f, alt, op: (1 - seg(0.3, 0.36)).toFixed(2), tf: 'translateY(' + (fall * vh * (0.9 + k * 0.15)).toFixed(0) + 'px) rotate(' + ((k - 1) * 4 + fall * (k - 1 || 0.6) * 38).toFixed(1) + 'deg)' }));
+    const ue = 0, f = 0;
+    const W = mob ? Math.min(vw * 0.66, 300) : Math.min(vw * 0.34, 430), P = W * 1001 / 1475;
+    const a = 26 + 64 * f, g = -14 + 104 * f, ty = -P * 0.46 * (1 - f);
+    const spin = 160 + this.state.drag;
+    const face = Math.pow(Math.max(0, -Math.cos(spin * Math.PI / 180)), 2) * (1 - f);
+    const gF = g + (a - 5 - g) * face;
+    const scriptOp = (seg(0.74, 0.8) * 0.9).toFixed(2);
+    const geo = (ff, sp) => { const aa = 26 + 64 * ff, gg = -14 + 104 * ff, tyy = -P * 0.46 * (1 - ff); const fc = Math.pow(Math.max(0, -Math.cos(sp * Math.PI / 180)), 2) * (1 - ff); return { flap: 'rotateX(' + ((90 + aa) * (1 - ff)).toFixed(1) + 'deg)', grp: 'translateY(' + tyy.toFixed(1) + 'px) rotateY(' + sp.toFixed(1) + 'deg) rotateX(' + (gg + (aa - 5 - gg) * fc).toFixed(1) + 'deg)', p1: 'rotateX(' + aa.toFixed(1) + 'deg)', p2: 'rotateX(' + (-aa).toFixed(1) + 'deg)', sh: (1 - ff).toFixed(2) }; };
+    const K = [{ s: 160, f: 0 }, { s: 380, f: 0 }, { s: 360, f: 1 }, { s: 520, f: 0 }];
+    const qs = this.state.qs || 0, u = Math.min(2.999, qs * 3), ki = Math.floor(u), kt0 = cl((u - ki - 0.3) / 0.5), kt = kt0 * kt0 * (3 - 2 * kt0);
+    const hk = { s: K[ki].s + (K[ki + 1].s - K[ki].s) * kt, f: K[ki].f + (K[ki + 1].f - K[ki].f) * kt };
+    const HG = geo(hk.f, hk.s);
+    const hi = Math.min(3, Math.floor(qs * 4 + 0.0001));
+    const HB = [
+      { k: '01 · ON THE TABLE', a: 'It stands.', b: 'A ger on every desk.', x: 'Welcome to the premier life faces the guest. No one throws away a little house.' },
+      { k: '02 · FRONT DESK + DRIVER', a: 'Turn it.', b: 'The note speaks Mongolian.', x: 'The concierge writes the address in the blank. The driver reads it. No translation.' },
+      { k: '03 · THE GUEST', a: 'Open it.', b: 'It is the whole map.', x: 'The hotel, the tower, the landmarks around it. Enough to find the way back.' },
+      { k: '04 · THE KEEPSAKE', a: 'Fold it.', b: 'Then into the suitcase.', x: 'One fold and the map tucks in. The ger goes home with them.' }
+    ];
+    return {
+      protoWrap: this.state.vw < 720 ? 'nowrap' : 'wrap', protoFlex: this.state.vw < 720 ? '1 1 0' : 'none',
+      chapCols: this.state.vw < 860 ? 'minmax(0,1fr)' : 'minmax(0,0.8fr) minmax(0,1.4fr)', chapColsR: this.state.vw < 860 ? 'minmax(0,1fr)' : 'minmax(0,1.4fr) minmax(0,0.8fr)', chapOrderL: '0', chapOrderR: this.state.vw < 860 ? '0' : '1', arrowD: this.state.vw < 860 ? 'none' : 'block',
+      heroCols: this.state.vw < 720 ? 'minmax(0,1fr)' : 'minmax(0,1.1fr) minmax(0,1fr)', beatCols: this.state.vw < 720 ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))',
+      storyH: mob ? '420vh' : '440vh',
+      stCols: mob ? 'minmax(0,1fr)' : 'minmax(0,1fr) minmax(0,1.1fr)', stRows: mob ? '40% 60%' : '100%',
+      stPad: mob ? '64px 20px 44px' : '72px clamp(16px,5vw,64px) 40px',
+      beatTop: mob ? '30px' : '30%', dotsBottom: mob ? '0px' : '8%', dotsTextD: mob ? 'none' : 'flex', dotsArtD: mob ? 'flex' : 'none',
+      beats, dots: B.map((_, i) => ({ w: i === ai ? '32px' : '12px', bg: i <= ai ? '#8B6F4E' : '#D6D2C7' })),
+      falling, refW: mob ? '26vw' : 'min(12vw, 170px)', refGap: mob ? '8px' : '16px',
+      scriptOp, scrW: mob ? '34vw' : 'min(16vw, 220px)', scriptTy: ((1 - seg(0.5, 0.6)) * 40).toFixed(0) + 'px', scriptTy2: ((1 - seg(0.5, 0.6)) * -40).toFixed(0) + 'px',
+      cardOp: '1', cardSc: '1', howH: mob ? '460vh' : '480vh', howKickTop: mob ? '0px' : '18%',
+      flapTf: 'rotateX(' + ((90 + a) * (1 - f)).toFixed(1) + 'deg)', hFlap: HG.flap, hGrp: HG.grp, hP1: HG.p1, hP2: HG.p2, hShadow: HG.sh, hStageH: Math.round(P * 2.05) + 'px',
+      howBeats: HB.map((b, i) => ({ ...b, op: i === hi ? 1 : 0, ty: i === hi ? '0px' : (i < hi ? '-24px' : '24px') })), howDots: HB.map((_, i) => ({ w: i === hi ? '32px' : '12px', bg: i <= hi ? '#C9A86A' : '#3A3734' })),
+      heroStageH: Math.round(P * 2.05) + 'px', heroTop: '50%', stageW: W + 'px', stageH: Math.round(P * 2.05) + 'px', panelH: P + 'px',
+      grpTf: 'translateY(' + ty.toFixed(1) + 'px) rotateY(' + spin.toFixed(1) + 'deg) rotateX(' + gF.toFixed(1) + 'deg)',
+      p1Tf: 'rotateX(' + a.toFixed(1) + 'deg)', p2Tf: 'rotateX(' + (-a).toFixed(1) + 'deg)',
+      shadowOp: (1 - f).toFixed(2), hintOp: '1', hintR: mob ? '0px' : 'clamp(16px,5vw,64px)', hintW: mob ? '100%' : '50%', hintB: mob ? '16px' : '6%',
+      dragStart: (e) => { this._drag = { x: e.clientX, s: this.state.drag }; },
+      probCols: mob ? 'minmax(0,1fr)' : 'minmax(0,1fr) minmax(0,1.1fr)', probRow: mob ? 'repeat(3,minmax(0,1fr))' : 'repeat(3,minmax(0,1fr))', inspCols: mob ? 'minmax(0,1fr)' : 'minmax(0,1.6fr) minmax(0,1fr)',
+      sketchCols: mob ? 'repeat(2,minmax(0,1fr))' : 'repeat(4,minmax(0,1fr))',
+      stepCols: mob ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))',
+      detCols: mob ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))',
+      steps: [
+        { n: '01', who: 'FRONT DESK', t: 'The concierge writes the address.', x: 'In Mongolian, in the blank under the roof.', img: G + 'card-ger.png', pos: 'center 72%' },
+        { n: '02', who: 'DRIVER', t: 'The line reads upside down.', x: 'Hand it over and it faces the driver. Mongolian first, English beside it.', img: G + 'detail-note.jpg', pos: 'center' },
+        { n: '03', who: 'GUEST', t: 'Flip it to come back.', x: 'The map side shows the hotel and the landmarks around it.', img: G + 'detail-map.jpg', pos: 'center' }
+      ],
+      details: [
+        { img: G + 'detail-script.jpg', t: 'The roof, drawn in script', x: 'The roof lines trace Mongolian script and ger lattice.' },
+        { img: G + 'crop-tower.png', t: 'The tower as the pin', x: 'Big landmarks, few street names, the hotel drawn in.' },
+        { img: G + 'crop-welcome.png', t: 'Brand on the way out', x: 'Welcome to the premier life, even in a taxi.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
